@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الاستثمار المدعّم للنفط — مختبر تفاعلي</title>
+<style>
+:root{--paper:#faf7f1;--ink:#17201d;--muted:#68736e;--water:#0e7c86;--water2:#35a7b4;--oil:#d97706;--oil2:#f2b04a;--coral:#e4572e;--green:#2e933c;--card:#fff;--line:#e7dfd2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1080px;margin:auto;padding:20px 16px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px 18px}
+.brand{font-weight:800;font-size:15px}.brand span{color:var(--water)}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.15;margin:10px 0 6px;font-weight:900}
+.lead{font-size:clamp(17px,3vw,22px);color:var(--muted);margin:0 0 22px}
+.lead b{color:var(--ink)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;box-shadow:0 18px 44px rgba(60,45,20,.08)}
+canvas{width:100%;height:auto;display:block;border-radius:18px;background:linear-gradient(#fdfaf4,#f6efe2)}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:#f3ecdf}
+.seg button{border:0;background:transparent;padding:10px 20px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--water);color:#fff}
+.slider{flex:1;min-width:210px}
+.slider label{font-size:13px;font-weight:800;color:var(--muted);display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--water);height:34px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.metric{background:#fbf8f2;border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.metric b{font-size:clamp(22px,5vw,34px);display:block;line-height:1.1}
+.metric span{font-size:12px;color:var(--muted);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+h2{font-size:clamp(24px,5vw,36px);margin:52px 0 6px;font-weight:900}
+.sub{color:var(--muted);margin:0 0 18px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.wcard .ico{font-size:34px;line-height:1}
+.wcard h3{margin:10px 0 4px;font-size:19px}
+.wcard p{margin:0;color:var(--muted);font-size:15px}
+.conds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cond{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;text-align:right;font:inherit}
+.cond:hover,.cond.on{border-color:var(--water)}
+.cond b{font-size:21px;display:block}
+.cond span{font-size:13px;color:var(--muted);font-weight:700}
+.whybox{margin-top:12px;background:#eaf5f5;border:1px solid #cfe8e8;border-radius:18px;padding:16px 18px;font-size:17px;min-height:64px}
+.whybox b{color:var(--water)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px}
+.case h3{margin:0 0 4px;font-size:21px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.specs span{background:#f3ecdf;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12.5px;font-weight:800}.legend span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}.casecv{width:100%;height:auto;display:block;border-radius:14px;margin:12px 0;background:#f6efe2}.strip{height:74px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(90deg,var(--oil2),var(--oil));margin:12px 0}
+.strip .front{position:absolute;top:0;bottom:0;right:0;width:0;background:linear-gradient(90deg,var(--water2),var(--water));transition:width .9s ease}
+.strip .well{position:absolute;top:6px;font-size:11px;font-weight:800;background:rgba(255,255,255,.85);border-radius:6px;padding:1px 7px}
+.bar{height:12px;background:#eee5d4;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .9s ease}
+.case .step{min-height:58px;font-size:16px;margin:12px 0}
+.case button{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:800;cursor:pointer;width:100%;font-size:16px}
+.verdict{font-weight:900;font-size:18px;margin-top:12px}
+.progress{display:flex;gap:6px;margin:14px 0 4px}
+.progress div{flex:1;text-align:center;font-size:12px;font-weight:800;color:var(--muted)}
+.progress i{display:block;height:8px;border-radius:99px;background:#eee5d4;margin-bottom:5px;transition:background .5s}
+.progress div.done{color:var(--water)}.progress div.done i{background:var(--water)}
+.progress div.now{color:var(--ink)}.progress div.now i{background:var(--oil2)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.panel div{background:#fbf8f2;border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:14.5px;min-height:74px}
+.panel b{display:block;font-size:12px;color:var(--water);margin-bottom:2px}
+.panel .decide{background:#fdf3e3;border-color:#f0ddba}.panel .decide b{color:var(--oil)}
+.barwrap{display:flex;align-items:center;gap:10px;margin-top:10px}
+.barwrap .bar{flex:1}.barwrap b{font-size:15px;min-width:86px}
+.barlabel{font-size:12px;color:var(--muted);font-weight:700}
+.specs span{transition:all .4s}.specs span.hit{background:#dff2e2;color:#1d6b28}
+.specs span.miss{background:#fde3da;color:#b23a17}
+.strip .tag{position:absolute;bottom:6px;font-size:11px;font-weight:800;background:rgba(255,255,255,.88);border-radius:6px;padding:1px 7px}
+.compare{margin-top:10px;border-radius:14px;padding:10px 12px;font-weight:900;text-align:center;font-size:16px;display:none}.compare.bad{display:block;background:#fde3da;color:#8a2b12;border:2px solid var(--coral)}.compare.ok{display:block;background:#dff2e2;color:#1d6b28;border:2px solid var(--green)}
+.ok{color:var(--green)}.bad{color:var(--coral)}
+.rf{display:none;margin-top:12px;border-radius:20px;padding:16px;text-align:center;border:3px solid}
+.rf.show{display:block}
+.rf.ok{background:#e9f7ec;border-color:var(--green)}
+.rf.bad{background:#fdeee8;border-color:var(--coral)}
+.rf .t{font-size:13px;font-weight:900;color:var(--muted)}
+.rf .big{font-size:clamp(30px,7vw,44px);font-weight:900;line-height:1.25;direction:ltr}
+.rf .delta{font-size:20px;font-weight:900}
+.rf .link{font-size:14.5px;font-weight:800;margin-top:4px}
+.rf .judge{font-size:17px;font-weight:900;margin-top:6px}
+.rule{margin-top:52px;background:var(--ink);color:#fff;border-radius:26px;padding:28px;text-align:center}
+.rule b{font-size:clamp(21px,4.5vw,32px);display:block;line-height:1.5}
+.rule span{color:#cfd8d2;font-size:14px}
+footer{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
+.attrib{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px}
+.attrib b{color:var(--water)}
+.attrib span{color:var(--muted);font-weight:700}
+.printbtn{display:inline-block;margin-top:14px;background:#fff;color:var(--ink);border:2px solid var(--water);border-radius:999px;padding:10px 24px;font-weight:900;text-decoration:none;font-size:15px}
+.printbtn:hover{background:#eaf5f5}
+.method{font-size:12.5px;color:var(--muted);background:#fbf8f2;border:1px dashed var(--line);border-radius:14px;padding:10px 14px;margin-top:10px}
+.method b{color:var(--ink)}
+.sci{margin-top:12px;background:#fdf3e3;border:1px solid #f0ddba;border-radius:18px;padding:14px 18px;font-size:15px}
+.sci b{color:var(--oil)}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.lim{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--coral);border-radius:20px;padding:14px;text-align:center}
+.lim .ico{font-size:30px;line-height:1.2}
+.lim h3{margin:6px 0 2px;font-size:17px}
+.lim p{margin:0;color:var(--muted);font-size:13.5px}
+
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;position:sticky;top:0;background:rgba(250,247,241,.96);z-index:5;scrollbar-width:thin}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer;color:var(--muted)}
+nav button.on{background:var(--water);border-color:var(--water);color:#fff}
+nav button.train{border-color:var(--oil);color:var(--oil)}nav button.train.on{background:var(--oil);color:#fff}
+nav button.cmp{border-color:#8e5aa8;color:#8e5aa8}nav button.cmp.on{background:#8e5aa8;color:#fff}
+nav button.map{border-color:var(--green);color:var(--green)}nav button.map.on{background:var(--green);color:#fff}
+main{max-width:1080px;margin:auto;padding:6px 16px 64px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.duo{grid-template-columns:1fr}.panel{grid-template-columns:1fr}}
+.qbox{text-align:center}.qbox .q{font-size:clamp(24px,5vw,34px);font-weight:900;margin:18px 0 8px;line-height:1.4}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.trail{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px}
+.trail span{background:#eaf5f5;border:1px solid #cfe8e8;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+.strip{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;font-size:19px;box-shadow:0 12px 30px rgba(60,45,20,.06)}
+.sec{background:transparent;margin:8px 0}.sec h2{margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}.card b{font-size:19px}.card p{color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;text-align:right;font:inherit;font-weight:700}
+.chip:hover{border-color:var(--water)}.chip small{display:block;font-size:21px;font-weight:900;margin-top:2px}
+#why{margin-top:12px;background:#eaf5f5;border:1px solid #cfe8e8;border-radius:18px;padding:16px 18px;font-size:17px;min-height:64px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:14px 24px;font:inherit;font-size:17px;font-weight:900;background:var(--ink);color:#fff;cursor:pointer;margin:12px 0}
+.btn:disabled{opacity:.45}.btn.alt{background:var(--water)}.btn.warn{background:var(--coral)}
+.steps{display:flex;gap:6px;margin:14px 0 4px}.steps span{flex:1;text-align:center;font-size:12px;font-weight:800;color:var(--muted);border-top:8px solid #eee5d4;padding-top:5px;border-radius:4px}
+.steps span.on{color:var(--ink);border-top-color:var(--oil2)}.steps span.done{color:var(--water);border-top-color:var(--water)}
+.spec{background:#f3ecdf;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}.spec.ok{background:#dff2e2;color:#1d6b28}.spec.bad{background:#fde3da;color:#b23a17}
+.rec{text-align:center;border-radius:20px;padding:16px;font-size:20px;font-weight:900;margin:12px 0;line-height:1.6}
+.rec.ok{background:#e9f7ec;border:3px solid var(--green)}.rec.bad{background:#fdeee8;border:3px solid var(--coral)}
+.summary{margin-top:44px;background:#fff8c5;border:1px solid #f0ddba;border-radius:26px;padding:22px}.summary h2{margin-top:0}.summary li{font-size:18px;margin:7px 0}
+select{font:inherit;font-size:17px;padding:12px;border-radius:14px;width:100%;border:1px solid var(--line);background:#fff}
+a.print{display:inline-block;text-align:center;background:#fff;color:var(--ink);border:2px solid var(--water);border-radius:999px;padding:10px 24px;text-decoration:none;font-weight:900;font-size:15px;margin-top:14px}
+label{font-weight:800}
+</style></head><body>
+<div class="wrap" style="padding-bottom:0"><div class="top"><div class="brand">الاستثمار المدعم للنفط <span>EOR</span></div><div class="chip">مختبر تفاعلي · كل الطرق</div></div>
+<div class="attrib"><b>جامعة حمص</b><span>كلية الهندسة الكيميائية والبترولية</span><span>قسم هندسة مخزون وإنتاج ونقل النفط والغاز</span><span>مقرر الاستثمار المدعم للنفط</span><span>الشروط من جدول المقرر ومحاضراته</span></div></div>
+<nav id="nav"></nav><main id="app"></main>
+<footer>منهجية الأرقام: زيادة الاستخلاص التوضيحية متناسبة مع كفاءة الكنس المرئية وتحقق شرط الآلية، نموذج تعليمي مبسط لا محاكاة مكمن ولا تنبؤاً حقلياً.</footer>
+<script>
+const DATA={"source": {"lectures": "محاضرات المقرر", "table_problem": "جدول ومسألة المقرر", "rule": "الحدود من جدول المقرر، والتعليلات شرح مبسط لها"}, "problem_case": {"API": 15, "viscosity_cp": 67, "permeability_md": 27, "oil_saturation_pct": 65, "temperature_c": 65, "lithology": "كلسية Limestone", "choice_between": ["surfactant", "alkaline"], "course_solution": "الحرارة والتشبع محققان بالطريقتين وهما أهم شرطين 60%، الكثافة غير محققة، ويمكن تطبيق كلتيهما بفعالية متوسطة، وزيادة الفعالية بحقن مياه عذبة لتخفيف ملوحة الصخور الكلسية."}, "methods": [{"id": "polymer", "name": "حقن البوليمرات", "family": "كيميائية", "tier": "فصل مفصل + جدول", "pages": "15–41", "displacement": "إزاحة مائية محسّنة: جبهة ماء مثخّن تكنس النفط بدل سبقه", "mechanism": "البوليمر يرفع لزوجة ماء الحقن ويخفض حركيته ونفوذيته النسبية، فيقترب من حركية النفط وتتحسن فعالية الكسح ونسبة الحركية M.", "conditions": {"API": {"course_limit": ">25", "why_simplified": "نفط أخف يتحرك بسهولة أكبر؛ الثقيل جداً يحتاج عادة معالجة حرارية"}, "viscosity_cp": {"course_limit": "100–150", "why_simplified": "لزوجة مرتفعة بما يكفي ليظهر أثر تثخين الماء، دون أن يصبح النفط شبه جامد"}, "oil_saturation_pct": {"course_limit": ">10", "why_simplified": "لا بد من نفط متبقٍ يستحق كلفة المادة والحقن"}, "temperature_c": {"course_limit": "<93", "why_simplified": "الحرارة العالية تضعف لزوجة المحلول وتكسر السلاسل"}, "depth_m": {"course_limit": "حوالي 3000", "why_simplified": "حد فرز جدولي بالمقرر؛ العمق يرتبط بالحرارة والضغط والكلفة"}, "lithology": {"course_limit": "صخور رملية", "why_simplified": "نتائج أفضل وامتصاص/ضياع أقل من الكربوناتية عموماً"}, "permeability_md": {"course_limit": "30–100 (الجدول)", "why_simplified": "مسام تسمح بمرور جزيئات البوليمر دون انسداد أو تكسّر مفرط"}}, "notes": ["المتن ص33 يذكر نفوذية متوسطة 3–10 md، بينما يذكر الجدول 30–100؛ اعتمدنا حد الجدول في الفرز.", "المقرر يذكر أيضاً لزوجة نفط 5–125 وقد تصل 250 بشروط مناسبة، وعدم التطبيق بمكامن متشققة/متكهفة كثيراً، وملوحة تماس لا تتجاوز 10000 ppm."], "eng": "Polymer Flooding", "agent": "#3ca0dc", "stages": ["سبق الماء", "سلاسل البوليمر", "جبهة منتظمة", "كنس النفط"], "stageNotes": ["ماء خفيف يتسلل بأصابع ويترك النفط", "تثخّن الماء وتخفض حركيته", "لا أصابع، جبهة واحدة تتقدم", "ضفة نفط تُدفع للإنتاج"], "summary": ["البوليمر يعالج سبق الماء، لا كل مشكلة", "شرط الآلية أولاً لزوجة تستحق التثخين", "أكثرية الشروط لا تعوّض غياب الآلية"]}, {"id": "surfactant", "name": "حقن مقللات التوتر السطحي", "family": "كيميائية", "tier": "فصل مفصل + جدول", "pages": "42–54", "displacement": "إزاحة كيميائية تخفض التوتر بين النفط والماء/الصخر فتحرر قطرات محتجزة شعرياً", "mechanism": "جزيء له رأس محب للماء وذيل محب للنفط يقف على السطح الفاصل ويخفض IFT، فيسهل انفصال النفط ومروره بالمسام.", "conditions": {"API": {"course_limit": ">20", "why_simplified": "نفط أخف وتركيب وسيطات خفيفة يساعدان الاستحلاب والتحرر"}, "viscosity_cp": {"course_limit": "<50", "why_simplified": "النفط الثقيل يقاوم الحركة رغم خفض التوتر"}, "oil_saturation_pct": {"course_limit": ">25", "why_simplified": "هدف متبقٍ كافٍ يبرر مادة غالية وضياعها بالامتزاز"}, "temperature_c": {"course_limit": "<150", "why_simplified": "فوقها تتدهور فعالية كثير من المقللات وتنحلاليتها"}, "depth_m": {"course_limit": "حوالي 2750", "why_simplified": "حد فرز يرتبط غالباً بالحرارة والضغط والكلفة"}, "lithology": {"course_limit": "تفضّل الرملية", "why_simplified": "امتزاز وضياع أقل من الكربوناتية المعقدة"}, "permeability_md": {"course_limit": ">10", "why_simplified": "مرور المحلول ووصوله للنفط دون احتجاز مفرط"}}, "notes": ["المقرر: لا غطاء غازي، وتفضل غياب فوالق/شقوق/صدوع."], "eng": "Surfactant Flooding", "agent": "#965ac8", "stages": ["قطرة محتجزة", "جزيء على السطح", "توتر ينخفض", "نفط يتحرر"], "stageNotes": ["قوى شعرية تحبس القطرة بالمسام", "رأس للماء وذيل للنفط", "السطح الفاصل يضعف", "القطرة تمر وتُكنس"], "summary": ["يحرر المحتجَز شعرياً بخفض التوتر", "يحتاج نفطاً خفيفاً وهدفاً كافياً", "الامتزاز على الصخر عدوّه الأول"]}, {"id": "alkaline", "name": "الحقن القلوي", "family": "كيميائية", "tier": "فصل مفصل + جدول", "pages": "55–64", "displacement": "إزاحة مائية قلوية تولّد مقللات طبيعية داخل المكمن وتستحلب النفط", "mechanism": "القلوي يتفاعل مع أحماض النفط العضوية فينتج صابوناً/مقللاً يخفض التوتر ويكوّن مستحلبات تحسن الكسح.", "conditions": {"API": {"course_limit": ">(20–30)", "why_simplified": "نفط وتركيب يسمحان بتفاعل حمضي مفيد وحركة كافية"}, "viscosity_cp": {"course_limit": "<35 بالجدول", "why_simplified": "حتى يتحرك النفط بعد خفض التوتر؛ المتن يذكر فعالية حتى <50"}, "oil_saturation_pct": {"course_limit": ">35", "why_simplified": "احتياطي متبقٍ يبرر استهلاك القلوي؛ المتن يذكر لا يقل عن 40 اقتصادياً"}, "temperature_c": {"course_limit": "<93", "why_simplified": "حد جدولي رغم أن المتن يقول لا تفقد خاصيتها عند أي حرارة عموماً"}, "depth_m": {"course_limit": "<2750", "why_simplified": "حد فرز/كلفة وضغط"}, "lithology": {"course_limit": "تفضّل الرملية", "why_simplified": "الكربوناتية والغضار يستهلكان القلوي ويسببان ضياعاً وانتفاخاً"}, "permeability_md": {"course_limit": ">10", "why_simplified": "وصول المحلول دون ضغط حقن مفرط"}}, "notes": ["لا غطاء غازي؛ كميات كبيرة من الغضار/الجص/الأنهيدريت غير مرغوبة."], "eng": "Alkaline Flooding", "agent": "#e67828", "stages": ["أحماض النفط", "قلوي يدخل", "صابون طبيعي", "استحلاب وكنس"], "stageNotes": ["أحماض عضوية داخل النفط", "محلول قلوي يُحقن بالماء", "تفاعل يولّد مقلّلاً طبيعياً", "مستحلب يخفض التوتر ويكنس"], "summary": ["يصنع المقلّل داخل المكمن نفسه", "يحتاج نفطاً حمضياً وصخراً لا يستهلكه", "الغضار والجص يسرقان القلوي"]}, {"id": "mixed-chemical", "name": "الحقن الكيميائي المشترك ASP/AP/AS/MPA", "family": "كيميائية", "tier": "مذكورة ومشروحة ضمن القلويات/التصنيف", "pages": "3،15–16،63", "displacement": "إزاحة مركبة: خفض توتر + تحكم بالحركية معاً", "mechanism": "القلوي والمقلل يحرران النفط، والبوليمر يثخن الماء ويمنع سبق الجبهة؛ كل مكوّن يعالج ضعف الآخر.", "conditions": {}, "notes": ["لا حدود جدولية مستقلة بالمقرر؛ تستنتج من حدود مكوّناتها وتحتاج تصميماً مخبرياً."], "eng": "ASP / Mixed Chemical", "agent": "#c8508c", "stages": ["نفط محتجَز", "قلوي ومقلّل", "بوليمر يثخّن", "جبهة تكنس"], "stageNotes": ["توتر عالٍ وسبق ماء معاً", "يحرران القطرات المحتجزة", "يمنع سبق الجبهة", "تحرر وكنس بآن واحد"], "summary": ["كل مكوّن يعالج ضعف الآخر", "لا حدود جدولية مستقلة بالمقرر", "تصميمه مخبري قبل أن يكون حقلياً"]}, {"id": "emulsion-micellar", "name": "حقن المستحلبات والغرويات", "family": "كيميائية", "tier": "مذكورة بتصنيف SPE بالمقرر", "pages": "16", "displacement": "دفعة مستحلب/غروي تذيب أو تحمل النفط وتخفض توتره", "mechanism": "طور مشتت دقيق يتصرف كمذيب/حامل ويدفع شريط نفط أمامه.", "conditions": {}, "notes": ["ذكر تصنيفي فقط بلا فصل/حدود مستقلة."], "eng": "Emulsion / Micellar", "agent": "#f0aa3c", "stages": ["دفعة غروية", "طور مشتت", "يذيب ويحمل", "شريط نفط"], "stageNotes": ["سائل دقيق التركيب يُحقن", "قطرات متناهية الصغر", "يتصرف كمذيب وحامل", "يدفع شريط نفط أمامه"], "summary": ["ذكر تصنيفي بالمقرر بلا حدود مستقلة", "فكرته إذابة وحمل لا تثخين", "لا يُحكم عليه بجدول غيره"]}, {"id": "co2", "name": "حقن غاز ثاني أكسيد الكربون", "family": "غازية امتزاجية/غير امتزاجية", "tier": "فصل مفصل + جدول", "pages": "65–83", "displacement": "إزاحة غازية قد تصبح امتزاجية متعددة التماس فتختفي الحدود بين الغاز والنفط", "mechanism": "يذوب بالنفط فينفخه ويخفض كثافته ولزوجته ويستخلص مركباته الخفيفة، وقد يؤثر بالكربونات.", "conditions": {"API": {"course_limit": ">25", "why_simplified": "نفط خفيف غني بمركبات قابلة للاستخلاص والامتزاج"}, "viscosity_cp": {"course_limit": "<15", "why_simplified": "غاز خفيف الحركة، فلا ينافس نفطاً ثقيلاً بلا امتزاج قوي"}, "oil_saturation_pct": {"course_limit": ">30", "why_simplified": "هدف كافٍ لكلفة الغاز والضغط والتجهيزات"}, "temperature_c": {"course_limit": "غير محددة بالجدول", "why_simplified": "الحرارة تؤثر بضغط الامتزاج الأدنى ولا حد جدولي واحد"}, "depth_m": {"course_limit": "— بالجدول؛ المتن >600", "why_simplified": "عمق كافٍ لبلوغ ضغط الامتزاج دون تشقيق الطبقة"}, "lithology": {"course_limit": "رملية + كربوناتية غير معقدة التركيب", "why_simplified": "تجنب مسارات هروب وتعقيد يفسد جبهة الامتزاج"}, "permeability_md": {"course_limit": "غير محددة", "why_simplified": "لا حد جدولي؛ التجانس أهم من رقم وحيد"}}, "notes": ["لا قبعة غازية عالية، مصدر قريب وتجهيزات مقاومة للتآكل."], "eng": "CO₂ Flooding", "agent": "#5ab4a0", "stages": ["غاز يُحقن", "يذوب بالنفط", "نفط ينتفخ", "امتزاج وكنس"], "stageNotes": ["ثاني أكسيد الكربون بضغط عالٍ", "يختلط بالنفط تدريجياً", "لزوجة وكثافة تنخفضان", "تختفي الحدود ويُكنس النفط"], "summary": ["الامتزاج مشروط بالضغط والتركيب", "نفط خفيف وعمق كافٍ أساسه", "التآكل ومصدر الغاز حدّاه العمليان"]}, {"id": "nitrogen", "name": "حقن النيتروجين", "family": "غازية", "tier": "مذكورة بالتصنيف الافتتاحي", "pages": "4", "displacement": "إزاحة/دعم ضغط غازي، امتزاج مشروط بضغط عالٍ", "mechanism": "غاز خامل يدفع ويدعم الضغط وقد يذوب جزئياً؛ المقرر يضعه ضمن حقن الغازات الامتزاجية وغير الامتزاجية.", "conditions": {}, "notes": ["لا فصل ولا حدود جدولية بالمقرر."], "eng": "Nitrogen Injection", "agent": "#78aadc", "stages": ["غاز خامل", "دعم ضغط", "دفع أمامي", "امتزاج مشروط"], "stageNotes": ["نيتروجين متوفر من الهواء", "يرفع ضغط المكمن ويحفظه", "يدفع النفط نحو الإنتاج", "لا يمتزج إلا بضغط عالٍ جداً"], "summary": ["قوته دفع ودعم ضغط أساساً", "لا حدود جدولية له بالمقرر", "الاختراق المبكر عدوه الأول"]}, {"id": "hydrocarbon-gas", "name": "حقن الغازات الهيدروكربونية", "family": "غازية", "tier": "مذكورة بالتصنيف الافتتاحي", "pages": "4", "displacement": "إزاحة غازية قد تكون امتزاجية بحسب غنى الغاز وضغطه", "mechanism": "الغاز يذوب بالنفط ويخفض كثافته ولزوجته ويحسن حركيته.", "conditions": {}, "notes": ["لا فصل ولا حدود جدولية بالمقرر."], "eng": "Hydrocarbon Gas", "agent": "#fab450", "stages": ["غاز غني", "يذوب بالنفط", "لزوجة تنخفض", "جبهة تكنس"], "stageNotes": ["غاز هيدروكربوني يُحقن", "يختلط بمركبات النفط", "النفط يخف ويتحرك", "إزاحة قد تصبح امتزاجية"], "summary": ["غناه وضغطه يقرران الامتزاج", "لا حدود جدولية له بالمقرر", "حقنه يحبس غازاً قابلاً للبيع"]}, {"id": "steam-flood", "name": "الإزاحة المستمرة بالبخار", "family": "حرارية", "tier": "فصل مفصل + جدول", "pages": "84–90", "displacement": "جبهة بخار/ماء ساخن من بئر حقن إلى منتجة تسخن النفط وتدفعه", "mechanism": "الحرارة تخفض لزوجة النفط بشدة وتمددّه وتساعد التقطير الجزئي والخاصية الشعرية.", "conditions": {"API": {"course_limit": "8–20 وأكبر من 8", "why_simplified": "مجال النفط الثقيل الذي يستفيد من التسخين"}, "viscosity_cp": {"course_limit": ">50", "why_simplified": "لزوجة عالية هي سبب اللجوء للحرارة"}, "oil_saturation_pct": {"course_limit": ">35", "why_simplified": "نفط كافٍ يبرر توليد البخار وضياع الحرارة"}, "temperature_c": {"course_limit": ">37 (100°F)", "why_simplified": "حد جدولي كما ورد؛ حرارة طبقة ابتدائية أعلى تقلل صدمة/ضياعاً نسبياً"}, "depth_m": {"course_limit": "<1200", "why_simplified": "كلما عمق البئر ضاعت حرارة أكثر بالطريق"}, "lithology": {"course_limit": "رملية وكربوناتية", "why_simplified": "قبول حراري ونفاذية؛ الغضار العالي يحد الفعالية"}, "permeability_md": {"course_limit": ">20 بالجدول", "why_simplified": "مرور البخار/الماء الساخن وانتشار الجبهة"}}, "notes": ["المتن: غير فعال غالباً أعمق من 1500م؛ مسامية منخفضة وغضار عالٍ يحدان الفعالية."], "eng": "Steam Flooding", "agent": "#f06e3c", "stages": ["بخار يُحقن", "حرارة تنتشر", "لزوجة تنهار", "نفط يُدفع"], "stageNotes": ["بخار من بئر حقن لمنتجة", "منطقة ساخنة تتسع", "النفط الثقيل يخف بشدة", "ماء ساخن وبخار يكنسان"], "summary": ["الحرارة علاج اللزوجة العالية", "العمق يسرق الحرارة بالطريق", "يحتاج نفطاً ثقيلاً وهدفاً كافياً"]}, {"id": "cyclic-steam", "name": "الحقن الدوري بالبخار Huff & Puff", "family": "حرارية", "tier": "فصل مفصل + جدول", "pages": "85–87", "displacement": "حقن ثم إغلاق نقع ثم إنتاج من البئر نفسها، بلا جبهة بين بئرين", "mechanism": "البخار يسخن منطقة حول البئر ويخفض لزوجة النفط، ثم ينتج النفط المتحرك عند الفتح.", "conditions": {"API": {"course_limit": "<20", "why_simplified": "نفط ثقيل يستجيب للتسخين الموضعي"}, "viscosity_cp": {"course_limit": ">50", "why_simplified": "المشكلة الأساسية هي اللزوجة"}, "oil_saturation_pct": {"course_limit": ">35", "why_simplified": "نفط حول البئر يكفي لدورة اقتصادية"}, "temperature_c": {"course_limit": ">37 (100°F)", "why_simplified": "حد جدولي"}, "depth_m": {"course_limit": "<1200", "why_simplified": "تقليل ضياع حرارة البخار قبل وصوله"}, "lithology": {"course_limit": "رملية وكربوناتية", "why_simplified": "تحمل حراري ونفاذية حول البئر"}, "permeability_md": {"course_limit": "—", "why_simplified": "لا حد جدولي؛ القبول حول البئر حاسم"}}, "notes": [], "eng": "Huff & Puff", "agent": "#f58c32", "stages": ["حقن بخار", "إغلاق ونقع", "تسخين حول البئر", "إنتاج"], "stageNotes": ["بخار بالبئر نفسها", "وقت لتنتشر الحرارة", "لزوجة المنطقة تنخفض", "نفط متحرك يُنتج عند الفتح"], "summary": ["دورة ببئر واحدة بلا جبهة بين بئرين", "ينفع حيث النفط الثقيل حول البئر", "كل دورة أضعف من سابقتها غالباً"]}, {"id": "advanced-steam", "name": "حقن البخار المتقدم", "family": "حرارية", "tier": "مذكورة بالتصنيف الافتتاحي", "pages": "3", "displacement": "صور متقدمة لإيصال البخار/الحرارة بفعالية أعلى", "mechanism": "المقرر يذكرها ضمن الحرارية دون فصل مستقل في النص المستخرج.", "conditions": {}, "notes": ["تُعرض ضمن عائلة البخار، بلا حدود جدولية مستقلة."], "eng": "Advanced Steam", "agent": "#e65a46", "stages": ["إيصال أذكى", "حرارة مركزة", "ضياع أقل", "كنس أوسع"], "stageNotes": ["صور متقدمة لإيصال البخار", "تركيز الطاقة حيث النفط", "تقليل فقد السطح والأنابيب", "منطقة ساخنة أكبر"], "summary": ["مذكورة بالتصنيف دون فصل مستقل", "لا حدود جدولية لها بالمقرر", "تُعرض ضمن عائلة البخار"]}, {"id": "in-situ-combustion", "name": "الحرق بالموضع (جاف/رطب)", "family": "حرارية", "tier": "فصل مفصل + جدول", "pages": "90–92", "displacement": "جبهة احتراق داخل المكمن تولّد حرارة وغازات وبخاراً تدفع النفط", "mechanism": "يحترق جزء ثقيل من النفط بموضعه، والحرارة والغازات والماء الساخن يخفضون اللزوجة ويكنسون الباقي.", "conditions": {"API": {"course_limit": "10–20", "why_simplified": "وقود ونفط ثقيل بما يكفي لاستمرار الاحتراق"}, "viscosity_cp": {"course_limit": ">10", "why_simplified": "مجال أوسع من البخار لأن الحرارة تولد داخلياً"}, "oil_saturation_pct": {"course_limit": ">40", "why_simplified": "وقود كافٍ لجبهة لا تنطفئ"}, "temperature_c": {"course_limit": ">37 (100°F)", "why_simplified": "حد جدولي"}, "depth_m": {"course_limit": "جاف <1200؛ رطب <1800", "why_simplified": "ضغط/ضياع وسلامة صخر الغطاء"}, "lithology": {"course_limit": "رملية وكربوناتية", "why_simplified": "تحمل حرارة وانتشار جبهة"}, "permeability_md": {"course_limit": ">10", "why_simplified": "مرور هواء/غازات الاحتراق"}}, "notes": ["المتن يحذر من عمق صغير جداً <50م لخطر صخر الغطاء."], "eng": "In-Situ Combustion", "agent": "#dc4628", "stages": ["هواء يُحقن", "جزء يحترق", "جبهة نار", "غاز وبخار يكنسان"], "stageNotes": ["أكسجين يغذي الاحتراق", "النفط الثقيل وقود الموضع", "حرارة عظمى تتقدم", "نواتج ساخنة تدفع الباقي"], "summary": ["يولّد حرارته داخل المكمن", "يحتاج وقوداً وتشبعاً كافيين", "السلامة والتحكم بالجبهة حاسمان"]}, {"id": "modern-heating", "name": "التسخين الحديث: كهربائي/ليزر/ميكروويف/قذف إلكتروني", "family": "حرارية", "tier": "قسم مفصل قصير", "pages": "85،93–94", "displacement": "تسخين موضعي بلا حقن بخار تقليدي", "mechanism": "طاقة كهربائية/موجية تتحول حرارة بالصخر/النفط فتخفض اللزوجة.", "conditions": {}, "notes": ["المقرر يعرضها كطرق حديثة/تجارب، بلا حدود جدولية."], "eng": "Modern Heating", "agent": "#b464dc", "stages": ["طاقة تُبث", "تتحول حرارة", "لزوجة تنخفض", "نفط يتحرك"], "stageNotes": ["كهرباء أو موجات أو ليزر", "تسخين موضعي بالصخر", "النفط الثقيل يخف", "حركة بلا بخار تقليدي"], "summary": ["طرق حديثة/تجارب بالمقرر", "لا حدود جدولية لها", "طاقتها وكلفتها سؤالها الأول"]}, {"id": "microbial", "name": "الطرق الجرثومية MEOR", "family": "جرثومية", "tier": "فصل مفصل + جدول", "pages": "95–107", "displacement": "نواتج حية تخفض التوتر/اللزوجة وتولد غازاً وتسد مسارات مفضلة أحياناً", "mechanism": "بكتيريا تتغذى وتنتج مقللات وأحماضاً وغازات وبوليمرات، ثم تغلق البئر مدة للنمو والتفاعل.", "conditions": {"API": {"course_limit": ">15", "why_simplified": "نفط قابل للتحلل/التأثر بنواتج البكتيريا"}, "viscosity_cp": {"course_limit": "5–50", "why_simplified": "حركة كافية لانتشار النواتج"}, "oil_saturation_pct": {"course_limit": "<60 بالجدول", "why_simplified": "حد جدولي كما ورد في المقرر"}, "temperature_c": {"course_limit": "<90 بالجدول؛ المتن <80 للتكاثر", "why_simplified": "البكتيريا تموت/تضعف بالحرارة العالية"}, "depth_m": {"course_limit": "<2500 بالجدول؛ المتن <2400", "why_simplified": "العمق يرتبط بالحرارة والضغط"}, "lithology": {"course_limit": "—", "why_simplified": "لا حد جدولي؛ المقرر يبرز أثراً أكبر بالكربوني"}, "permeability_md": {"course_limit": "100–300", "why_simplified": "مسام تسمح بحركة البكتيريا والغذاء"}}, "notes": ["ملوحة <10000 ppm بالمتن؛ إغلاق لا يقل عن 6 أشهر بالافتتاحية."], "eng": "MEOR", "agent": "#5ab45a", "stages": ["بكتيريا وغذاء", "نمو وتفاعل", "نواتج فعالة", "نفط يتحرر"], "stageNotes": ["حقن بكتيريا ومغذيات", "إغلاق للنمو داخل المكمن", "مقللات وأحماض وغازات", "توتر ولزوجة ينخفضان"], "summary": ["كائن حي يعمل داخل المكمن", "الحرارة والملوحة تحدّان حياته", "يحتاج وقت إغلاق وصبراً"]}, {"id": "horizontal", "name": "تقنية الحفر الأفقي", "family": "أخرى بالمقرر", "tier": "مذكورة كتقنية رفع مردود", "pages": "5", "displacement": "زيادة تلامس البئر مع الطبقة لا حقن مادة مزيحة", "mechanism": "قسم أفقي طويل يجمع نفطاً أكثر بزمن أقل ويرفع معامل المردود بحسب المقرر.", "conditions": {}, "notes": ["ليست طريقة حقن، بل تقنية زيادة تلامس بين البئر والطبقة."], "eng": "Horizontal Drilling", "agent": "#4696be", "stages": ["بئر تنحني", "قسم أفقي طويل", "تلامس واسع", "جمع أسرع"], "stageNotes": ["مسار يميل حتى يستوي", "مئات الأمتار داخل الطبقة", "سطح تلامس أضعاف العمودية", "نفط أكثر بزمن أقل"], "summary": ["تقنية تلامس لا حقن مادة", "تنفع بالطبقات الرقيقة والشقوق", "كلفتها وموضعها يقرران جدواها"]}, {"id": "vibration-infill", "name": "هز الطبقات وحفر الآبار المحشورة", "family": "أخرى بالمقرر", "tier": "مذكورة بالتصنيف", "pages": "5", "displacement": "اهتزاز يحرر نفطاً نظرياً/مخبرياً، وآبار محشورة تحسن شبكة التصريف", "mechanism": "المقرر يذكر الهز كطريقة نظرية لم تطبق حقلياً، والآبار المحشورة لزيادة المردود.", "conditions": {}, "notes": ["لا حدود جدولية لهما في المقرر."], "eng": "Vibration & Infill", "agent": "#a08c5a", "stages": ["اهتزاز يُبث", "نفط يتحرر", "آبار محشورة", "تصريف أكمل"], "stageNotes": ["موجات تهز الطبقة", "تحرر نظري/مخبري للنفط", "آبار جديدة بين القديمة", "شبكة تصريف أكثف"], "summary": ["الهز نظري لم يطبق حقلياً بالمقرر", "الآبار المحشورة تحسن التصريف", "لا حدود جدولية لهما"]}]};
+const $=s=>document.querySelector(s); let cur=DATA.methods[0], heroTimer=null, heroRaf=null;
+const COND={API:'كثافة النفط °API',viscosity_cp:'اللزوجة cp',oil_saturation_pct:'تشبع النفط %',temperature_c:'الحرارة °م',depth_m:'العمق م',lithology:'الصخر',permeability_md:'النفوذية md'};
+function nav(){const n=$('#nav');n.innerHTML='';
+ DATA.methods.forEach(m=>{const b=document.createElement('button');b.textContent=m.name;if(m===cur)b.className='on';b.onclick=()=>{cur=m;render()};n.appendChild(b)});
+ const t=document.createElement('button');t.textContent='🎯 قسم التدريبات';t.className='train'+(cur==='train'?' on':'');t.onclick=()=>{cur='train';render()};n.appendChild(t);
+ const c=document.createElement('button');c.textContent='⚖ مقارنة طريقتين';c.className='cmp'+(cur==='compare'?' on':'');c.onclick=()=>{cur='compare';render()};n.appendChild(c);
+ const mp=document.createElement('button');mp.textContent='🧭 خريطة القرار';mp.className='map'+(cur==='map'?' on':'');mp.onclick=()=>{cur='map';render()};n.appendChild(mp);}
+function scene(cv,front,agent,gain,fing,label,remain,remainLabel,chains){
+ const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+ const x0=54,x1=W-54,y0=H*.20,y1=H*.86,mid=(y0+y1)/2;
+ if(remain==null)remain=front>.9?(gain?.32:.9):.9;
+ c.clearRect(0,0,W,H);
+ c.fillStyle='#e9dcc4';c.beginPath();c.roundRect(x0-18,y0-34,(x1-x0)+36,(y1-y0)+52,20);c.fill();
+ for(let i=0;i<3;i++){c.fillStyle=['#e2d0ac','#d9c193','#e6d5b2'][i];c.fillRect(x0,y0+i*(y1-y0)/3,x1-x0,(y1-y0)/3)}
+ const fx=x1-(x1-x0)*front;
+ let g=c.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#f2b04a');g.addColorStop(1,'#d97706');
+ c.fillStyle=g;c.fillRect(x0,y0,Math.max(0,fx-x0),y1-y0);
+ c.fillStyle='#bfe3e6';c.fillRect(fx,y0,x1-fx,y1-y0);
+ if(fing>0.05){c.fillStyle='rgba(14,124,134,.85)';
+  for(let i=0;i<5;i++){const fy=y0+(i+.5)*(y1-y0)/5,len=(x1-x0)*.34*fing*(0.7+0.3*Math.sin(i*2.3));
+   c.beginPath();c.moveTo(fx,fy-9);c.lineTo(fx-len,fy);c.lineTo(fx,fy+9);c.closePath();c.fill();}}
+ const bankW=gain?46:10;
+ if(front>0.04&&front<0.97){c.fillStyle='#8a4b08';c.fillRect(Math.max(x0,fx-bankW),y0,Math.min(bankW,fx-x0),y1-y0)}
+ c.strokeStyle=agent;c.lineWidth=5;c.beginPath();
+ for(let y=y0;y<=y1;y+=8){const wob=Math.sin(y*.09)*26*fing;y===y0?c.moveTo(fx+wob,y):c.lineTo(fx+wob,y)}
+ c.stroke();
+ c.globalAlpha=.35;c.fillStyle=agent;c.fillRect(Math.max(fx,x1-150),y0,Math.min(150,x1-fx),y1-y0);c.globalAlpha=1;
+ if(chains){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2.6;
+  for(let i=0;i<8;i++){const cy=y0+18+i*(y1-y0-36)/7;c.beginPath();
+   for(let x=0;x<120;x+=10){const px=x1-14-x,py=cy+Math.sin(x*.16+i)*5;x?c.lineTo(px,py):c.moveTo(px,py)}c.stroke()}}
+ else{c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.4;
+  for(let i=0;i<22;i++){const px=fx+((i*57)%Math.max(30,x1-fx)),py=y0+((i*37)%(y1-y0));
+   c.beginPath();c.arc(px,py,8,0,4.5);c.stroke()}}
+ c.fillStyle='#0e7c86';c.font='bold 26px sans-serif';c.textAlign='center';
+ if(front>0.12)for(let i=0;i<3;i++){const ax=fx+((x1-fx)*(0.3+0.25*i));if(ax<x1-30)c.fillText('◀',ax,mid+8)}
+ if(gain&&front>0.75){c.fillStyle='#8a4b08';
+  for(let i=0;i<6;i++){c.beginPath();c.arc(x0+16+(i%3)*16,y0+26+i*(y1-y0-52)/5,6,0,7);c.fill()}}
+ if(remain>0.02){const cols=26,rows=7;
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+   const seed=Math.sin(i*12.9898+j*78.233)*43758.5453,rnd=seed-Math.floor(seed);
+   if(rnd>remain)continue;
+   const px=x0+14+i*(x1-x0-28)/(cols-1),py=y0+14+j*(y1-y0-28)/(rows-1);
+   c.fillStyle=remain>0.6?'rgba(122,52,0,.92)':'rgba(180,105,20,.55)';
+   c.beginPath();c.arc(px,py,remain>0.6?7.5:5,0,7);c.fill();}
+  if(remainLabel){c.font='bold '+(W>700?20:16)+'px "Noto Kufi Arabic",sans-serif';
+   const tw=c.measureText(remainLabel).width+28;
+   c.fillStyle=remain>0.6?'#7a3400':'#8a5a12';
+   c.beginPath();c.roundRect(W/2-tw/2,y1-34,tw,30,15);c.fill();
+   c.fillStyle='#fff';c.textAlign='center';c.fillText(remainLabel,W/2,y1-13);}}
+ function well(x,lab,color){c.fillStyle=color;c.fillRect(x-5,14,10,y1-6);
+  c.fillStyle='#17201d';c.font='bold '+(W>700?20:17)+'px "Noto Kufi Arabic",sans-serif';c.textAlign='center';c.fillText(lab,x,H-8)}
+ well(x1,'بئر حقن ▼','#0e7c86');well(x0,'بئر إنتاج ▲','#8a4b08');
+ c.font='bold '+(W>700?17:14)+'px "Noto Kufi Arabic",sans-serif';
+ if(front>0.25){c.fillStyle='#0b5a61';c.textAlign='center';c.fillText('مكنوسة',(fx+x1)/2,y0-12)}
+ if(front<0.8){c.fillStyle='#8a4b08';c.textAlign='center';c.fillText(gain?'نفط يُدفع ←':'نفط متروك',(x0+fx)/2,y0-12)}
+ if(label){c.fillStyle='#17201d';c.font='bold '+(W>700?19:15)+'px "Noto Kufi Arabic",sans-serif';c.textAlign='right';c.fillText(label,W-14,30)}
+}
+const ICONS=['🏃','🧪','🧹','🎯'];
+const LIMITS={
+ polymer:[['🧂','الملوحة','تكمش السلاسل فتنهار لزوجة المحلول.'],['🌡️','الحرارة','فوق الحد تتكسر السلاسل ويفقد المحلول قوته.'],['✂️','القص','المضخات والخانقات تمزق السلاسل الطويلة.'],['🧲','الامتزاز','الصخر يمتص البوليمر فيضيع جزء من المادة.'],['⚡','الشقوق','طريق سريع يسرق المحلول ويتجاوز النفط.']],
+ surfactant:[['🧲','الامتزاز','الصخر يسرق المادة الغالية قبل وصولها.'],['🌡️','الحرارة','تدهور الفعالية والانحلالية.'],['🧂','الملوحة','تغير سلوك المقلل واستحلابه.'],['⚡','الشقوق','مسار هروب يتجاوز النفط المحتجَز.']],
+ alkaline:[['🪨','الغضار والجص','يستهلكان القلوي ويسببان انتفاخاً وضياعاً.'],['🧪','حمضية النفط','بلا أحماض عضوية لا صابون طبيعي.'],['⚡','الشقوق','تهرب المحلول من منطقة الهدف.'],['💧','الماء العسر','ترسبات تضعف التفاعل والجريان.']],
+ co2:[['🎈','ضغط الامتزاج','دونه لا امتزاج كامل ولا مكسبه.'],['🏭','مصدر الغاز','قرب المصدر وكلفته يقرران الجدوى.'],['🛠️','التآكل','تجهيزات مقاومة شرط تشغيل.'],['⚡','الاختراق المبكر','غاز خفيف يسبق ويترك النفط.']],
+ 'steam-flood':[['🕳️','العمق','كل متر إضافي يسرق حرارة بالطريق.'],['🔥','ضياع الحرارة','طاقة توليد لا تصل كلها للمكمن.'],['🪨','الغضار','يحد انتشار الجبهة الحرارية.'],['💧','ماء التغذية','توليد البخار يحتاج ماء ومعالجة.']],
+ 'cyclic-steam':[['🔁','دورات تضعف','كل دورة لاحقة أقل عائداً غالباً.'],['🕳️','العمق','ضياع حرارة قبل الوصول.'],['🎯','نطاق ضيق','يسخن حول البئر لا المكمن كله.'],['🔥','سلامة حرارية','إجهاد بئر وتجهيزات بالحرارة.']],
+ 'in-situ-combustion':[['🔥','التحكم بالجبهة','نار داخل المكمن لا تحتمل العشوائية.'],['⛽','وقود كافٍ','تشبع قليل يعني جبهة تنطفئ.'],['🛡️','صخر الغطاء','عمق صغير جداً خطر سلامة.'],['🌫️','غازات الاحتراق','معالجة ومراقبة مستمرة.']],
+ microbial:[['🌡️','الحرارة','فوق الحد تموت البكتيريا أو تضعف.'],['🧂','الملوحة','بيئة قاسية توقف النمو.'],['⏳','وقت الإغلاق','نمو وتفاعل يحتاجان صبراً.'],['🦠','غذاء وانتشار','بلا وصول للمسام لا عمل.']],
+ horizontal:[['💰','الكلفة','حفر وإكمال أغلى من العمودية.'],['🎯','الموضع','أمتار خطأ تقصر عمر البئر.'],['🌀','كعب وإصبع','سحب مركز عند الكعب ومخروط مبكر.'],['🛠️','التدخل','قياس وإصلاح أصعب.']]};
+function limitsFor(m){return LIMITS[m.id]||[['🎯','شرط الآلية غائب','لا مكسب مهما سلم التنفيذ.'],['📏','خارج حدود المقرر','الكنس يضعف أو يختفي.'],['💸','ضياع المادة/الطاقة','كلفة بلا نفط مقابل.'],['⚡','عدم تجانس وشقوق','مسارات سريعة تسرق الجبهة.']]}
+function leadFor(m){
+ if(m.id==='polymer')return 'الماء الخفيف يسبق النفط ويتركه. <b>نثخّن الماء، فيكنس النفط أمامه.</b> جرّب بنفسك:';
+ return m.displacement+'. <b>'+m.summary[0]+'.</b> جرّب بنفسك:';}
+function whyCards(m){
+ if(m.id==='polymer')return [['🏃','الماء يسبق','خفيف وسريع، يتسلل بأصابع ويترك النفط خلفه.'],['🍯','البوليمر يثخّن','سلاسل طويلة تجعل الماء أثقل حركة، فيتقدّم كجبهة واحدة.'],['🧹','الجبهة تكنس','دفع منتظم يوجّه الماء أيضاً إلى النطاقات المهملة.']];
+ return m.stages.slice(0,3).map((s,i)=>[ICONS[i],s,m.stageNotes[i]]);}
+function condList(m){
+ const list=Object.entries(m.conditions||{}).map(([k,v])=>[COND[k],v.course_limit,v.why_simplified]);
+ if(m.id==='polymer')list.push(['الملوحة','≤ 10000 ppm','الأملاح تكمش سلاسل البوليمر فتنهار لزوجة المحلول.']);
+ return list;}
+function render(){nav();clearInterval(heroTimer);cancelAnimationFrame(heroRaf);
+ if(cur==='train')return renderTrain();
+ if(cur==='compare')return renderCompare();
+ if(cur==='map')return renderMap();
+ const m=cur,conds=condList(m),isPoly=m.id==='polymer';
+ $('#app').innerHTML=`
+ <h1>${m.name}</h1>
+ <p class="lead">${leadFor(m)}</p>
+ <section class="stage">
+  <canvas id="hero" width="1000" height="470" aria-label="محاكاة جبهة الإزاحة"></canvas>
+  <div class="legend"><span><i class="dot" style="background:${m.agent}"></i>محلول/عامل محقون</span><span><i class="dot" style="background:#bfe3e6"></i>منطقة مكنوسة</span><span><i class="dot" style="background:#8a4b08"></i>ضفة نفط</span><span><i class="dot" style="background:#f2b04a"></i>نفط متبقٍّ</span></div>
+  <div class="controls">
+   <div class="seg" role="group"><button id="btnBase">${isPoly?'ماء فقط':'بدون الطريقة'}</button><button id="btnAgent" class="on">${isPoly?'ماء + بوليمر':'مع الطريقة'}</button></div>
+   <div class="slider"><label><span>${isPoly?'لزوجة محلول البوليمر':'قوة آلية الطريقة'}</span><span id="strVal">${isPoly?'25 cp':'متوسطة'}</span></label>
+   <input id="str" type="range" min="1" max="60" value="25"></div>
+  </div>
+  <div class="metrics">
+   <div class="metric"><b id="mMob">—</b><span>${isPoly?'نسبة الحركية M':'قوة الدفع التوضيحية'}</span></div>
+   <div class="metric"><b id="mSweep">—</b><span>النفط المكنوس</span></div>
+   <div class="metric"><b id="mLeft">—</b><span>النفط المتروك</span></div>
+  </div>
+  <p class="note">أرقام توضيحية تعليمية لإظهار الفكرة، ليست تنبؤاً حقلياً. حدود الشروط من مقرر المادة.</p>
+  <p class="method"><b>منهجية الأرقام:</b> الزيادة التوضيحية في الاستخلاص هي فرق كفاءة الكنس المرئية بين جبهة منتظمة وجبهة ضعيفة، متناسبة مع تحقق شرط الآلية، نموذج تعليمي مبسط لا محاكاة مكمن ولا تنبؤاً حقلياً.</p>
+ </section>
+ <h2>لماذا تنجح؟</h2><p class="sub">ثلاث صور تختصر الطريقة كلها.</p>
+ <div class="why">${whyCards(m).map(([i,t,p])=>`<div class="wcard"><div class="ico">${i}</div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>
+ <h2>شروط المقرر</h2><p class="sub">المس أي شرط لتعرف لماذا وُضع.</p>
+ ${conds.length?`<div class="conds" id="conds"></div><div class="whybox" id="whybox"></div>`
+ :`<div class="whybox"><b>لا حدود جدولية مستقلة لهذه الطريقة بالمقرر.</b> ${(m.notes||[]).join(' ')} لا نخترع لها جدولاً؛ تُقيَّم بآليتها وتصميمها.</div>`}
+ ${(m.notes&&m.notes.length&&conds.length)?`<div class="sci"><b>ملاحظة علمية:</b> ${m.notes.join(' ')}</div>`:''}
+ <h2>أين تنكسر الطريقة؟</h2><p class="sub">حدود ومخاطر يجب معرفتها قبل اختيارها.</p>
+ <div class="limits">${limitsFor(m).map(([i,t,p])=>`<div class="lim"><div class="ico">${i}</div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>
+ <h2>طبّق بنفسك</h2><p class="sub">مكمنان، طريقة واحدة. ناقش الشروط أولاً، ثم نفّذ المسار كاملاً متصلاً.</p>
+ <div class="cases" id="cases"></div>
+ <div class="rule"><b>${m.summary[0]}.</b><span>${m.summary[1]||''}</span>
+ <br><button class="printbtn" onclick="window.print()">🖨 اطبع ملخص الطريقة</button></div>`;
+ if(conds.length){const box=$('#conds'),why=$('#whybox');
+  conds.forEach(([name,val,reason],i)=>{const b=document.createElement('button');
+   b.className='cond'+(i===Math.min(1,conds.length-1)?' on':'');
+   b.innerHTML=`<span>${name}</span><b>${val}</b>`;
+   b.onclick=()=>{box.querySelectorAll('.cond').forEach(c=>c.classList.remove('on'));b.classList.add('on');
+    why.innerHTML=`<b>لماذا ${name}؟</b> ${reason}`};box.appendChild(b);});
+  const d=Math.min(1,conds.length-1);why.innerHTML=`<b>لماذا ${conds[d][0]}؟</b> ${conds[d][2]}`;}
+ let agentOn=true,str=25,t=0;const hero=$('#hero'),ctx=hero.getContext('2d');
+ const fing=()=>isPoly?(agentOn?Math.max(0,1-str/45):1):(agentOn?.04:.55);
+ const gain=()=>agentOn&&str>=10;
+ function metrics(){const sweep=agentOn?Math.min(88,52+str*.95):41;
+  $('#mMob').textContent=isPoly?(((1/(agentOn?str:1))/(1/80))*.55).toFixed(1):(agentOn?(str/10).toFixed(1):'—');
+  $('#mSweep').textContent=Math.round(sweep)+'%';$('#mLeft').textContent=Math.round(100-sweep)+'%';
+  $('#strVal').textContent=isPoly?((agentOn?str:1)+' cp'):(str<20?'ضعيفة':str<40?'متوسطة':'قوية');}
+ function draw(){t+=.008;const cyc=Math.sin(t*.7)*.5+.5,front=.08+cyc*.84;
+  scene(hero,front,m.agent,gain(),fing(),
+   agentOn?'جبهة واحدة تكنس النفط أمامها':(isPoly?'أصابع ماء تسبق وتترك النفط':'دفع ضعيف يترك النفط'),
+   gain()?.45:.9,null,isPoly&&agentOn);
+  heroRaf=requestAnimationFrame(draw);}
+ const bb=$('#btnBase'),ba=$('#btnAgent');
+ bb.onclick=()=>{agentOn=false;bb.classList.add('on');ba.classList.remove('on');metrics()};
+ ba.onclick=()=>{agentOn=true;ba.classList.add('on');bb.classList.remove('on');metrics()};
+ $('#str').oninput=e=>{str=+e.target.value;if(!agentOn)ba.onclick();metrics()};
+ metrics();draw();
+ makeCase($('#cases'),m,true);makeCase($('#cases'),m,false);
+ window.scrollTo(0,0);
+}
+function caseSpecs(m,ok){
+ const base={API:32,visc:120,so:55,temp:65,depth:1800,lith:'رملي',perm:60};
+ if(m.id==='polymer')return ok?{API:28,visc:80,so:55,temp:60,depth:1800,lith:'رملي',perm:60}
+                              :{API:38,visc:8,so:55,temp:70,depth:1800,lith:'رملي',perm:80};
+ if(!ok){base.visc=8;base.API=38}
+ if(['steam-flood','cyclic-steam','in-situ-combustion','advanced-steam','modern-heating'].includes(m.id)){
+   Object.assign(base,{API:14,visc:800,so:60,temp:45,depth:700,perm:300});
+   if(!ok)Object.assign(base,{API:35,visc:5,depth:2800});}
+ if(['co2','nitrogen','hydrocarbon-gas'].includes(m.id)){
+   Object.assign(base,{API:34,visc:6,so:50,temp:80,depth:2200,perm:80});
+   if(!ok)Object.assign(base,{API:16,visc:300,depth:500});}
+ if(m.id==='microbial'){Object.assign(base,{API:24,visc:25,so:45,temp:55,depth:1500,perm:180});
+   if(!ok)Object.assign(base,{temp:120,perm:8});}
+ if(m.id==='horizontal'){Object.assign(base,{API:28,visc:40,so:50,temp:70,depth:1600,perm:50});
+   if(!ok)Object.assign(base,{perm:3,so:12});}
+ return base;
+}
+function specHTML(s){return `<div class="specs">
+ <span class="spec" data-k="api">API ‏${s.API}</span><span class="spec" data-k="visc">لزوجة ${s.visc} cp</span>
+ <span class="spec" data-k="so">تشبع ${s.so}%</span><span class="spec" data-k="temp">حرارة ${s.temp}°م</span>
+ <span class="spec" data-k="depth">عمق ${s.depth} م</span><span class="spec" data-k="rock">${s.lith}</span>
+ <span class="spec" data-k="perm">نفوذية ${s.perm} md</span></div>`}
+function makeCase(host,m,ok){
+ const s=caseSpecs(m,ok),isPoly=m.id==='polymer';
+ const div=document.createElement('article');div.className='case';
+ div.innerHTML=`<h3>${isPoly?(ok?'مكمن رملي مطابق':'مكمن نفطه خفيف'):(ok?'حالة مكمن مناسب':'حالة مكمن غير مناسب')}</h3>
+ ${specHTML(s)}
+ <div class="progress"><div><i></i>١ تشخيص</div><div><i></i>٢ شروط</div><div><i></i>٣ حقن</div><div><i></i>٤ حكم</div></div>
+ <canvas class="casecv" width="640" height="250"></canvas>
+ <div class="barlabel">معامل الاستخلاص التوضيحي</div>
+ <div class="barwrap"><div class="bar"><i></i></div><b class="pct">—</b></div>
+ <div class="compare"></div><div class="rf"></div>
+ <div class="panel">
+  <div><b>👆 افعل</b><span class="p-do"></span></div>
+  <div><b>👁 ترى</b><span class="p-see"></span></div>
+  <div><b>❓ لماذا</b><span class="p-why"></span></div>
+  <div class="decide"><b>➡ القرار التالي</b><span class="p-next"></span></div>
+ </div>
+ <button>ابدأ: شخّص المشكلة ←</button><div class="verdict"></div>`;
+ host.appendChild(div);
+ const btn=div.querySelector('button'),cv=div.querySelector('.casecv'),
+  bar=div.querySelector('.bar i'),pct=div.querySelector('.pct'),cmp=div.querySelector('.compare'),
+  rf=div.querySelector('.rf'),v=div.querySelector('.verdict'),
+  prog=[...div.querySelectorAll('.progress div')],chips={};
+ div.querySelectorAll('.specs span').forEach(c=>chips[c.dataset.k]=c);
+ const P={do:div.querySelector('.p-do'),see:div.querySelector('.p-see'),why:div.querySelector('.p-why'),next:div.querySelector('.p-next')};
+ const bar0=ok?32:38,bar1=ok?46:39;
+ const fing0=isPoly&&ok?.85:0,fing1=isPoly&&ok?.03:0;
+ const beforeLab=isPoly?(ok?'قبل البوليمر: سبق ماء واضح':'قبل الحقن: جبهة منتظمة أصلاً'):'قبل الحقن: نفط متبقٍّ واضح';
+ const conds=condList(m);
+ const keyMap={API:'api',viscosity_cp:'visc',oil_saturation_pct:'so',temperature_c:'temp',depth_m:'depth',lithology:'rock',permeability_md:'perm'};
+ const specVal={api:'API ‏'+s.API,visc:s.visc+' cp',so:s.so+'%',temp:s.temp+'°م',depth:s.depth+' م',rock:s.lith,perm:s.perm+' md'};
+ const mechKey=isPoly?'visc':(conds.length?keyMap[Object.keys(m.conditions||{})[1]]||'visc':'visc');
+ let stage=-1,raf=null;
+ function paint(fr,gain,lab,fing,agent,remain,remainLab){
+  scene(cv,fr,m.agent,gain,fing,lab,remain,remainLab,isPoly&&agent)}
+ function panel(a,b,c,d){P.do.textContent=a;P.see.textContent=b;P.why.textContent=c;P.next.textContent=d}
+ function progress(now){prog.forEach((d,j)=>d.className=j<now?'done':j===now?'now':'')}
+ function reset(){if(raf)cancelAnimationFrame(raf);raf=null;stage=-1;
+  paint(.06,false,beforeLab,fing0,false,.9,'نفط متبقٍّ قبل الحقن: '+(100-bar0)+'%');
+  cmp.className='compare';cmp.textContent='';rf.className='rf';rf.innerHTML='';
+  bar.style.width=bar0+'%';pct.textContent=bar0+'% قبل';v.textContent='';
+  prog.forEach(d=>d.className='');Object.values(chips).forEach(c=>c.className='spec');
+  btn.disabled=false;
+  panel('اضغط «ابدأ» لتشخيص المشكلة.','مواصفات المكمن في الأعلى.','لا طريقة قبل معرفة المشكلة.','شخّص أولاً، ثم ناقش الشروط.');
+  btn.textContent='ابدأ: شخّص المشكلة ←';}
+ function execute(){stage=99;btn.disabled=true;btn.textContent='جارٍ التنفيذ… من بئر الحقن إلى بئر الإنتاج';
+  progress(2);
+  panel('راقب الجبهة وهي تتقدم بلا توقف.','العامل يكنس من بئر الحقن نحو بئر الإنتاج.',
+   ok?m.mechanism:'الجبهة تتقدم شكلياً، لكن بلا ضفة نفط إضافية تُكنس.','الحكم عند وصول الجبهة.');
+  const t0=performance.now(),dur=7000;
+  function frame(now){const u=Math.min(1,(now-t0)/dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+   const front=.06+e*.88,barV=bar0+(bar1-bar0)*e;
+   const lab=u<.35?'الجبهة تنطلق من بئر الحقن':u<.78?(ok?'كنس واسع: ضفة نفط تتقدم':'جبهة بلا ضفة نفط: لا مكسب'):(ok?'النفط وصل بئر الإنتاج ✓':'نفط متروك رغم الحقن ✗');
+   paint(front,ok,lab,fing0+(fing1-fing0)*e,true,.9+((ok?.32:.9)-.9)*e,
+    u>.45?((ok?'':'⚠ ')+'نفط متبقٍّ بعد الحقن: '+(100-bar1)+'%'):null);
+   bar.style.width=barV+'%';pct.textContent=barV.toFixed(ok?0:1)+'%';
+   if(u<1){raf=requestAnimationFrame(frame);return}
+   raf=null;stage=100;btn.disabled=false;btn.textContent='إعادة التجربة ↺';
+   prog.forEach(d=>d.className='done');
+   panel('قارن قبل وبعد.','النقط الداكنة هي النفط المتبقي في الصخر.',
+    ok?'عالجت المشكلة الصحيحة بالشروط الصحيحة.':'سلامة التنفيذ لا تعوّض غياب الملاءمة.',
+    ok?'اعتمد الطريقة هنا.':'اختر طريقة أخرى وعلّل من الشروط.');
+   pct.textContent=bar0+'% ← '+bar1+'%';
+   cmp.textContent='المتبقي: '+(100-bar0)+'% قبل ← '+(100-bar1)+'% بعد '+(ok?'✓ نقص واضح':'✗ تقريباً لم يتغيّر');
+   cmp.className='compare '+(ok?'ok':'bad');
+   v.textContent=ok?'✓ طريقة مناسبة: عالجت المشكلة الصحيحة.':'✗ غير مناسبة هنا: اختر طريقة أخرى.';
+   v.className='verdict '+(ok?'ok':'bad');
+   rf.className='rf show '+(ok?'ok':'bad');
+   rf.innerHTML='<div class="t">معامل الاستخلاص بعد التجربة (توضيحي)</div>'
+    +'<div class="big">'+bar0+'% ← '+bar1+'%</div>'
+    +'<div class="delta">الزيادة: +'+(bar1-bar0)+' نقطة مئوية</div>'
+    +'<div class="link">النفط المتبقي = ١٠٠ − الاستخلاص: '+(100-bar0)+'% ← '+(100-bar1)+'%</div>'
+    +'<div class="judge">'+(ok?'✓ مكسب حقيقي: الاستخلاص ارتفع والمتبقي نقص.':'✗ لا مكسب يُذكر: الاستخلاص لم يتحرك تقريباً.')+'</div>';}
+  raf=requestAnimationFrame(frame);}
+ btn.onclick=()=>{
+  if(stage===100){reset();return}
+  if(stage===98){execute();return}
+  stage++;
+  if(stage===0){progress(0);paint(.06,false,beforeLab,fing0,false,.9,'نفط متبقٍّ قبل الحقن: '+(100-bar0)+'%');
+   panel('قارن مواصفات المكمن بآلية الطريقة.',
+    isPoly?(ok?'نفط 80 cp، والماء يسبقه بأصابع.':'نفط 8 cp فقط، خفيف أصلاً.'):(ok?'المشكلة هي ما تعالجه الآلية.':'المشكلة ليست ما تعالجه الآلية.'),
+    isPoly?(ok?'المشكلة سبق ماء، وهي ما يعالجه البوليمر.':'لا سبق ماء يُذكر، فلا مشكلة يعالجها البوليمر.'):'شرط الآلية قبل بقية الشروط.',
+    'ناقش الشروط شرطاً شرطاً.');
+   btn.textContent='ناقش الشروط ←';return;}
+  const ci=stage-1;
+  if(ci<conds.length){progress(1);
+   const [name,val,reason]=conds[ci];
+   const keys=Object.keys(m.conditions||{});const k=ci<keys.length?keyMap[keys[ci]]:null;
+   const miss=!ok&&k===mechKey;
+   if(k&&chips[k])chips[k].className='spec '+(miss?'bad':'ok');
+   const last=ci===conds.length-1;
+   panel('افحص هذا الشرط وحده: '+name+'.',
+    (k?specVal[k]+' مقابل حد المقرر '+val+(miss?' ✗':' ✓'):val),
+    reason,last?'احكم على الملاءمة، ثم نفّذ.':'الشرط التالي: '+conds[ci+1][0]+'.');
+   btn.textContent=last?'احكم على الملاءمة ←':'الشرط التالي: '+conds[ci+1][0]+' ←';return;}
+  if(!conds.length&&stage===1){progress(1);
+   panel('لا حدود جدولية بالمقرر.','الحكم على الآلية والملاءمة.','لا نخترع جدولاً غير موجود.','احكم ثم نفّذ لترى.');
+   btn.textContent='احكم على الملاءمة ←';return;}
+  stage=98;progress(2);
+  panel('احكم قبل التنفيذ.',
+   ok?'كل الشروط محققة، وشرط الآلية محقق أولاً.':'أكثرية الشروط محققة، وشرط الآلية غائب.',
+   ok?'الملاءمة تامة: المشكلة والشروط يسمحان بالحل.':'أكثرية الشروط لا تعوّض شرط آلية الطريقة؛ نفّذ لترى بنفسك.',
+   'اضغط «تنفيذ» لترى المسار كاملاً متصلاً.');
+  btn.textContent='تنفيذ كامل: من بئر الحقن إلى بئر الإنتاج ←';};
+ reset();
+}
+/* ---------- Training ---------- */
+const ARCH=[
+ {name:'نفط ثقيل ضحل',API:13,visc:900,so:62,temp:42,depth:650,lith:'رملي',perm:350},
+ {name:'نفط متوسط لزج',API:30,visc:120,so:55,temp:65,depth:1800,lith:'رملي',perm:60},
+ {name:'نفط خفيف عميق',API:36,visc:5,so:48,temp:85,depth:2400,lith:'رملي',perm:90},
+ {name:'حقل كلسي (مسألة المقرر)',API:15,visc:67,so:65,temp:65,depth:1600,lith:'كلسي',perm:27},
+ {name:'مكمن حار عميق',API:33,visc:8,so:42,temp:125,depth:2900,lith:'رملي',perm:45},
+ {name:'مكمن ضعيف النفوذية',API:28,visc:35,so:50,temp:70,depth:1700,lith:'رملي',perm:6},
+ {name:'مكمن معتدل للجرثومية',API:24,visc:25,so:45,temp:55,depth:1400,lith:'كربوناتي',perm:200},
+ {name:'نفط خفيف ضحل',API:38,visc:4,so:40,temp:50,depth:800,lith:'رملي',perm:120}];
+function check(m,s){ // returns [score0..1, reasons[]] using course limits where present
+ const R=[];let ok=0,n=0;const t=(cond,label)=>{n++;if(cond)ok++;R.push((cond?'✓ ':'✗ ')+label)};
+ switch(m.id){
+ case 'polymer':t(s.API>25,'كثافة أكبر من 25');t(s.visc>=100&&s.visc<=150,'لزوجة 100–150');t(s.so>10,'تشبع أكبر من 10%');t(s.temp<93,'حرارة أقل من 93');t(s.lith==='رملي','صخر رملي');t(s.perm>=30&&s.perm<=100,'نفوذية 30–100');break;
+ case 'surfactant':t(s.API>20,'كثافة أكبر من 20');t(s.visc<50,'لزوجة أقل من 50');t(s.so>25,'تشبع أكبر من 25%');t(s.temp<150,'حرارة أقل من 150');t(s.perm>10,'نفوذية أكبر من 10');break;
+ case 'alkaline':t(s.API>20,'كثافة أكبر من 20');t(s.visc<35,'لزوجة أقل من 35');t(s.so>35,'تشبع أكبر من 35%');t(s.temp<93,'حرارة أقل من 93');t(s.lith==='رملي','صخر رملي');t(s.perm>10,'نفوذية أكبر من 10');break;
+ case 'co2':t(s.API>25,'كثافة أكبر من 25');t(s.visc<15,'لزوجة أقل من 15');t(s.so>30,'تشبع أكبر من 30%');t(s.depth>600,'عمق كافٍ للامتزاج');break;
+ case 'steam-flood':case 'cyclic-steam':t(s.API<20,'نفط ثقيل');t(s.visc>50,'لزوجة أكبر من 50');t(s.so>35,'تشبع أكبر من 35%');t(s.depth<1200,'عمق أقل من 1200');break;
+ case 'in-situ-combustion':t(s.API>=10&&s.API<=20,'كثافة 10–20');t(s.visc>10,'لزوجة أكبر من 10');t(s.so>40,'تشبع أكبر من 40%');t(s.depth<1800,'عمق ضمن الحد');t(s.perm>10,'نفوذية أكبر من 10');break;
+ case 'microbial':t(s.API>15,'كثافة أكبر من 15');t(s.visc>=5&&s.visc<=50,'لزوجة 5–50');t(s.temp<80,'حرارة أقل من 80 للتكاثر');t(s.depth<2400,'عمق أقل من 2400');t(s.perm>=100&&s.perm<=300,'نفوذية 100–300');break;
+ default: // no course table: mechanism fit, labelled educational
+   const heavy=s.visc>100,light=s.visc<20;
+   if(m.family==='حرارية'){t(heavy,'مشكلة لزوجة عالية');t(s.depth<1500,'عمق لا يسرق الحرارة')}
+   else if(m.family.startsWith('غازية')){t(light,'نفط خفيف');t(s.depth>1000,'ضغط/عمق كافٍ')}
+   else if(m.id==='horizontal'){t(s.perm>=20,'نفوذية تسمح بالجمع');t(s.so>25,'هدف كافٍ')}
+   else{t(s.so>25,'هدف متبقٍ كافٍ');t(s.perm>10,'نفوذية تسمح بالوصول')}
+   R.push('ℹ لا حدود جدولية بالمقرر: حكم آلية تعليمي');
+ }
+ return [n?ok/n:0,R];
+}
+let trainScore=0,trainN=0;
+function renderTrain(){
+ const a=ARCH[Math.floor(Math.random()*ARCH.length)];
+ const s={...a,API:a.API+Math.round(Math.random()*4-2),visc:Math.max(2,Math.round(a.visc*(0.8+Math.random()*.4))),
+  so:Math.min(75,Math.max(15,a.so+Math.round(Math.random()*10-5))),temp:a.temp+Math.round(Math.random()*10-5),
+  depth:a.depth+Math.round(Math.random()*300-150),perm:Math.max(2,Math.round(a.perm*(0.7+Math.random()*.6)))};
+ $('#app').innerHTML=`<div class="strip"><b>🎯 تدريب اختيار الطريقة</b> — مكمن مولّد بمواصفات واقعية ضمن حدود المقرر. اختر الطريقة، ناقش الشروط، ثم نفّذ وشاهد الكنس والمتبقي والاستخلاص.</div>
+ <section class="sec"><h2><span class="num">1</span>${a.name}</h2>${specHTML(s)}
+ <p>أي طريقة تختار لهذا المكمن؟</p>
+ <select id="pick"><option value="">— اختر الطريقة —</option>${DATA.methods.map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}</select>
+ <button class="btn alt" id="discuss">ناقش الشروط شرطاً شرطاً</button>
+ <div id="treasons"></div><canvas id="tcv" width="1000" height="430"></canvas>
+ <button class="btn" id="exec" disabled>تنفيذ كامل: من بئر الحقن إلى بئر الإنتاج</button>
+ <div id="tout"></div><button class="btn warn" id="new">مكمن جديد</button>
+ <p style="text-align:center;font-weight:800">نتيجتك: ${trainScore} من ${trainN} اختيارات ناجحة</p></section>`;
+ const cv=$('#tcv');scene(cv,.04,'#5aa9e6',false,0,'المكمن قبل أي حقن: نفط متبقٍّ واضح');
+ let chosen=null,score=0;
+ $('#discuss').onclick=()=>{const id=$('#pick').value;if(!id)return alert('اختر طريقة أولاً');
+  chosen=DATA.methods.find(m=>m.id===id);[score]=[check(chosen,s)[0]];
+  const reasons=check(chosen,s)[1];
+  $('#treasons').innerHTML=`<div class="panel">${reasons.map(r=>`<div>${r}</div>`).join('')}</div>
+  <div class="rec ${score>=.7?'ok':'bad'}">${score>=.7?'الملاءمة جيدة: نفّذ وشاهد الكنس':'الملاءمة ضعيفة: نفّذ لترى الفشل بعينك ثم اختر أخرى'}</div>`;
+  $('#exec').disabled=false;scene(cv,.04,chosen.agent,score>=.7,0,'قبل التنفيذ');};
+ $('#exec').onclick=()=>{const ok=score>=.7;$('#exec').disabled=true;const t0=performance.now();
+  const tick=t=>{const f=.04+.92*Math.min(1,(t-t0)/7000);
+   scene(cv,f,chosen.agent,ok,chosen.id==='polymer'&&ok?.03:0,
+     f<.5?'الجبهة تتقدم أثناء التنفيذ المتصل':ok?'ضفة النفط تقترب من الإنتاج':'جبهة بلا ضفة نفط: لا مكسب');
+   if(f<.96)requestAnimationFrame(tick);else{
+     scene(cv,.96,chosen.agent,ok,0,ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن ✗');
+     const gain=ok?Math.round(8+score*8):Math.round(score*2),before=34;
+     trainN++;if(ok)trainScore++;
+     $('#tout').innerHTML=`<div class="rec ${ok?'ok':'bad'}">معامل الاستخلاص ${before}% ← ${before+gain}% (+${gain})<br>
+     النفط المتبقي ${100-before}% ← ${100-before-gain}% — ${ok?'اختيار ناجح ✓':'اختيار غير مناسب ✗ اختر طريقة أخرى وعلّل من الشروط أعلاه'}</div>
+     <p style="text-align:center;font-weight:800">نتيجتك: ${trainScore} من ${trainN}</p>`;}};
+  requestAnimationFrame(tick);};
+ $('#new').onclick=renderTrain;window.scrollTo(0,0);
+}
+/* ---------- Compare two methods ---------- */
+function methodOptions(sel){return DATA.methods.map(m=>`<option value="${m.id}" ${m.id===sel?'selected':''}>${m.name}</option>`).join('')}
+function renderCompare(){
+ $('#app').innerHTML=`<div class="strip"><b>⚖ مقارنة طريقتين جنباً إلى جنب</b> — نفس المكمن، نفس التنفيذ المتصل، والفرق يظهر بعينك: كنساً ومتبقياً واستخلاصاً.</div>
+ <section class="sec"><h2><span class="num">1</span>اختر المكمن والطريقتين</h2>
+ <label><b>المكمن</b></label><select id="cres">${ARCH.map((a,i)=>`<option value="${i}">${a.name} — ${a.API} °API، ${a.visc} cp، تشبع ${a.so}%، ${a.temp}°م، ${a.depth} م، ${a.lith}، ${a.perm} md</option>`).join('')}</select>
+ <div class="duo" style="margin-top:12px">
+  <div><label><b>الطريقة الأولى</b></label><select id="cm1">${methodOptions('polymer')}</select></div>
+  <div><label><b>الطريقة الثانية</b></label><select id="cm2">${methodOptions('co2')}</select></div></div>
+ <button class="btn alt" id="cdiscuss">ناقش شروط الطريقتين شرطاً شرطاً</button>
+ <div class="duo" id="creasons"></div>
+ <button class="btn" id="cexec" disabled>تنفيذ متزامن كامل: من بئر الحقن إلى بئر الإنتاج</button>
+ <div class="duo">
+  <div><h3 id="ct1" style="text-align:center"></h3><canvas id="ccv1" width="700" height="380"></canvas><div id="cout1"></div></div>
+  <div><h3 id="ct2" style="text-align:center"></h3><canvas id="ccv2" width="700" height="380"></canvas><div id="cout2"></div></div>
+ </div><div id="cverdict"></div>
+ <p style="text-align:center;color:#546e7a">أرقام الاستخلاص توضيحية تعليمية، والحكم من شروط جدول المقرر حيث وجدت، وآلية تعليمية موسومة حيث لا جدول.</p></section>`;
+ const cv1=$('#ccv1'),cv2=$('#ccv2');
+ scene(cv1,.04,'#5aa9e6',false,0,'قبل التنفيذ');scene(cv2,.04,'#ef9a9a',false,0,'قبل التنفيذ');
+ let pair=null;
+ $('#cdiscuss').onclick=()=>{
+  const s=ARCH[+$('#cres').value];
+  const m1=DATA.methods.find(m=>m.id===$('#cm1').value),m2=DATA.methods.find(m=>m.id===$('#cm2').value);
+  if(m1===m2)return alert('اختر طريقتين مختلفتين للمقارنة');
+  const [sc1,r1]=check(m1,s),[sc2,r2]=check(m2,s);pair={s,m1,m2,sc1,sc2};
+  $('#ct1').textContent=m1.name;$('#ct2').textContent=m2.name;
+  $('#creasons').innerHTML=[[m1,r1,sc1],[m2,r2,sc2]].map(([m,r,sc])=>
+   `<div class="card"><b>${m.name}</b><div class="panel" style="grid-template-columns:1fr">${r.map(x=>`<div>${x}</div>`).join('')}</div>
+   <div class="rec ${sc>=.7?'ok':'bad'}">ملاءمة الشروط: ${Math.round(sc*100)}%</div></div>`).join('');
+  scene(cv1,.04,m1.agent,sc1>=.7,0,'قبل التنفيذ: نفط متبقٍّ واضح');
+  scene(cv2,.04,m2.agent,sc2>=.7,0,'قبل التنفيذ: نفط متبقٍّ واضح');
+  $('#cout1').innerHTML=$('#cout2').innerHTML=$('#cverdict').innerHTML='';
+  $('#cexec').disabled=false;};
+ $('#cexec').onclick=()=>{if(!pair)return;$('#cexec').disabled=true;
+  const {m1,m2,sc1,sc2}=pair,ok1=sc1>=.7,ok2=sc2>=.7,t0=performance.now();
+  const tick=t=>{const f=.04+.92*Math.min(1,(t-t0)/7000);
+   [[cv1,m1,ok1],[cv2,m2,ok2]].forEach(([cv,m,ok])=>scene(cv,f,m.agent,ok,
+     m.id==='polymer'&&ok?.03:0,f<.5?'الجبهة تتقدم وتكنس':ok?'ضفة النفط تقترب من الإنتاج':'جبهة بلا ضفة نفط: لا مكسب'));
+   if(f<.96)requestAnimationFrame(tick);else{
+    [[cv1,m1,ok1,sc1,'#cout1'],[cv2,m2,ok2,sc2,'#cout2']].forEach(([cv,m,ok,sc,out])=>{
+     scene(cv,.96,m.agent,ok,0,ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن ✗');
+     const gain=ok?Math.round(8+sc*8):Math.round(sc*2),before=34;
+     $(out).innerHTML=`<div class="rec ${ok?'ok':'bad'}">معامل الاستخلاص ${before}% ← ${before+gain}% (+${gain})<br>النفط المتبقي ${100-before}% ← ${100-before-gain}%</div>`;});
+    const win=sc1===sc2?null:(sc1>sc2?m1:m2),lose=win===m1?m2:m1;
+    $('#cverdict').innerHTML=`<div class="rec ${win?'ok':'bad'}">${win?`🏆 الأنسب لهذا المكمن: ${win.name}`:'تعادل بالملاءمة: الحسم بالاقتصاد والتشغيل'}<br>
+    <small>${win?`لأن شروطها وشرط آليتها تحققا أكثر من ${lose.name} على نفس المواصفات، فكان الكنس أوسع والمتبقي أقل.`:'الطريقتان متقاربتان بالشروط، فيحسم القرار عامل الكلفة والمصدر والمخاطر.'}</small></div>`;
+    $('#cexec').disabled=false;$('#cexec').textContent='إعادة التنفيذ المتزامن';}};
+  requestAnimationFrame(tick);};
+ window.scrollTo(0,0);
+}
+/* ---------- Visual decision map ---------- */
+const MAPQ=[
+ {q:'هل توجد حاجة اقتصادية لزيادة الإنتاج؟',why:'أول شرط لتطبيق EOR عامل اقتصادي: بلا مكسب يستحق الكلفة لا مشروع.',no:['لا EOR الآن','راجع الاقتصاد أولاً؛ التقنية بلا جدوى لا تُطبق.',null]},
+ {q:'هل أصبحت الطرق الثانوية غير فعالة ومكلفة؟',why:'نلجأ للمعزز عندما يضعف الدفع الثانوي وترتفع كلفة البرميل منه.',no:['استمر بالثانوي','حسّن الغمر/الدعم الحالي وراقب، فالمعزز قبل وقته هدر.',null]},
+ {q:'هل النفط ثقيل جداً ولا يتحرك تقريباً؟',why:'المشكلة لزوجة: الحل يخفضها بالحرارة لا يدفعها كما هي.',yes:['عائلة حرارية','بخار مستمر/دوري أو حرق بالموضع حسب العمق والسماكة.','steam-flood']},
+ {q:'هل يسبق الماء النفط بأصابع ويتركه؟',why:'المشكلة نسبة حركية: نثخّن الماء ليكنس جبهة واحدة.',yes:['عائلة كيميائية — تحكم بالحركية','حقن البوليمرات هو جواب سبق الماء.','polymer']},
+ {q:'هل النفط ملتصق بالصخر ومحبوس بالمسام؟',why:'المشكلة توتر بيني وبلل: نفكه كيميائياً من سطح الصخر.',yes:['عائلة كيميائية — فك الالتصاق','مقللات توتر/قلوي/مشترك ASP حسب الصخر والملوحة.','surfactant']},
+ {q:'هل النفط خفيف والمكمن عميق عالي الضغط؟',why:'العمق يعطي ضغط الامتزاج، والغاز يذوب ويدفع.',yes:['عائلة غازية','ثاني أكسيد الكربون أو نيتروجين/غاز مخصب حسب المصدر والامتزاج.','co2']},
+ {q:'هل الحرارة معتدلة والنفوذية جيدة؟',why:'البكتيريا تحتاج بيئة تعيش وتتكاثر فيها داخل المكمن.',yes:['عائلة جرثومية','الطرق الجرثومية MEOR ضمن حدود الحرارة والنفوذية بالمقرر.','microbial']},
+ {q:'هل الطبقة رقيقة والتلامس مع النفط ضعيف؟',why:'المشكلة هندسة تلامس لا كيمياء: نطيل التلامس أفقياً.',yes:['تقنية تلامس','الحفر الأفقي يجمع من طول الطبقة بدل نقطة واحدة.','horizontal'],
+  no:['راجع التشخيص','لا مشكلة حاكمة واضحة: أعد قياس المواصفات وناقش شروط كل عائلة بالتدريبات.',null]}];
+function renderMap(){
+ let i=0;const trail=[];
+ const draw=()=>{
+  if(i>=MAPQ.length)return;
+  const item=MAPQ[i];
+  $('#app').innerHTML=`<div class="strip"><b>🧭 خريطة قرار بصرية</b> — من مواصفات المكمن، سؤالاً سؤالاً، إلى العائلة ثم الطريقة. كل تفرع معلّل.</div>
+  <section class="sec qbox"><div class="trail">${trail.map(t=>`<span>${t}</span>`).join('')||'<span>ابدأ من الاقتصاد</span>'}</div>
+  <div class="steps">${MAPQ.map((_,j)=>`<span class="${j<i?'done':j===i?'on':''}">${j+1}</span>`).join('')}</div>
+  <div class="q">${item.q}</div><p style="font-size:19px">❓ لماذا نسأل؟ ${item.why}</p>
+  <div class="yn"><button class="btn" id="myes">نعم ✓</button><button class="btn warn" id="mno">لا ✗</button></div>
+  <div id="mout"></div><button class="btn alt" id="mrestart">إعادة الخريطة</button></section>`;
+  const answer=yes=>{
+   trail.push((yes?'نعم: ':'لا: ')+item.q.replace('هل ','').replace('؟',''));
+   const end=yes?item.yes:item.no;
+   if(end){const [fam,why,mid]=end;
+    $('#mout').innerHTML=`<div class="rec ${mid?'ok':'bad'}">🏁 ${fam}<br><small>${why}</small></div>
+    ${mid?`<button class="btn" id="mgo">افتح قسم الطريقة وطبّق بنفسك</button>`:''}`;
+    document.querySelectorAll('#myes,#mno').forEach(b=>b.disabled=true);
+    if(mid)$('#mgo').onclick=()=>{cur=DATA.methods.find(m=>m.id===mid);render()};
+   }else{i++;draw()}};
+  $('#myes').onclick=()=>answer(true);$('#mno').onclick=()=>answer(false);
+  $('#mrestart').onclick=renderMap;};
+ draw();window.scrollTo(0,0);
+}
+
+render();
+</script></body></html>
