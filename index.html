@@ -128,7 +128,7 @@ a.print{display:inline-block;text-align:center;background:#fff;color:var(--ink);
 label{font-weight:800}
 
 .renderimg{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}
-.stagevis,.casevis{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#e8e2d4;line-height:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:8px 0 2px;font-size:13px;font-weight:700;color:#33413c}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}.stagevis,.casevis{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#e8e2d4;line-height:0}
 .stagevis img,.casevis img{width:100%;height:auto;display:block}
 .stagevis canvas,.casevis canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:transparent}
 .simprog{height:10px;background:#eee3cb;border-radius:999px;overflow:hidden;margin:8px 0;display:none}
@@ -173,36 +173,304 @@ function animateTimed(dur,onFrame,onDone){
  return ()=>{done=true;clearInterval(iv);clearTimeout(safe)};
 }
 
-/* Application ON the Blender image: sweep/front/fingering/oil-bank drawn over
-   the render's reservoir zone (all renders share layout: injector well left
-   x~21%, producer right x~79%, reservoir band y~50%-84%). */
+/* Mechanism animation ON the Blender image: the reservoir band of every render
+   shares layout (injector x~195, producer x~730, band y 302-500 of 960x598).
+   Draws a sharp advancing front, textured swept zone, moving oil bank,
+   mobilised oil droplets flowing to the producer, residual droplets behind,
+   and mechanism-specific particles (polymer chains, micelles, gas bubbles,
+   steam, flame, bacteria...) so the student SEES what the agent does. */
+function mechFamily(id){
+ if(id==='polymer')return 'polymer';
+ if(['surfactant','alkaline','mixed-chemical','emulsion-micellar'].includes(id))return 'chemical';
+ if(['co2','nitrogen','hydrocarbon-gas'].includes(id))return 'gas';
+ if(id==='in-situ-combustion')return 'combustion';
+ if(['steam-flood','cyclic-steam','advanced-steam','modern-heating'].includes(id))return 'thermal';
+ if(id==='microbial')return 'microbial';
+ if(id==='horizontal')return 'horizontal';
+ if(id==='vibration-infill')return 'vibration';
+ return 'generic';
+}
+function seededRand(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 function overlaySweep(cv,o){
  const x=cv.getContext('2d'),W=cv.width,H=cv.height,sx=W/960,sy=H/598;
+ const t=o.t||0,fam=mechFamily(o.method||'');
  x.clearRect(0,0,W,H);
- const x0=202*sx,x1=758*sx,y0=302*sy,y1=500*sy;
- const fr=Math.max(0,Math.min(1,o.front||0)),fx=x0+(x1-x0)*fr;
- if(fr>0.008){
-  x.beginPath();x.moveTo(140*sx,y0);
-  for(let i=0;i<=24;i++){const y=y0+(y1-y0)*i/24;
-   const fing=(o.fing||0)*78*sx*Math.sin(i*2.6)*Math.sin(i*1.35+1);
-   x.lineTo(Math.max(140*sx,fx+fing),y);}
-  x.lineTo(140*sx,y1);x.closePath();
-  x.fillStyle=o.gain?'rgba(16,150,110,.30)':'rgba(70,130,200,.30)';x.fill();
-  x.strokeStyle=o.gain?'#0a7a55':'#2f66aa';x.lineWidth=5*sx;x.stroke();
-  if(o.gain&&fr<0.98){x.fillStyle='rgba(80,40,5,.42)';
-   x.fillRect(fx+5*sx,y0,Math.min(44*sx,Math.max(0,x1-fx-5*sx)),y1-y0);}
-  x.fillStyle='rgba(255,255,255,.92)';x.font='bold '+Math.round(30*sx)+'px sans-serif';x.textAlign='center';
-  for(let i=0;i<3;i++){const ax=140*sx+(fx-140*sx)*(0.3+0.25*i);
-   if(ax<fx-26*sx)x.fillText('➜',ax,(y0+y1)/2+10*sy);}
+ const RX0=132*sx,RX1=800*sx,RY0=296*sy,RY1=502*sy;      // reservoir band in render
+ const IX=196*sx,PX=728*sx;                               // injector / producer wells
+ const fr=Math.max(0,Math.min(1,o.front||0));
+ const fing=Math.max(0,Math.min(1,o.fing||0));
+ const fx=IX+(PX-IX)*fr;                                  // front position
+ const bankW=(o.gain?52:20)*sx;
+ const rnd=seededRand(12345);
+ // deterministic droplet field across the band
+ const drops=[];for(let i=0;i<90;i++)drops.push({u:rnd(),v:rnd(),r:3.5+rnd()*4.5,ph:rnd()*6.28});
+ const parts=[];for(let i=0;i<34;i++)parts.push({u:rnd(),v:rnd(),sp:.5+rnd(),ph:rnd()*6.28,sz:.7+rnd()*.7});
+ x.save();
+ x.beginPath();x.roundRect(RX0,RY0,RX1-RX0,RY1-RY0,10*sx);x.clip();
+ if(fr>0.004){
+  // ---- swept zone behind front: strong agent colour + moving texture
+  const sweptCol=fam==='combustion'?'rgba(70,66,62,.78)':fam==='thermal'?'rgba(240,140,40,.55)':
+    fam==='gas'?'rgba(90,180,220,.50)':fam==='microbial'?'rgba(90,190,110,.50)':
+    o.gain?'rgba(0,150,170,.55)':'rgba(70,130,200,.45)';
+  x.beginPath();x.moveTo(RX0,RY0);
+  for(let i=0;i<=28;i++){const y=RY0+(RY1-RY0)*i/28;
+   const wob=(o.gain?4:10)*sx*Math.sin(i*1.7+t*2);
+   x.lineTo(fx+wob,y);}
+  x.lineTo(RX0,RY1);x.closePath();x.fillStyle=sweptCol;x.fill();
+  // flowing texture stripes inside swept zone
+  x.save();x.clip();
+  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3*sx;
+  for(let rI=0;rI<5;rI++){const y=RY0+(RY1-RY0)*(0.14+0.18*rI);
+   x.beginPath();
+   for(let px=RX0;px<=fx;px+=14*sx)x.lineTo(px,y+5*sy*Math.sin(px/(38*sx)-t*4+rI*1.6));
+   x.stroke();}
+  x.restore();
+  // ---- fingering tongues racing ahead (failure)
+  if(fing>0.25&&(!o.gain||fing>0.6)){
+   for(let fI=0;fI<4;fI++){
+    const fy=RY0+(RY1-RY0)*(0.16+0.22*fI);
+    const len=fing*(PX-fx)*(0.55+0.4*Math.sin(fI*2.3+1)**2)*Math.min(1,fr*1.6);
+    if(len>14*sx){
+     x.beginPath();
+     x.moveTo(fx-6*sx,fy-11*sy);
+     x.quadraticCurveTo(fx+len*.6,fy-13*sy+6*sy*Math.sin(t*3+fI),fx+len,fy);
+     x.quadraticCurveTo(fx+len*.6,fy+13*sy,fx-6*sx,fy+11*sy);
+     x.closePath();x.fillStyle='rgba(70,150,230,.75)';x.fill();
+     x.strokeStyle='#1c5fa8';x.lineWidth=2.5*sx;x.stroke();
+    }}}
+  // ---- oil bank band just ahead of front
+  if(fr<0.99){
+   const bx=Math.min(fx+4*sx,PX-8*sx),bw=Math.min(bankW,Math.max(0,PX-bx));
+   if(bw>4*sx){
+    const g=x.createLinearGradient(bx,0,bx+bw,0);
+    g.addColorStop(0,'rgba(70,35,4,.88)');g.addColorStop(1,'rgba(120,65,10,.55)');
+    x.fillStyle=g;x.fillRect(bx,RY0,bw,RY1-RY0);
+    // dense droplets inside bank, jittering forward
+    for(let i=0;i<26;i++){const d=drops[i];
+     const dx=bx+((d.u*0.9+0.05)*bw+((t*22*d.sp)%(bw*.5)))%bw;
+     const dy=RY0+8*sy+d.v*(RY1-RY0-16*sy);
+     x.beginPath();x.arc(dx,dy,(d.r+1.5)*sx,0,6.29);
+     x.fillStyle='rgba(45,22,2,.95)';x.fill();
+     x.beginPath();x.arc(dx-d.r*.3*sx,dy-d.r*.3*sy,d.r*.35*sx,0,6.29);
+     x.fillStyle='rgba(255,210,140,.8)';x.fill();}
+   }}
+  // ---- sharp front line with glow
+  x.beginPath();
+  for(let i=0;i<=28;i++){const y=RY0+(RY1-RY0)*i/28;
+   const wob=(o.gain?4:10)*sx*Math.sin(i*1.7+t*2);
+   i?x.lineTo(fx+wob,y):x.moveTo(fx+wob,y);}
+  x.strokeStyle=fam==='combustion'?'#ff5a1f':'#ffffff';x.lineWidth=7*sx;
+  x.shadowColor=fam==='combustion'?'#ff7a00':'rgba(0,120,160,.9)';x.shadowBlur=14*sx;
+  x.stroke();x.shadowBlur=0;
+  x.strokeStyle=fam==='combustion'?'#ffd23f':'#065a70';x.lineWidth=2.5*sx;x.stroke();
  }
+ // ---- oil droplets: ahead = many, mobilised near bank flow to producer,
+ //      behind front = few residual only
+ for(const d of drops){
+  const dx0=RX0+14*sx+d.u*(RX1-RX0-28*sx),dy0=RY0+12*sy+d.v*(RY1-RY0-24*sy);
+  if(fr>0.004&&dx0<fx-6*sx){
+   if(d.u%0.14>0.035)continue; // most swept away: sparse residual
+   x.beginPath();x.arc(dx0,dy0,d.r*.75*sx,0,6.29);
+   x.fillStyle='rgba(80,45,8,.85)';x.fill();continue;
+  }
+  let dx=dx0,dy=dy0+2*sy*Math.sin(t*2+d.ph);
+  const nearBank=fr>0.004&&dx0<fx+bankW+90*sx;
+  if(nearBank&&o.gain){ // mobilised: stream right toward producer, faster near bank
+   const pull=Math.max(0,1-(dx0-fx)/(bankW+90*sx));
+   dx=dx0+pull*((t*46)%70)*sx; dy=dy0-pull*10*sy*Math.sin(t*3+d.ph);
+   if(dx>PX-6*sx)continue; // produced
+  }
+  if(fam==='vibration')dx+=3*sx*Math.sin(t*22+d.ph);
+  const swell=(fam==='gas'&&nearBank)?1.45:1;
+  x.beginPath();x.arc(dx,dy,d.r*swell*sx,0,6.29);
+  x.fillStyle=(fam==='gas'&&nearBank)?'rgba(190,130,60,.95)':'rgba(95,52,8,.95)';x.fill();
+  x.beginPath();x.arc(dx-d.r*.3*sx,dy-d.r*.3*sy,d.r*.35*sx,0,6.29);
+  x.fillStyle='rgba(255,215,150,.85)';x.fill();
+ }
+ // ---- agent particles flowing injector -> front
+ if(fr>0.01){
+  const span=Math.max(30*sx,fx-RX0);
+  for(const p of parts){
+   const flow=((p.u+t*0.055*p.sp)%1);
+   const px=RX0+10*sx+flow*span;
+   const py=RY0+14*sy+p.v*(RY1-RY0-28*sy)+4*sy*Math.sin(t*3+p.ph);
+   if(px>fx-4*sx&&fam!=='combustion')continue;
+   drawAgentParticle(x,fam,px,py,p,t,sx,sy,o);
+  }
+  // injector jets at perforations
+  for(let j=0;j<4;j++){const jy=RY0+(RY1-RY0)*(0.18+0.21*j);
+   const jl=(26+10*Math.sin(t*6+j*1.7))*sx;
+   x.beginPath();x.moveTo(IX,jy);x.lineTo(IX+jl,jy);
+   x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=4*sx;x.stroke();
+   x.beginPath();x.moveTo(IX+jl+9*sx,jy);x.lineTo(IX+jl,jy-6*sy);x.lineTo(IX+jl,jy+6*sy);
+   x.closePath();x.fillStyle='#fff';x.fill();}
+  // produced oil rising in producer well once bank arrives
+  if(fr>0.72){
+   for(let j=0;j<7;j++){
+    const up=((j/7+t*0.16)%1),wy=RY1-up*(RY1-150*sy);
+    x.beginPath();x.arc(PX+3*sx*Math.sin(t*4+j),wy,(5-up*1.5)*sx,0,6.29);
+    x.fillStyle='rgba(70,38,4,.95)';x.fill();}
+  }
+ }
+ x.restore();
+ // ---- pore-scale microscope inset, synced with front
+ if(o.pore!==false&&fr>0.01)drawPoreInset(x,fam,fr,t,sx,sy,o);
+ // ---- stage caption pill (top, under title)
+ if(o.caption){
+  x.font='bold '+Math.round(20*sx)+'px sans-serif';
+  const tw=Math.min(W-30*sx,x.measureText(o.caption).width+44*sx);
+  x.fillStyle='rgba(10,70,85,.92)';x.beginPath();
+  x.roundRect(W/2-tw/2,58*sy,tw,42*sy,21*sy);x.fill();
+  x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=2*sx;x.stroke();
+  x.fillStyle='#fff';x.textAlign='center';
+  x.fillText(o.caption,W/2,87*sy,tw-24*sx);
+ }
+ // ---- readout label bottom
  if(o.label){
   x.font='bold '+Math.round(21*sx)+'px sans-serif';
   const tw=Math.min(W-24*sx,x.measureText(o.label).width+36*sx);
-  x.fillStyle='rgba(18,28,24,.86)';x.beginPath();
+  x.fillStyle='rgba(18,28,24,.88)';x.beginPath();
   x.roundRect(W/2-tw/2,H-48*sy,tw,38*sy,19*sy);x.fill();
   x.fillStyle='#fff';x.textAlign='center';
   x.fillText(o.label,W/2,H-22*sy,tw-20*sx);
  }
+}
+function drawAgentParticle(x,fam,px,py,p,t,sx,sy,o){
+ const s=p.sz;
+ if(fam==='polymer'){ // wavy chain stretching as it flows
+  x.beginPath();
+  for(let i=0;i<=8;i++){const cx=px-19*s*sx+i*4.8*s*sx;
+   const cy=py+7*s*sy*Math.sin(i*1.15-t*5+p.ph);
+   i?x.lineTo(cx,cy):x.moveTo(cx,cy);}
+  x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=3.4*sx;x.stroke();
+  for(let i=0;i<=4;i++){x.beginPath();
+   x.arc(px-19*s*sx+i*9.5*s*sx,py+7*s*sy*Math.sin(i*2.3-t*5+p.ph),3.2*sx,0,6.29);
+   x.fillStyle='#bffcff';x.fill();}
+ }else if(fam==='chemical'){ // micelle: ring of spokes, some carrying oil
+  const R=10*s*sx;
+  x.beginPath();x.arc(px,py,R,0,6.29);
+  x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=2.6*sx;x.stroke();
+  for(let i=0;i<8;i++){const a=i/8*6.283+t*.8;
+   x.beginPath();x.moveTo(px+Math.cos(a)*R*.45,py+Math.sin(a)*R*.45);
+   x.lineTo(px+Math.cos(a)*R,py+Math.sin(a)*R);
+   x.strokeStyle='rgba(180,240,255,.9)';x.lineWidth=2*sx;x.stroke();}
+  if(p.u>0.45){x.beginPath();x.arc(px,py,R*.42,0,6.29);
+   x.fillStyle='rgba(95,52,8,.95)';x.fill();}
+ }else if(fam==='gas'){ // bubble rising, dissolving
+  const R=(6+3*Math.sin(t*3+p.ph))*s*sx;
+  x.beginPath();x.arc(px,py-6*sy*Math.sin(t*2+p.ph),Math.max(2.5*sx,R),0,6.29);
+  x.fillStyle='rgba(220,245,255,.55)';x.fill();
+  x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=2*sx;x.stroke();
+  x.beginPath();x.arc(px-R*.35,py-R*.4,R*.28,0,6.29);
+  x.fillStyle='rgba(255,255,255,.95)';x.fill();
+ }else if(fam==='thermal'){ // steam puff + heat glow
+  for(let i=0;i<3;i++){x.beginPath();
+   x.arc(px+(i-1)*9*s*sx,py-4*sy*Math.sin(t*4+p.ph+i),9*s*sx,0,6.29);
+   x.fillStyle='rgba(255,255,255,.75)';x.fill();}
+  x.beginPath();x.arc(px,py+8*sy,4*sx,0,6.29);
+  x.fillStyle='rgba(255,120,20,.9)';x.fill();
+ }else if(fam==='combustion'){ // flame tongues near front, embers behind
+  const fl=14*s*sy*(0.75+0.45*Math.sin(t*11+p.ph*3));
+  x.beginPath();x.moveTo(px-7*s*sx,py+8*sy);
+  x.quadraticCurveTo(px,py-fl,px+7*s*sx,py+8*sy);
+  x.quadraticCurveTo(px,py+3*sy,px-7*s*sx,py+8*sy);
+  x.fillStyle='rgba(255,110,20,.9)';x.fill();
+  x.beginPath();x.arc(px,py+4*sy,3.4*sx,0,6.29);
+  x.fillStyle='#ffd23f';x.fill();
+ }else if(fam==='microbial'){ // rod bacteria wiggling + gas bubble
+  x.save();x.translate(px,py);x.rotate(0.5*Math.sin(t*4+p.ph));
+  x.beginPath();x.roundRect(-11*s*sx,-4*s*sy,22*s*sx,8*s*sy,4*sy);
+  x.fillStyle='rgba(40,160,80,.95)';x.fill();
+  x.strokeStyle='#eaffea';x.lineWidth=1.8*sx;x.stroke();x.restore();
+  x.beginPath();x.arc(px+13*s*sx,py-9*sy-3*sy*Math.sin(t*3+p.ph),3.6*sx,0,6.29);
+  x.fillStyle='rgba(230,255,230,.8)';x.fill();
+ }else if(fam==='horizontal'){ // streamlines converging to lateral
+  x.beginPath();x.moveTo(px-20*s*sx,py);
+  x.quadraticCurveTo(px,py+10*sy,px+22*s*sx,py+16*sy);
+  x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=3*sx;x.stroke();
+  x.beginPath();x.arc(px+22*s*sx,py+16*sy,3.4*sx,0,6.29);
+  x.fillStyle='#fff';x.fill();
+ }else if(fam==='vibration'){ // expanding rings
+  for(let i=0;i<3;i++){const rr=((t*26+i*14+p.ph*8)%42)*sx;
+   x.beginPath();x.arc(px,py,Math.max(2*sx,rr),0,6.29);
+   x.strokeStyle='rgba(255,255,255,'+(0.85-rr/(50*sx))+')';
+   x.lineWidth=2.4*sx;x.stroke();}
+ }else{
+  x.beginPath();x.arc(px,py,5*s*sx,0,6.29);
+  x.fillStyle='rgba(255,255,255,.9)';x.fill();
+ }
+}
+
+
+function drawPoreInset(x,fam,fr,t,sx,sy,o){
+ const cx=818*sx,cy=202*sy,R=70*sx;
+ x.save();
+ x.beginPath();x.arc(cx,cy,R+7*sx,0,6.29);
+ x.fillStyle='rgba(255,255,255,.96)';x.fill();
+ x.strokeStyle='#0a5a70';x.lineWidth=3.5*sx;x.stroke();
+ x.beginPath();x.arc(cx,cy,R,0,6.29);x.clip();
+ x.fillStyle='#f3e3bd';x.fillRect(cx-R,cy-R,2*R,2*R);
+ // agent fluid sweeping pores left->right, synced with front
+ const sweepX=cx-R+2*R*Math.min(1,fr*1.15);
+ x.fillStyle=fam==='thermal'?'rgba(240,140,40,.55)':fam==='combustion'?'rgba(90,80,75,.7)':
+  fam==='microbial'?'rgba(90,190,110,.55)':'rgba(0,160,185,.55)';
+ x.beginPath();x.moveTo(cx-R,cy-R);
+ for(let i=0;i<=16;i++){const y=cy-R+2*R*i/16;
+  x.lineTo(sweepX+6*sx*Math.sin(i*1.8+t*3),y);}
+ x.lineTo(cx-R,cy+R);x.closePath();x.fill();
+ // rock grains
+ const rnd=seededRand(777);
+ for(let i=0;i<26;i++){
+  const gx=cx-R+14*sx+rnd()*(2*R-28*sx),gy=cy-R+14*sy+rnd()*(2*R-28*sy);
+  const gr=(13+rnd()*15)*sx;
+  x.beginPath();x.arc(gx,gy,gr,0,6.29);
+  x.fillStyle=i%2?'#d9b878':'#c9a45e';x.fill();
+  x.strokeStyle='rgba(120,85,35,.55)';x.lineWidth=1.6*sx;x.stroke();
+  x.beginPath();x.arc(gx-gr*.3,gy-gr*.35,gr*.32,0,6.29);
+  x.fillStyle='rgba(255,240,200,.65)';x.fill();}
+ // oil droplets in pores: ahead stay, behind sweep mobilise right + shrink
+ const rnd2=seededRand(4242);
+ for(let i=0;i<22;i++){
+  let dx=cx-R+16*sx+rnd2()*(2*R-32*sx),dy=cy-R+16*sy+rnd2()*(2*R-32*sy);
+  const rr=(5+rnd2()*5)*sx;
+  if(dx<sweepX-8*sx){ // mobilised by agent
+   dx+=((t*30+i*17)%46)*sx;
+   if(dx>cx+R-10*sx)continue;
+   x.beginPath();x.arc(dx,dy,rr*.72,0,6.29);
+   x.fillStyle='rgba(95,52,8,.92)';x.fill();
+  }else{
+   x.beginPath();x.arc(dx,dy+2*sy*Math.sin(t*2+i),rr,0,6.29);
+   x.fillStyle='rgba(95,52,8,.96)';x.fill();
+   x.beginPath();x.arc(dx-rr*.3,dy-rr*.3,rr*.32,0,6.29);
+   x.fillStyle='rgba(255,215,150,.9)';x.fill();}
+ }
+ // agent particles inside pores
+ const rnd3=seededRand(99);
+ for(let i=0;i<7;i++){
+  const px=cx-R+18*sx+((rnd3()+t*0.07*(0.6+rnd3()))%1)*(2*R-36*sx);
+  const py=cy-R+22*sy+rnd3()*(2*R-44*sy);
+  if(px<sweepX)drawAgentParticle(x,fam,px,py,{u:rnd3(),v:rnd3(),sp:1,ph:i*1.3,sz:.85},t,sx,sy,o);
+ }
+ x.restore();
+ // label
+ x.font='bold '+Math.round(19*sx)+'px sans-serif';
+ const lab='🔬 داخل المسام';
+ const tw=x.measureText(lab).width+30*sx;
+ x.fillStyle='rgba(10,70,85,.94)';x.beginPath();
+ x.roundRect(cx-tw/2,cy+R-2*sy,tw,34*sy,17*sy);x.fill();
+ x.fillStyle='#fff';x.textAlign='center';x.fillText(lab,cx,cy+R+21*sy);
+}
+function stageCaption(method,p,gain){
+ const fam=mechFamily(method);
+ const agent={polymer:'المحلول البوليميري',chemical:'المحلول الكيميائي',gas:'الغاز',
+  thermal:'البخار والحرارة',combustion:'جبهة الاحتراق',microbial:'البكتيريا وغازاتها',
+  horizontal:'الجريان نحو المقطع الأفقي',vibration:'موجات الاهتزاز'}[fam]||'العامل المحقون';
+ if(p<0.04)return 'قبل الحقن: نفط محتجَز في المسام';
+ if(p<0.22)return '① يبدأ الحقن: '+agent+' يدخل الطبقة من بئر الحقن';
+ if(!gain&&p>0.45)return p<0.85?'⚠ أصابع سريعة تسبق وتترك النفط خلفها':'⚠ اختراق مبكر: العامل وصل والنفط متروك';
+ if(p<0.5)return '② الجبهة تتقدم وتكنس النفط أمامها';
+ if(p<0.82)return '③ ضفة النفط تُدفع نحو بئر الإنتاج';
+ return gain?'④ النفط يصل بئر الإنتاج ✓':'انتهت التجربة';
 }
 const COND={API:'كثافة النفط °API',viscosity_cp:'اللزوجة cp',oil_saturation_pct:'تشبع النفط %',temperature_c:'الحرارة °م',depth_m:'العمق م',lithology:'الصخر',permeability_md:'النفوذية md'};
 function nav(){const n=$('#nav');n.innerHTML='';
@@ -241,7 +509,7 @@ function render(){nav();clearInterval(heroTimer);cancelAnimationFrame(heroRaf);
  <h1>${m.name}</h1>
  <p class="lead">${leadFor(m)}</p>
  <section class="stage">
-  <div class="stagevis" id="simStage"><img src="${RENDERS[m.id]}" alt="رسم Blender: ${m.name}"><canvas id="simFront" width="960" height="598"></canvas></div>
+  <div class="stagevis" id="simStage"><img src="${RENDERS[m.id]}" alt="رسم Blender: ${m.name}"><canvas id="simFront" width="960" height="598"></canvas></div><div class="legend"><span><i style="background:#00a0b9"></i>العامل المحقون</span><span><i style="background:#fff;border-color:#065a70"></i>الجبهة</span><span><i style="background:#5a3408"></i>ضفة النفط</span><span><i style="background:#f0c96a"></i>نفط متبقٍّ</span></div>
   <h2 style="margin-top:18px">🧪 طبّق على الصورة: جرّب بنفسك</h2>
   <p class="sub">التجربة تُنفَّذ على صورة الطريقة نفسها أعلاه: الجبهة تتقدم داخل المكمن المرسوم. غيّر مواصفات المكمن وقوة التطبيق ثم شغّل؛ إذا الطريقة لا تناسب المواصفات تتأصبع الجبهة على الصورة ويخترق العامل مبكراً ومعامل الاستخلاص لا يرتفع تقريباً.</p>
   <div class="simbtns"><button id="simGood">مكمن مناسب</button><button id="simBad">مكمن غير مناسب</button><button id="simRun" class="main">▶ شغّل التجربة على الصورة</button></div>
@@ -305,7 +573,7 @@ function makeCase(host,m,ok){
  div.innerHTML=`<h3>${isPoly?(ok?'مكمن رملي مطابق':'مكمن نفطه خفيف'):(ok?'حالة مكمن مناسب':'حالة مكمن غير مناسب')}</h3>
  ${specHTML(s)}
  <div class="progress"><div><i></i>١ تشخيص</div><div><i></i>٢ شروط</div><div><i></i>٣ حقن</div><div><i></i>٤ حكم</div></div>
- <div class="casevis"><img src="${RENDERS[m.id]}" alt="رسم Blender: ${m.name}"><canvas class="casecv" width="960" height="598"></canvas></div>
+ <div class="casevis"><img src="${RENDERS[m.id]}" alt="رسم Blender: ${m.name}"><canvas class="casecv" width="960" height="598"></canvas></div><div class="legend"><span><i style="background:#00a0b9"></i>العامل المحقون</span><span><i style="background:#fff;border-color:#065a70"></i>الجبهة</span><span><i style="background:#5a3408"></i>ضفة النفط</span><span><i style="background:#f0c96a"></i>نفط متبقٍّ</span></div>
  <div class="barlabel">معامل الاستخلاص التوضيحي</div>
  <div class="barwrap"><div class="bar"><i></i></div><b class="pct">—</b></div>
  <div class="compare"></div><div class="rf"></div>
@@ -331,8 +599,9 @@ function makeCase(host,m,ok){
  const specVal={api:'API ‏'+s.API,visc:s.visc+' cp',so:s.so+'%',temp:s.temp+'°م',depth:s.depth+' م',rock:s.lith,perm:s.perm+' md'};
  const mechKey=isPoly?'visc':(conds.length?keyMap[Object.keys(m.conditions||{})[1]]||'visc':'visc');
  let stage=-1,raf=null;
- function paint(fr,gain,lab,fing,agent,remain,remainLab){
-  overlaySweep(cv,{front:fr,gain:gain,fing:fing,agent:m.agent,
+ function paint(fr,gain,lab,fing,agent,remain,remainLab,tt){
+  overlaySweep(cv,{front:fr,gain:gain,fing:fing,agent:m.agent,method:m.id,t:tt||0,
+   caption:stageCaption(m.id,fr,gain),
    label:lab+(remainLab?' · '+remainLab:'')});}
  function panel(a,b,c,d){P.do.textContent=a;P.see.textContent=b;P.why.textContent=c;P.next.textContent=d}
  function progress(now){prog.forEach((d,j)=>d.className=j<now?'done':j===now?'now':'')}
@@ -348,12 +617,12 @@ function makeCase(host,m,ok){
   progress(2);
   panel('راقب الجبهة وهي تتقدم بلا توقف.','العامل يكنس من بئر الحقن نحو بئر الإنتاج.',
    ok?m.mechanism:'الجبهة تتقدم شكلياً، لكن بلا ضفة نفط إضافية تُكنس.','الحكم عند وصول الجبهة.');
-  const dur=7000;
+  const dur=8000;
   function frame(u){const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
-   const front=.02+e*.96,barV=bar0+(bar1-bar0)*e;
+   const front=ok?(.02+e*.96):(.02+e*.58),barV=bar0+(bar1-bar0)*e;
    const lab=u<.35?'الجبهة تنطلق من بئر الحقن':u<.78?(ok?'كنس واسع: ضفة نفط تتقدم':'جبهة بلا ضفة نفط: لا مكسب'):(ok?'النفط وصل بئر الإنتاج ✓':'نفط متروك رغم الحقن ✗');
-   paint(front,ok,lab,fing0+(fing1-fing0)*e,true,.9+((ok?.32:.9)-.9)*e,
-    u>.45?((ok?'':'⚠ ')+'نفط متبقٍّ بعد الحقن: '+(100-bar1)+'%'):null);
+   paint(front,ok,lab,ok?fing0+(fing1-fing0)*e:0.85,true,.9+((ok?.32:.9)-.9)*e,
+    u>.45?((ok?'':'⚠ ')+'نفط متبقٍّ بعد الحقن: '+(100-bar1)+'%'):null,u*8);
    bar.style.width=barV+'%';pct.textContent=barV.toFixed(ok?0:1)+'%';
    if(u<1)return;
    raf=null;stage=100;btn.disabled=false;btn.textContent='إعادة التجربة ↺';
@@ -457,14 +726,14 @@ function renderTrain(){
   const reasons=check(chosen,s)[1];
   $('#treasons').innerHTML=`<div class="panel">${reasons.map(r=>`<div>${r}</div>`).join('')}</div>
   <div class="rec ${score>=.7?'ok':'bad'}">${score>=.7?'الملاءمة جيدة: نفّذ وشاهد الكنس':'الملاءمة ضعيفة: نفّذ لترى الفشل بعينك ثم اختر أخرى'}</div>`;
-  $('#exec').disabled=false;overlaySweep(cv,{front:0,label:'قبل التنفيذ — اضغط تنفيذ لترى الكنس على الصورة'});};
+  $('#exec').disabled=false;overlaySweep(cv,{front:0,method:chosen.id,caption:stageCaption(chosen.id,0,true),label:'قبل التنفيذ — اضغط تنفيذ لترى الآلية داخل الطبقة'});};
  $('#exec').onclick=()=>{const ok=score>=.7;$('#exec').disabled=true;
   $('#tstage').scrollIntoView({behavior:'smooth',block:'center'});
   const tick=u=>{const f=.02+.96*u;
-   overlaySweep(cv,{front:f,gain:ok,fing:ok?.05:.8,agent:chosen.agent,
+   overlaySweep(cv,{front:ok?f:f*.62,gain:ok,fing:ok?.05:.85,agent:chosen.agent,method:chosen.id,t:f*8,caption:stageCaption(chosen.id,f,ok),
     label:f<.5?'الجبهة تتقدم على الصورة':ok?'ضفة النفط تقترب من الإنتاج':'جبهة بلا ضفة نفط: لا مكسب'});
    if(u<1)return;{
-     overlaySweep(cv,{front:.98,gain:ok,fing:ok?.05:.8,agent:chosen.agent,label:ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن ✗'});
+     overlaySweep(cv,{front:ok?.98:.62,gain:ok,fing:ok?.05:.85,agent:chosen.agent,method:chosen.id,t:8,caption:stageCaption(chosen.id,1,ok),label:ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن ✗'});
      const gain=ok?Math.round(8+score*8):Math.round(score*2),before=34;
      trainN++;if(ok)trainScore++;
      $('#tout').innerHTML=`<div class="rec ${ok?'ok':'bad'}">معامل الاستخلاص ${before}% ← ${before+gain}% (+${gain})<br>
@@ -502,18 +771,18 @@ function renderCompare(){
   $('#creasons').innerHTML=[[m1,r1,sc1],[m2,r2,sc2]].map(([m,r,sc])=>
    `<div class="card"><b>${m.name}</b><div class="panel" style="grid-template-columns:1fr">${r.map(x=>`<div>${x}</div>`).join('')}</div>
    <div class="rec ${sc>=.7?'ok':'bad'}">ملاءمة الشروط: ${Math.round(sc*100)}%</div></div>`).join('');
-  overlaySweep(cv1,{front:0,label:'قبل التنفيذ'});overlaySweep(cv2,{front:0,label:'قبل التنفيذ'});
+  overlaySweep(cv1,{front:0,method:m1.id,caption:stageCaption(m1.id,0,true),label:'قبل التنفيذ'});overlaySweep(cv2,{front:0,method:m2.id,caption:stageCaption(m2.id,0,true),label:'قبل التنفيذ'});
   $('#cout1').innerHTML=$('#cout2').innerHTML=$('#cverdict').innerHTML='';
   $('#cexec').disabled=false;};
  $('#cexec').onclick=()=>{if(!pair)return;$('#cexec').disabled=true;
   const {m1,m2,sc1,sc2}=pair,ok1=sc1>=.7,ok2=sc2>=.7;
   $('#cstage1').scrollIntoView({behavior:'smooth',block:'center'});
   const tick=u=>{const f=.02+.96*u;
-   [[cv1,m1,ok1],[cv2,m2,ok2]].forEach(([cv,m,ok])=>overlaySweep(cv,{front:f,gain:ok,fing:ok?.05:.8,agent:m.agent,
+   [[cv1,m1,ok1],[cv2,m2,ok2]].forEach(([cv,m,ok])=>overlaySweep(cv,{front:ok?f:f*.62,gain:ok,fing:ok?.05:.85,agent:m.agent,method:m.id,t:f*8,caption:stageCaption(m.id,f,ok),
      label:f<.5?'الجبهة تتقدم على الصورة':ok?'ضفة النفط تقترب من الإنتاج':'جبهة بلا ضفة نفط: لا مكسب'}));
    if(u<1)return;{
     [[cv1,m1,ok1,sc1,'#cout1'],[cv2,m2,ok2,sc2,'#cout2']].forEach(([cv,m,ok,sc,out])=>{
-     overlaySweep(cv,{front:.98,gain:ok,fing:ok?.05:.8,agent:m.agent,label:ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن ✗'});
+     overlaySweep(cv,{front:ok?.98:.62,gain:ok,fing:ok?.05:.85,agent:m.agent,method:m.id,t:8,caption:stageCaption(m.id,1,ok),label:ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن ✗'});
      const gain=ok?Math.round(8+sc*8):Math.round(sc*2),before=34;
      $(out).innerHTML=`<div class="rec ${ok?'ok':'bad'}">معامل الاستخلاص ${before}% ← ${before+gain}% (+${gain})<br>النفط المتبقي ${100-before}% ← ${100-before-gain}%</div>`;});
     const win=sc1===sc2?null:(sc1>sc2?m1:m2),lose=win===m1?m2:m1;
@@ -1322,7 +1591,7 @@ function initSim(m){
   const r=EORSim.simulate(m.id,specs,specs.strength);
   const btn=$('#simRun'),prog=$('#simProg'),bar=prog.querySelector('i');
   btn.classList.remove('pulse');
-  if(!manual){drawCurve(r,0);overlaySweep($('#simFront'),{front:0,label:'اضغط «شغّل التجربة» — التطبيق على الصورة نفسها'});$('#simVerdict').className='simverdict';$('#simVerdict').innerHTML='اختر مكمناً مناسباً أو غير مناسب، أو عدّل المواصفات، ثم شغّل التجربة على الصورة.';return;}
+  if(!manual){drawCurve(r,0);overlaySweep($('#simFront'),{front:0,method:m.id,caption:stageCaption(m.id,0,true),label:'اضغط «شغّل التجربة» وشاهد الآلية داخل الطبقة'});$('#simVerdict').className='simverdict';$('#simVerdict').innerHTML='اختر مكمناً مناسباً أو غير مناسب، أو عدّل المواصفات، ثم شغّل التجربة على الصورة.';return;}
   $('#simStage').scrollIntoView({behavior:'smooth',block:'center'});
   btn.disabled=true;$('#simGood').disabled=true;$('#simBad').disabled=true;
   prog.style.display='block';bar.style.width='0%';
@@ -1330,7 +1599,7 @@ function initSim(m){
   $('#simVerdict').innerHTML='⏳ جارٍ تشغيل التجربة… راقب الجبهة من PV 0';
   $('#simMetrics').innerHTML='';$('#simChecks').innerHTML='';$('#simReasons').innerHTML='';
   drawCurve(r,0);
-  animateFront(r,4200,p=>{
+  animateFront(r,8000,p=>{
     bar.style.width=Math.round(p*100)+'%';
     btn.textContent='⏳ جارٍ التشغيل… '+Math.round(p*100)+'%';
     drawCurve(r,p);
@@ -1363,8 +1632,10 @@ function initSim(m){
   function frame(p){
    const pv=p*2;
    const pt=r.curve[Math.min(r.curve.length-1,Math.floor(p*(r.curve.length-1)))];
-   const front=Math.min(1,pv/Math.max(.2,r.breakthroughPV||1)*.96);
-   overlaySweep(cv,{front:front,gain:r.gain>3,fing:r.fingering,agent:m.agent,
+   const gain=r.gain>3;
+   const front=gain?Math.min(1,p/0.88):Math.min(0.62,p/0.88*0.62);
+   overlaySweep(cv,{front:front,gain:gain,fing:r.fingering,agent:m.agent,method:m.id,t:p*8,
+    caption:stageCaption(m.id,p,gain),
     label:'PV '+pv.toFixed(2)+' · استخلاص '+pt.rf.toFixed(1)+'% · قطع مائي '+Math.round(pt.waterCut*100)+'%'});
    if(onFrame)onFrame(p);
   }
