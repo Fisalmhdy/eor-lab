@@ -128,6 +128,13 @@ a.print{display:inline-block;text-align:center;background:#fff;color:var(--ink);
 label{font-weight:800}
 
 .renderimg{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}
+.casevis{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.casevis img{width:100%;height:auto;display:block}
+.casevis canvas{position:absolute;inset:0;width:100%;height:100%}
+.simprog{height:10px;background:#eee3cb;border-radius:999px;overflow:hidden;margin:8px 0;display:none}
+.simprog i{display:block;height:100%;width:0;background:var(--water);transition:width .1s linear}
+.simbtns button:disabled{opacity:.65;cursor:wait}
+.simbtns button.pulse{box-shadow:0 0 0 4px rgba(14,124,134,.35)}
 .simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px;margin:14px 0}
 .simf{display:flex;flex-direction:column;gap:2px;font-size:13.5px;font-weight:800;color:var(--muted)}
 .simf b{color:var(--ink)}
@@ -241,9 +248,10 @@ function render(){nav();clearInterval(heroTimer);cancelAnimationFrame(heroRaf);
   <h2 style="margin-top:22px">🧪 محاكاة حقيقية: جرّب بنفسك</h2>
   <p class="sub">غيّر مواصفات المكمن وقوة التطبيق، وشغّل التجربة. إذا الطريقة لا تناسب المواصفات، الجبهة تتأصبع ويخترق العامل مبكراً ومعامل الاستخلاص لا يرتفع تقريباً.</p>
   <div class="simbtns"><button id="simGood">مكمن مناسب</button><button id="simBad">مكمن غير مناسب</button><button id="simRun" class="main">▶ شغّل التجربة</button></div>
-  <div class="simgrid" id="simInputs"></div>
-  <div id="simVerdict" class="simverdict"></div>
+  <div class="simprog" id="simProg"><i></i></div>
   <canvas id="simFront" width="1000" height="330"></canvas>
+  <div id="simVerdict" class="simverdict"></div>
+  <div class="simgrid" id="simInputs"></div>
   <canvas id="simCurve" width="1000" height="340"></canvas>
   <div class="metrics" id="simMetrics" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
   <div id="simChecks"></div>
@@ -301,7 +309,7 @@ function makeCase(host,m,ok){
  div.innerHTML=`<h3>${isPoly?(ok?'مكمن رملي مطابق':'مكمن نفطه خفيف'):(ok?'حالة مكمن مناسب':'حالة مكمن غير مناسب')}</h3>
  ${specHTML(s)}
  <div class="progress"><div><i></i>١ تشخيص</div><div><i></i>٢ شروط</div><div><i></i>٣ حقن</div><div><i></i>٤ حكم</div></div>
- <canvas class="casecv" width="640" height="250"></canvas>
+ <div class="casevis"><img src="${RENDERS[m.id]}" alt="رسم Blender: ${m.name}"><canvas class="casecv" width="960" height="598"></canvas></div>
  <div class="barlabel">معامل الاستخلاص التوضيحي</div>
  <div class="barwrap"><div class="bar"><i></i></div><b class="pct">—</b></div>
  <div class="compare"></div><div class="rf"></div>
@@ -328,7 +336,20 @@ function makeCase(host,m,ok){
  const mechKey=isPoly?'visc':(conds.length?keyMap[Object.keys(m.conditions||{})[1]]||'visc':'visc');
  let stage=-1,raf=null;
  function paint(fr,gain,lab,fing,agent,remain,remainLab){
-  scene(cv,fr,m.agent,gain,fing,lab,remain,remainLab,isPoly&&agent)}
+  const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);
+  const top=H*.40,bot=H*.88,injX=W*.10,prodX=W*.90;
+  const front=injX+(prodX-injX)*Math.min(1,fr);
+  x.beginPath();x.moveTo(injX,top);
+  for(let i=0;i<=20;i++){const y=top+(bot-top)*i/20;
+   x.lineTo(Math.max(injX,front+(fing||0)*70*Math.sin(i*2.6)*Math.sin(i*1.4+1)),y);}
+  x.lineTo(injX,bot);x.closePath();
+  x.fillStyle=(gain?'rgba(20,160,120,.38)':'rgba(90,140,200,.34)');x.fill();
+  x.strokeStyle=gain?'#0a7a55':'#3366aa';x.lineWidth=5;x.stroke();
+  if(agent&&gain){x.fillStyle='rgba(80,40,5,.45)';
+   x.fillRect(Math.min(prodX,front+6),top,Math.max(0,Math.min(52,prodX-front-6)),bot-top);}
+  x.fillStyle='rgba(20,25,22,.82)';x.beginPath();x.roundRect(14,H-52,W-28,40,12);x.fill();
+  x.fillStyle='#fff';x.font='bold 21px sans-serif';x.textAlign='center';
+  x.fillText(lab+(remainLab?' · '+remainLab:''),W/2,H-25);}
  function panel(a,b,c,d){P.do.textContent=a;P.see.textContent=b;P.why.textContent=c;P.next.textContent=d}
  function progress(now){prog.forEach((d,j)=>d.className=j<now?'done':j===now?'now':'')}
  function reset(){if(raf)cancelAnimationFrame(raf);raf=null;stage=-1;
@@ -441,14 +462,14 @@ function renderTrain(){
  <p>أي طريقة تختار لهذا المكمن؟</p>
  <select id="pick"><option value="">— اختر الطريقة —</option>${DATA.methods.map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}</select>
  <button class="btn alt" id="discuss">ناقش الشروط شرطاً شرطاً</button>
- <div id="treasons"></div><canvas id="tcv" width="1000" height="430"></canvas>
+ <div id="treasons"></div><img id="trender" class="renderimg" style="display:none" alt="رسم Blender للطريقة المختارة"><canvas id="tcv" width="1000" height="430"></canvas>
  <button class="btn" id="exec" disabled>تنفيذ كامل: من بئر الحقن إلى بئر الإنتاج</button>
  <div id="tout"></div><button class="btn warn" id="new">مكمن جديد</button>
  <p style="text-align:center;font-weight:800">نتيجتك: ${trainScore} من ${trainN} اختيارات ناجحة</p></section>`;
  const cv=$('#tcv');scene(cv,.04,'#5aa9e6',false,0,'المكمن قبل أي حقن: نفط متبقٍّ واضح');
  let chosen=null,score=0;
  $('#discuss').onclick=()=>{const id=$('#pick').value;if(!id)return alert('اختر طريقة أولاً');
-  chosen=DATA.methods.find(m=>m.id===id);[score]=[check(chosen,s)[0]];
+  chosen=DATA.methods.find(m=>m.id===id);[score]=[check(chosen,s)[0]];const tri=$('#trender');tri.src=RENDERS[chosen.id];tri.style.display='block';
   const reasons=check(chosen,s)[1];
   $('#treasons').innerHTML=`<div class="panel">${reasons.map(r=>`<div>${r}</div>`).join('')}</div>
   <div class="rec ${score>=.7?'ok':'bad'}">${score>=.7?'الملاءمة جيدة: نفّذ وشاهد الكنس':'الملاءمة ضعيفة: نفّذ لترى الفشل بعينك ثم اختر أخرى'}</div>`;
@@ -480,8 +501,8 @@ function renderCompare(){
  <div class="duo" id="creasons"></div>
  <button class="btn" id="cexec" disabled>تنفيذ متزامن كامل: من بئر الحقن إلى بئر الإنتاج</button>
  <div class="duo">
-  <div><h3 id="ct1" style="text-align:center"></h3><canvas id="ccv1" width="700" height="380"></canvas><div id="cout1"></div></div>
-  <div><h3 id="ct2" style="text-align:center"></h3><canvas id="ccv2" width="700" height="380"></canvas><div id="cout2"></div></div>
+  <div><h3 id="ct1" style="text-align:center"></h3><img id="cr1" class="renderimg" style="display:none" alt="رسم Blender الطريقة الأولى"><canvas id="ccv1" width="700" height="380"></canvas><div id="cout1"></div></div>
+  <div><h3 id="ct2" style="text-align:center"></h3><img id="cr2" class="renderimg" style="display:none" alt="رسم Blender الطريقة الثانية"><canvas id="ccv2" width="700" height="380"></canvas><div id="cout2"></div></div>
  </div><div id="cverdict"></div>
  <p style="text-align:center;color:#546e7a">أرقام الاستخلاص توضيحية تعليمية، والحكم من شروط جدول المقرر حيث وجدت، وآلية تعليمية موسومة حيث لا جدول.</p></section>`;
  const cv1=$('#ccv1'),cv2=$('#ccv2');
@@ -492,7 +513,7 @@ function renderCompare(){
   const m1=DATA.methods.find(m=>m.id===$('#cm1').value),m2=DATA.methods.find(m=>m.id===$('#cm2').value);
   if(m1===m2)return alert('اختر طريقتين مختلفتين للمقارنة');
   const [sc1,r1]=check(m1,s),[sc2,r2]=check(m2,s);pair={s,m1,m2,sc1,sc2};
-  $('#ct1').textContent=m1.name;$('#ct2').textContent=m2.name;
+  $('#ct1').textContent=m1.name;$('#ct2').textContent=m2.name;$('#cr1').src=RENDERS[m1.id];$('#cr1').style.display='block';$('#cr2').src=RENDERS[m2.id];$('#cr2').style.display='block';
   $('#creasons').innerHTML=[[m1,r1,sc1],[m2,r2,sc2]].map(([m,r,sc])=>
    `<div class="card"><b>${m.name}</b><div class="panel" style="grid-template-columns:1fr">${r.map(x=>`<div>${x}</div>`).join('')}</div>
    <div class="rec ${sc>=.7?'ok':'bad'}">ملاءمة الشروط: ${Math.round(sc*100)}%</div></div>`).join('');
@@ -1300,9 +1321,7 @@ function initSim(m){
   $('#si_lithology').value=specs.lithology;}
  function readInputs(){fields.forEach(([k])=>{specs[k]=+$('#si_'+k).value;$('#sv_'+k).textContent=specs[k]});
   specs.lithology=$('#si_lithology').value;}
- function run(){
-  readInputs();
-  const r=EORSim.simulate(m.id,specs,specs.strength);
+ function showResult(r){
   $('#simVerdict').className='simverdict '+r.verdict;
   $('#simVerdict').innerHTML=(r.verdict==='good'?'✅ الطريقة مناسبة لهذا المكمن':r.verdict==='medium'?'⚠️ مكسب محدود — راجع الشروط':'❌ الطريقة تفشل بهذه المواصفات')
    +` — معامل الاستخلاص ${r.rf0.toFixed(1)}% ← ${r.rfFinal.toFixed(1)}% (<b>+${r.gain.toFixed(1)}</b>)`;
@@ -1312,9 +1331,32 @@ function initSim(m){
    ['التأصبع',Math.round(r.fingering*100)+'%']].map(([a,b])=>`<div class="metric"><b>${b}</b><span>${a}</span></div>`).join('');
   $('#simChecks').innerHTML=r.conditionChecks.map(c=>`<span class="check ${c.ok?'ok':'bad'}">${c.ok?'✓':'✗'} ${c.label}</span>`).join('');
   $('#simReasons').innerHTML=r.reasons.map(x=>`<li>${x}</li>`).join('');
-  drawCurve(r); animateFront(r);
  }
- function drawCurve(r){
+ function run(manual){
+  readInputs();
+  const r=EORSim.simulate(m.id,specs,specs.strength);
+  const btn=$('#simRun'),prog=$('#simProg'),bar=prog.querySelector('i');
+  btn.classList.remove('pulse');
+  if(!manual){showResult(r);drawCurve(r,1);animateFront(r,0);return;}
+  $('#simFront').scrollIntoView({behavior:'smooth',block:'center'});
+  btn.disabled=true;$('#simGood').disabled=true;$('#simBad').disabled=true;
+  prog.style.display='block';bar.style.width='0%';
+  $('#simVerdict').className='simverdict';
+  $('#simVerdict').innerHTML='⏳ جارٍ تشغيل التجربة… راقب الجبهة من PV 0';
+  $('#simMetrics').innerHTML='';$('#simChecks').innerHTML='';$('#simReasons').innerHTML='';
+  drawCurve(r,0);
+  animateFront(r,4200,p=>{
+    bar.style.width=Math.round(p*100)+'%';
+    btn.textContent='⏳ جارٍ التشغيل… '+Math.round(p*100)+'%';
+    drawCurve(r,p);
+  },()=>{
+    showResult(r);drawCurve(r,1);
+    btn.disabled=false;$('#simGood').disabled=false;$('#simBad').disabled=false;
+    btn.textContent='↺ شغّل التجربة من جديد';
+    setTimeout(()=>{prog.style.display='none'},600);
+  });
+ }
+ function drawCurve(r,prog){prog=(prog==null?1:prog);
   const cv=$('#simCurve'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
   x.clearRect(0,0,W,H);x.fillStyle='#fffdf8';x.fillRect(0,0,W,H);
   const L=56,R=16,T=18,B=38,pw=W-L-R,ph=H-T-B,maxRF=Math.max(70,r.rfFinal*1.15);
@@ -1324,18 +1366,18 @@ function initSim(m){
   for(let i=0;i<=4;i++){const px=L+pw*i/4;x.fillText((i/2).toFixed(1),px,H-14);}
   x.fillText('حجم محقون PV',L+pw/2,H-1);
   x.strokeStyle='#0e7c86';x.lineWidth=3;x.beginPath();
-  r.curve.forEach((p,i)=>{const px=L+pw*p.pv/2,py=T+ph*(1-p.rf/maxRF);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
-  if(r.breakthroughPV&&r.breakthroughPV<=2){const px=L+pw*r.breakthroughPV/2;
+  r.curve.filter(p=>p.pv<=2*prog+.001).forEach((p,i)=>{const px=L+pw*p.pv/2,py=T+ph*(1-p.rf/maxRF);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  if(r.breakthroughPV&&r.breakthroughPV<=2&&prog*2>=r.breakthroughPV){const px=L+pw*r.breakthroughPV/2;
    x.strokeStyle='#e4572e';x.setLineDash([5,4]);x.beginPath();x.moveTo(px,T);x.lineTo(px,T+ph);x.stroke();x.setLineDash([]);
    x.fillStyle='#e4572e';x.fillText('اختراق',px,T+12);}
   x.fillStyle='#17201d';x.font='bold 14px sans-serif';x.fillText('معامل الاستخلاص مع الزمن',L+pw/2,T-4);
  }
- function animateFront(r){
+ function animateFront(r,dur,onFrame,onDone){
   const cv=$('#simFront'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
   if(anim)cancelAnimationFrame(anim);
   const t0=performance.now();
   function frame(now){
-   const p=Math.min(1,(now-t0)/2600),pv=p*2;
+   const p=dur?Math.min(1,(now-t0)/dur):1,pv=p*2;
    const pt=r.curve[Math.min(r.curve.length-1,Math.floor(p*(r.curve.length-1)))];
    x.clearRect(0,0,W,H);
    // strata
@@ -1359,16 +1401,22 @@ function initSim(m){
     x.fillStyle=c;x.font='bold 15px sans-serif';x.textAlign='center';x.fillText(lab,wx,22);});
    x.fillStyle='#17201d';x.font='bold 16px sans-serif';x.textAlign='right';
    x.fillText(`PV ${pv.toFixed(2)} · استخلاص ${pt.rf.toFixed(1)}% · قطع مائي ${Math.round(pt.waterCut*100)}%`,W-14,H-8);
+   if(onFrame)onFrame(p);
    if(p<1)anim=requestAnimationFrame(frame);
+   else if(onDone)onDone();
   }
   anim=requestAnimationFrame(frame);
  }
- fields.forEach(([k])=>{$('#si_'+k).oninput=run});
- $('#si_lithology').onchange=run;
- $('#simGood').onclick=()=>{specs=Object.assign(simDefaults(m,true),{strength:60});syncInputs();run()};
- $('#simBad').onclick=()=>{specs=Object.assign(simDefaults(m,false),{strength:60});syncInputs();run()};
- $('#simRun').onclick=run;
- syncInputs();run();
+ function pending(){readInputs();const b=$('#simRun');b.classList.add('pulse');
+  b.textContent='▶ شغّل التجربة';
+  $('#simVerdict').className='simverdict';
+  $('#simVerdict').innerHTML='غيّرت المواصفات — اضغط «▶ شغّل التجربة» لترى النتيجة من البداية.';}
+ fields.forEach(([k])=>{$('#si_'+k).oninput=pending});
+ $('#si_lithology').onchange=pending;
+ $('#simGood').onclick=()=>{specs=Object.assign(simDefaults(m,true),{strength:60});syncInputs();run(true)};
+ $('#simBad').onclick=()=>{specs=Object.assign(simDefaults(m,false),{strength:60});syncInputs();run(true)};
+ $('#simRun').onclick=()=>run(true);
+ syncInputs();run(false);
 }
 
 
