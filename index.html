@@ -516,18 +516,70 @@ function drawPoreInset(x,fam,fr,t,sx,sy,o){
  x.roundRect(lx-tw/2,cy+R+4*sy,tw,32*sy,16*sy);x.fill();
  x.fillStyle='#fff';x.textAlign='center';x.fillText(lab,lx,cy+R+26*sy);
 }
+/* Per-method stage captions (scientific-review.md): success and failure tell
+   each mechanism's own story — no generic fingering except where it is true
+   (polymer after degradation, immiscible gas). cmp = compare-card notes. */
+const METHOD_CAPS={
+ polymer:{ok:['① محلول بوليمر مثخّن ينزل بئر الحقن','② لزوجة الماء ترتفع فتنخفض حركيته','③ جبهة منتظمة تكنس وضفة نفط تتقدم','④ النفط يصل الإنتاج والاختراق متأخر ✓'],
+  fail:['① محلول بوليمر ينزل بئر الحقن','② السلاسل تتكسر وتمتزّ على الصخر أو تنسدّ عند وجه الحقن — اللزوجة/الحقنية تضيع','③ ماء خفيف يتأصبع ويتجاوز النفط','✗ اختراق مبكر والاستخلاص بالكاد يرتفع'],
+  cmp:['جبهة منتظمة وضفة نفط: اختراق متأخر','سلاسل متدهورة/انسداد وجهي ثم تأصبع واختراق مبكر']},
+ surfactant:{ok:['① مقلّل توتر ينزل بئر الحقن','② توتر سطحي فائق الانخفاض يحرّر القطرات','③ قطرات تتشوّه وتمرّ بالحلقوق وضفة مستحلب دقيق تتقدم','④ النفط المحتجَز شعرياً يصل الإنتاج ✓'],
+  fail:['① مقلّل توتر ينزل بئر الحقن','② الامتزاز على الصخر يجرّد الجبهة من المقلّل','③ التوتر يبقى عالياً والقطرات كروية محتجزة بالمسام','✗ لا ضفة نفط، والاستخلاص بالكاد يرتفع'],
+  cmp:['قطرات تتحرر وتمرّ بالحلقوق: ضفة مستحلب دقيق','امتزاز يسرق المقلّل: قطرات محتجزة كما هي']},
+ alkaline:{ok:['① محلول قلوي ينزل بئر الحقن','② يتفاعل مع أحماض النفط فيولّد صابوناً طبيعياً','③ مستحلب وتغيّر تبلّل يحرّران النفط','④ ضفة نفط تصل بئر الإنتاج ✓'],
+  fail:['① محلول قلوي ينزل بئر الحقن','② نفط قليل الحمض (TAN منخفض): لا صابون يُولَّد','③ ترسبات وقشور تستهلك القلوي وتسدّ المسام','✗ انسداد بلا تحرير، ومكسب ضئيل'],
+  cmp:['صابون مولّد بالموضع ومستحلب يكنس','لا حمض فلا صابون، وقشور تسدّ المسام']},
+ 'mixed-chemical':{ok:['① خليط ASP ينزل بئر الحقن','② قلوي ومقلّل يحرّران القطرات وبوليمر يثخّن الماء','③ تآزر: توتر فائق الانخفاض مع تحكّم بالحركية','④ جبهة واحدة وضفة نفط تصل الإنتاج ✓'],
+  fail:['① خليط ASP ينزل بئر الحقن','② المكوّنات تسير بسرعات مختلفة: انفصال كروماتوغرافي','③ يضيع التآزر، وترسبات محتملة تسدّ المسام','✗ جبهات منفصلة لا تحرّر ولا تكنس معاً'],
+  cmp:['تحرير وكنس بآن واحد بفضل التآزر','انفصال كروماتوغرافي: كل مكوّن وحده بلا تآزر']},
+ 'emulsion-micellar':{ok:['① دفعة مستحلب/غروي تنزل بئر الحقن','② الطور الدقيق يذيب النفط ويحمله','③ شريط نفط أمام الدفعة وماء مثخّن خلفها يضبط الحركية','④ النفط المذاب يصل بئر الإنتاج ✓'],
+  fail:['① دفعة مستحلب/غروي تنزل بئر الحقن','② قطرات تنحشر بالحلقوق: تأثير جامين (Jamin)','③ انسداد وضغط يرتفع، والدفعة تتكسّر وتتجاوز','✗ تجاوز حول الانسداد والنفط متروك'],
+  cmp:['دفعة تذيب وتحمل وشريط نفط أمامها','انحشار جامين: انسداد وتجاوز حوله']},
+ co2:{ok:['① CO₂ بضغط فوق ضغط الامتزاج الأدنى MMP','② يذوب بالنفط فينفخه ويخفض لزوجته','③ منطقة انتقال امتزاجية: لا سطح فاصل حاد','④ نفط منتفخ خفيف يُكنس للإنتاج ✓'],
+  fail:['① CO₂ بضغط دون MMP','② سطح فاصل حاد: لا امتزاج','③ غاز خفيف يعلو فوق النفط ويتأصبع مبكراً','✗ اختراق غازي مبكر ونفط أسفل متروك'],
+  cmp:['انتفاخ وامتزاج: السطح الفاصل يختفي','دون MMP: سطح حاد وتجاوز علوي واختراق مبكر']},
+ nitrogen:{ok:['① نيتروجين يدعم ضغط المكمن','② قبعة غازية تتوسع وتدفع من الأعلى','③ دفع/تبخير بضغط عالٍ يحرّك النفط','④ النفط يُدفع نحو بئر الإنتاج ✓'],
+  fail:['① نيتروجين ينزل بئر الحقن','② ضغط الامتزاج بعيد المنال عملياً','③ غاز خفيف يعلو فوق النفط ويخترق مبكراً','✗ قبعة غازية ونفط أسفل بلا كنس'],
+  cmp:['قبعة غازية تدفع النفط من الأعلى','تجاوز علوي: الغاز يخترق والنفط أسفل متروك']},
+ 'hydrocarbon-gas':{ok:['① غاز هيدروكربوني غني ينزل بئر الحقن','② إغناء متبادل: مركبات وسيطة تنتقل بين الغاز والنفط','③ منطقة امتزاج متدرجة تخفض اللزوجة','④ جبهة امتزاجية تكنس النفط للإنتاج ✓'],
+  fail:['① غاز هيدروكربوني فقير ينزل بئر الحقن','② لا إغناء كافٍ فلا امتزاج','③ تجاوز علوي وتأصبع واختراق مبكر','✗ الغاز يمرّ فوق النفط ويتركه'],
+  cmp:['إغناء وامتزاج متدرج يكنس النفط','غاز فقير بلا إغناء: تجاوز واختراق مبكر']},
+ 'steam-flood':{ok:['① بخار ينزل بئر الحقن','② ثلاث مناطق: بخار، ماء ساخن، جبهة تكاثف','③ الحرارة تخفض اللزوجة بمراتب وتقطّر المركبات الخفيفة','④ نفط ساخن خفيف يُدفع للإنتاج ✓'],
+  fail:['① بخار ينزل بئر الحقن','② البخار يعلو (تجاوز) والحرارة تضيع لصخر الغطاء والقاعدة','③ تكاثف مبكر وقنوات سريعة تتجاوز النفط','✗ طبقة سفلى باردة ونفط ثقيل متروك'],
+  cmp:['ثلاث مناطق حرارية تكنس بانتظام','تجاوز علوي وضياع حرارة: الأسفل يبقى بارداً']},
+ 'cyclic-steam':{ok:['① حقن بخار — نفس البئر حقناً وإنتاجاً','② إغلاق ونقع: الحرارة تنتشر حول البئر','③ لزوجة النفط حول البئر تنهار','④ فتح نفس البئر: نفط ساخن يعود إليها ✓'],
+  fail:['① حقن بخار — نفس البئر حقناً وإنتاجاً','② نقع بلا انتشار كافٍ: حرارة تضيع ونطاق مسخّن صغير','③ ماء مكثّف يُنتج أكثر من نفط متحرك','✗ عائد ضعيف وإجهاد حراري للبئر'],
+  cmp:['حقن–نقع–إنتاج من نفس البئر: نفط ساخن يعود','نطاق مسخّن صغير وماء مكثّف أكثر من النفط']},
+ 'advanced-steam':{ok:['① بخار متقدم ينزل بئر الحقن','② غرفة بخار تنمو صعوداً وجانبياً','③ نفط ساخن يتصرف بالجاذبية نحو بئر الإنتاج','④ تصريف جاذبي مستمر من الغرفة ✓'],
+  fail:['① بخار متقدم ينزل بئر الحقن','② غرفة البخار لا تتكوّن والحرارة تضيع لصخر الغطاء','③ مخروط ماء وفقد التبريد الفرعي (subcool)','✗ بخار/ماء يصل بلا نفط كافٍ'],
+  cmp:['غرفة بخار تنمو وتصريف بالجاذبية','لا غرفة: ضياع حرارة ومخروط ماء']},
+ 'in-situ-combustion':{ok:['① هواء ينزل ليغذّي الاحتراق','② منطقة محروقة وجبهة نار ضيقة ومنطقة كوك','③ غازات ساخنة وبخار أمام الجبهة يكنسان النفط','④ ضفة نفط تصل بئر الإنتاج ✓'],
+  fail:['① هواء ينزل ليغذّي الاحتراق','② الجبهة تبرد وتنطفئ: أكسدة منخفضة الحرارة','③ أكسجين غير محترق يخترق نحو بئر الإنتاج','✗ انطفاء وخطر أكسجين، بلا كنس'],
+  cmp:['جبهة نار مستقرة وغازات ساخنة تكنس أمامها','انطفاء الجبهة واختراق أكسجين غير محترق']},
+ 'modern-heating':{ok:['① طاقة تسخين تُبثّ نحو الطبقة','② تتحول حرارة قرب البئر/الشق','③ نطاق مسخّن ينمو ببطء ∝ √الزمن (انتشار حراري)','④ اللزوجة تنخفض والنفط يتحرك ✓'],
+  fail:['① طاقة تسخين تُبثّ نحو الطبقة','② عمق اختراق ضئيل والحرارة تتبدد','③ قشرة قرب البئر فقط تسخن، والنمو ∝ √الزمن','✗ معظم الطبقة يبقى بارداً وثقيلاً'],
+  cmp:['نطاق مسخّن كافٍ يخفّض اللزوجة حول البئر','اختراق ضئيل: قشرة ساخنة وطبقة باردة']},
+ microbial:{ok:['① بكتيريا وغذاء ينزلان بئر الحقن','② طور حضانة ثم نمو متسارع يتباطأ (لوجستي)','③ مقلّلات حيوية وغاز وسدّ انتقائي لمسار سارق','④ الجريان ينحرف نحو نفط متبقٍّ فيُكنس ✓'],
+  fail:['① بكتيريا وغذاء ينزلان بئر الحقن','② حرارة/ملوحة تقتلها أو الغذاء لا يصل','③ انسداد غير انتقائي قرب الحقن، وH₂S محتمل','✗ لا نواتج فعالة، ومكسب ضئيل'],
+  cmp:['حضانة ثم نمو لوجستي وسدّ انتقائي يحوّل الجريان','موت البكتيريا أو انسداد غير انتقائي قرب الحقن']},
+ horizontal:{ok:['① قسم أفقي طويل داخل الطبقة','② سحب منتظم على طول المقطع من الكعب للإصبع','③ تلامس واسع ومخروط ماء/غاز متأخر','④ نفط يُجمع على طول المقطع ✓'],
+  fail:['① قسم أفقي طويل داخل الطبقة','② الكعب يهيمن على السحب والإصبع شبه ميت','③ مخروط ماء/غاز يتكوّن عند الكعب','✗ اختراق مبكر عند الكعب فقط'],
+  cmp:['سحب منتظم كعباً وإصبعاً ومخروط متأخر','هيمنة الكعب ومخروط مبكر والإصبع ميت']},
+ 'vibration-infill':{ok:['① اهتزاز يُبثّ وبئر محشورة تُحفر','② موجات تحرّر قطرات قرب المصدر','③ البئر المحشورة تلامس نفطاً متجاوزاً','④ تصريف أكمل ونفط إضافي ✓'],
+  fail:['① اهتزاز يُبثّ نحو الطبقة','② سعة الموجة تتخامد سريعاً مع المسافة','③ لا أثر يُذكر خارج نطاق قصير حول المصدر','✗ نفط بعيد بلا تحرير'],
+  cmp:['تحرير قرب المصدر وبئر محشورة تصل للمتجاوز','تخامد الاهتزاز: لا أثر بعيداً عن المصدر']}
+};
 function stageCaption(method,p,gain){
- const fam=mechFamily(method);
- const agent={polymer:'المحلول البوليميري',chemical:'المحلول الكيميائي',gas:'الغاز',
-  thermal:'البخار والحرارة',combustion:'جبهة الاحتراق',microbial:'البكتيريا وغازاتها',
-  horizontal:'الجريان نحو المقطع الأفقي',vibration:'موجات الاهتزاز'}[fam]||'العامل المحقون';
- if(p<0.04)return 'قبل الحقن: نفط محتجَز في المسام';
- if(p<0.22)return '① يبدأ الحقن: '+agent+' يدخل الطبقة من بئر الحقن';
- if(!gain&&p>0.45)return p<0.85?'⚠ أصابع سريعة تسبق وتترك النفط خلفها':'⚠ اختراق مبكر: العامل وصل والنفط متروك';
- if(p<0.5)return '② الجبهة تتقدم وتكنس النفط أمامها';
- if(p<0.82)return '③ ضفة النفط تُدفع نحو بئر الإنتاج';
- return gain?'④ النفط يصل بئر الإنتاج ✓':'انتهت التجربة';
+ const mc=METHOD_CAPS[method];
+ if(p<0.04)return method==='cyclic-steam'?'قبل الدورة: نفط ثقيل حول نفس البئر':'قبل البدء: نفط متبقٍّ في الطبقة';
+ if(!mc)return gain?'الجبهة تتقدم وتكنس النفط أمامها':'الآلية تضعف والنفط يبقى';
+ const caps=gain?mc.ok:mc.fail;
+ if(p<0.22)return caps[0];
+ if(p<0.5)return caps[1];
+ if(p<0.82)return caps[2];
+ return caps[3];
 }
+
 const COND={API:'كثافة النفط °API',viscosity_cp:'اللزوجة cp',oil_saturation_pct:'تشبع النفط %',temperature_c:'الحرارة °م',depth_m:'العمق م',lithology:'الصخر',permeability_md:'النفوذية md'};
 function nav(){const n=$('#nav');n.innerHTML='';
  DATA.methods.forEach(m=>{const b=document.createElement('button');b.textContent=m.name;if(m===cur)b.className='on';b.onclick=()=>{cur=m;render()};n.appendChild(b)});
@@ -561,17 +613,18 @@ function render(){nav();clearInterval(heroTimer);cancelAnimationFrame(heroRaf);
  if(cur==='compare')return renderCompare();
  if(cur==='map')return renderMap();
  const m=cur,conds=condList(m),isPoly=m.id==='polymer';
+ const wellLab=m.id==='cyclic-steam'?['حقن/إنتاج نفس البئر ⬇⬆','نفس البئر']:m.id==='horizontal'?['الكعب ⬇','الإصبع ⬆']:['حقن ⬇','إنتاج ⬆'];
  $('#app').innerHTML=`
  <h1>${m.name}</h1>
  <p class="lead">${leadFor(m)}</p>
  <section class="stage">
-   ${`<div class="animstage" style="position:relative"><span class="welllab inj">حقن ⬇</span><span class="welllab pro">إنتاج ⬆</span><video id="polyAnim" muted playsinline preload="metadata"></video><div class="animlegend"><span><i style="background:${AGENT[m.id][1]}"></i>${AGENT[m.id][0]}</span><span><i style="background:#ff7a00"></i>نفط</span></div><div class="animcap" id="polyCap">▶ اضغط «شغّل التجربة» وشاهد الحركة داخل الطبقة</div></div><div class="polydash" id="polyDash">
+   ${`<div class="animstage" style="position:relative"><span class="welllab inj">${wellLab[0]}</span><span class="welllab pro">${wellLab[1]}</span><video id="polyAnim" muted playsinline preload="metadata"></video><div class="animlegend"><span><i style="background:${AGENT[m.id][1]}"></i>${AGENT[m.id][0]}</span><span><i style="background:#ff7a00"></i>نفط</span></div><div class="animcap" id="polyCap">▶ اضغط «شغّل التجربة» وشاهد الحركة داخل الطبقة</div></div><div class="polydash" id="polyDash">
 <div class="pdcard"><span>معامل الاستخلاص الآن</span><b id="pdRF">—</b><div class="pdbar"><i id="pdBar"></i></div><span id="pdGain">قبل الحقن</span></div>
 <div class="pdcard"><span>نفط منتج إضافي</span><div class="pdtank"><i id="pdTank"></i></div><span id="pdOil">0 نقطة استخلاص</span></div>
 <div class="pdcard"><span>القطع المائي</span><b id="pdWC">—</b><canvas id="pdCurve" width="320" height="70" style="width:100%"></canvas><span>منحنى الاستخلاص</span></div>
-</div><div class="rule"><b>الفكرة باختصار:</b> ${m.summary[0]} — ${m.summary[1]||''}</div><div class="cmpwrap" id="polyCompare"><h3>👀 قارن بعينك: نجاح × فشل</h3><p>نفس الوقت، نفس الحقن — لاحظ لون الطبقة وخزان الإنتاج</p><div class="cmpgrid">
-<div class="cmpcard ok"><span class="welllab inj">حقن</span><span class="welllab pro">إنتاج</span><span class="cmptag">✅ نجاح</span><video id="cmpOk" muted playsinline preload="metadata"></video><div class="cmpnote" id="cmpNoteOk">الطبقة تغيّر لونها: النفط انزاح ووصل الإنتاج</div></div>
-<div class="cmpcard fail"><span class="welllab inj">حقن</span><span class="welllab pro">إنتاج</span><span class="cmptag">❌ فشل</span><video id="cmpFail" muted playsinline preload="metadata"></video><div class="cmpnote" id="cmpNoteFail">الطبقة بقيت برتقالية: النفط لم يُزح</div></div>
+</div><div class="rule"><b>الفكرة باختصار:</b> ${m.summary[0]} — ${m.summary[1]||''}</div><div class="cmpwrap" id="polyCompare"><h3>👀 قارن بعينك: نجاح × فشل</h3><p>نفس الوقت، نفس الحقن — لاحظ آلية النجاح مقابل سبب الفشل</p><div class="cmpgrid">
+<div class="cmpcard ok"><span class="welllab inj">${wellLab[0]}</span><span class="welllab pro">${wellLab[1]}</span><span class="cmptag">✅ نجاح</span><video id="cmpOk" muted playsinline preload="metadata"></video><div class="cmpnote" id="cmpNoteOk">${METHOD_CAPS[m.id].cmp[0]}</div></div>
+<div class="cmpcard fail"><span class="welllab inj">${wellLab[0]}</span><span class="welllab pro">${wellLab[1]}</span><span class="cmptag">❌ فشل</span><video id="cmpFail" muted playsinline preload="metadata"></video><div class="cmpnote" id="cmpNoteFail">${METHOD_CAPS[m.id].cmp[1]}</div></div>
 </div><div class="cmpctl"><button id="cmpPlay">▶ شغّل المقارنة معاً</button><input id="cmpScrub" type="range" min="0" max="1000" value="0"><b id="cmpPct">0%</b></div></div><div class="stagevis" id="simStage" style="display:none"><img src="${RENDERS[m.id]}" alt="رسم Blender: ${m.name}"><canvas id="simFront" width="960" height="598"></canvas></div>`}
   <h2 style="margin-top:18px">🧪 طبّق بنفسك</h2>
   <p class="sub">شاهد العامل ينزل بئر الحقن ويدفع النفط أمامه ببطء. غيّر مواصفات المكمن ثم شغّل؛ إذا الطريقة لا تناسبها يبقى النفط مكانه ومعامل الاستخلاص بالكاد يرتفع.</p>
@@ -1650,31 +1703,50 @@ function simDefaults(m,ok){
   salinity:ok?3000:(m.id==='polymer'||m.id==='microbial'?60000:20000)};
 }
 
-function capsFor(m,fail){const a=AGENT[m.id][0];return fail?
- [[0,'① '+a+' ينزل بئر الحقن'],[2.5,'② الآلية تضعف بهذه المواصفات'],[5.5,'③ تجاوز واختراق مبكر — النفط يبقى'],[10,'✗ الاستخلاص بالكاد يرتفع']]:
- [[0,'① '+a+' ينزل بئر الحقن'],[2.5,'② يدخل الطبقة ويدفع النفط أمامه'],[5.5,'③ جبهة منتظمة تكنس الطبقة'],[10,'④ النفط يصل بئر الإنتاج ✓']];}
+function capsFor(m,fail){const mc=METHOD_CAPS[m.id];
+ const caps=mc?(fail?mc.fail:mc.ok):['① '+AGENT[m.id][0]+' ينزل بئر الحقن','② يدخل الطبقة','③ الجبهة تتقدم','④ النفط يصل بئر الإنتاج ✓'];
+ return [[0,caps[0]],[2.5,caps[1]],[5.5,caps[2]],[10,caps[3]]];}
 let curMethod=null;
 let polyState={fail:false,r:null,timer:null};
 function polyDash(r,p){
- if(!r)return; const pt=r.curve[Math.min(r.curve.length-1,Math.floor(p*(r.curve.length-1)))];
+ if(!r)return;
+ /* Linear PV clock: video fraction p (0..1) maps to injected PV=2p (0..2 PV),
+    matching buildCurve's 41 points at pv=0,0.05,...,2. RF, tank and water cut
+    are all read from the curve at PV=2p (interpolated between curve points),
+    so breakthrough at breakthroughPV occurs at video fraction pBT=breakthroughPV/2. */
+ const pv=2*p,fi=Math.min(r.curve.length-1,Math.max(0,pv/0.05)),i0=Math.floor(fi),i1=Math.min(r.curve.length-1,i0+1),fr=fi-i0;
+ const pt={rf:r.curve[i0].rf+(r.curve[i1].rf-r.curve[i0].rf)*fr,
+           waterCut:r.curve[i0].waterCut+(r.curve[i1].waterCut-r.curve[i0].waterCut)*fr};
  const rf=$('#pdRF'); if(!rf)return;
  rf.textContent=pt.rf.toFixed(1)+'%';
  $('#pdBar').style.width=Math.min(100,pt.rf/60*100)+'%';
  const gain=pt.rf-r.rf0;
- $('#pdGain').textContent='بدأ '+r.rf0.toFixed(1)+'% · المكسب حتى الآن +'+gain.toFixed(1)+' نقطة';
+ const bt=r.breakthroughPV;
+ $('#pdGain').textContent='بدأ '+r.rf0.toFixed(1)+'% · المكسب حتى الآن +'+gain.toFixed(1)+' نقطة'
+  +(bt&&pv>=bt?' · بعد الاختراق عند '+bt.toFixed(2)+' PV: قطع الماء/الغاز يرتفع':'');
  $('#pdTank').style.height=Math.min(100,gain/16*100)+'%';
  $('#pdOil').textContent='+'+gain.toFixed(1)+' نقطة استخلاص إضافية';
  $('#pdWC').textContent=Math.round(pt.waterCut*100)+'%';
  const cv=$('#pdCurve'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
  x.clearRect(0,0,W,H);x.strokeStyle='#33507e';x.beginPath();x.moveTo(0,H-8);x.lineTo(W,H-8);x.stroke();
  x.strokeStyle=polyState.fail?'#ff5a4e':'#00d5d5';x.lineWidth=3;x.beginPath();
- r.curve.forEach((q,i)=>{if(q.pv>2*p+.01)return;const px=W*q.pv/2,py=H-8-(q.rf-r.rf0)/18*(H-18);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+ r.curve.forEach((q,i)=>{if(q.pv>pv+.01)return;const px=W*q.pv/2,py=H-8-(q.rf-r.rf0)/18*(H-18);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+ if(bt&&bt<=2){const bx=W*bt/2,crossed=pv>=bt;
+  x.strokeStyle=crossed?'#e4572e':'rgba(228,87,46,.45)';x.lineWidth=crossed?2:1;x.setLineDash([4,3]);
+  x.beginPath();x.moveTo(bx,4);x.lineTo(bx,H-8);x.stroke();x.setLineDash([]);
+  x.fillStyle='#e4572e';x.font='bold 10px sans-serif';x.textAlign=bx>W-52?'right':'left';
+  x.fillText('اختراق '+bt.toFixed(2)+' PV',bx>W-52?bx-3:bx+3,12);}
 }
 function polySync(){
  const v=$('#polyAnim'),c=$('#polyCap');if(!v||!c)return 0;
  const p=v.duration?Math.min(1,v.currentTime/v.duration):0;
  const caps=capsFor(curMethod,polyState.fail);let t=caps[0][1];
- for(const [sec,txt] of caps)if(v.currentTime>=sec)t=txt;c.textContent=t;
+ for(const [sec,txt] of caps)if(v.currentTime>=sec)t=txt;
+ /* Breakthrough sync: PV=2p, so breakthroughPV is crossed at pBT=breakthroughPV/2;
+    flash the breakthrough caption briefly (~9% of the video) as p crosses pBT. */
+ const bt=polyState.r&&polyState.r.breakthroughPV;
+ if(bt){const pBT=bt/2;if(p>=pBT&&p<pBT+0.09)t='⚠ اختراق العامل عند '+bt.toFixed(2)+' PV — قطع الماء/الغاز يرتفع';}
+ c.textContent=t;
  if(polyState.r)polyDash(polyState.r,p);
  return p;
 }
@@ -1688,11 +1760,13 @@ function initPolyAnim(m){const v=$('#polyAnim');if(!v)return;curMethod=m;clearIn
  v.addEventListener('timeupdate',polySync);
  v.addEventListener('play',()=>{if(!polyState.timer)polyState.timer=setInterval(polySync,150)});
  v.addEventListener('ended',()=>{polySync();const c=$('#polyCap');if(!c)return;
-  c.textContent=polyState.fail?'✗ انتهت التجربة: النفط لم يُزح — جرّب مكمناً مناسباً وقارن':'✓ اكتملت المحاكاة — جرّب الآن «مكمن غير مناسب» وشاهد الفرق';});
+  const mc=METHOD_CAPS[m.id];c.textContent=polyState.fail?(mc?mc.fail[3]:'✗ انتهت التجربة')+' — جرّب مكمناً مناسباً وقارن':(mc?mc.ok[3]:'✓ اكتملت المحاكاة')+' — جرّب الآن «مكمن غير مناسب» وشاهد الفرق';});
 }
 
 function initPolyCompare(m){
  const ok=$('#cmpOk'),fl=$('#cmpFail');if(!ok||!fl)return;
+ const mc=METHOD_CAPS[m.id];
+ if(mc){$('#cmpNoteOk').textContent=mc.cmp[0];$('#cmpNoteFail').textContent=mc.cmp[1];}
  const btn=$('#cmpPlay'),scr=$('#cmpScrub');let timer=null;
  function dur(){return Math.min(ok.duration||13,fl.duration||13)}
  function paint(p){if(!document.body.contains(scr))return;
