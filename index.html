@@ -147,7 +147,7 @@ label{font-weight:800}
 .pdtank i{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(#ffb020,#ff7a00);height:0%}
 @media(max-width:640px){.polydash{grid-template-columns:1fr 1fr}.pdcard b{font-size:24px}}
 .animlegend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:4px;vertical-align:-1px}
-.animcap{position:absolute;bottom:0;right:0;left:0;padding:10px 14px;text-align:center;color:#fff;font-weight:800;font-size:16px;background:linear-gradient(transparent,rgba(4,12,28,.88))}
+.phasebadge{position:absolute;top:44px;right:10px;z-index:5;background:#0e7c86;color:#fff;font-weight:900;font-size:15px;padding:6px 14px;border-radius:999px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)} .animcap{position:absolute;bottom:0;right:0;left:0;padding:10px 14px;text-align:center;color:#fff;font-weight:800;font-size:16px;background:linear-gradient(transparent,rgba(4,12,28,.88))}
 .cmpwrap{margin-top:16px;background:#081426;border-radius:20px;padding:14px;color:#fff}
 .cmpwrap h3{margin:2px 0 4px;text-align:center;font-size:20px}.cmpwrap p{text-align:center;opacity:.88;margin:0 0 12px;font-weight:700}
 .cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.cmpgrid{grid-template-columns:1fr}}
@@ -311,7 +311,7 @@ input[type=range]::-webkit-slider-thumb{width:30px;height:30px}
 .cmpctl{flex-wrap:wrap}.cmpctl input{flex:1 1 110px;min-width:90px}
 .stagelegend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;background:#fbf8f2;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:800}
 .stagelegend .lgtitle{color:var(--muted)}
-.stagelegend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px;border:1px solid rgba(0,0,0,.3)}
+.ico-svg{width:22px;height:22px;vertical-align:-5px;flex:none}nav#nav .ico-svg{width:20px;height:20px}.stagelegend i{border:2px solid rgba(0,0,0,.55)} .stagelegend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px;border:1px solid rgba(0,0,0,.3)}
 .submech{margin-top:10px;background:#eaf5f5;border:1px solid #cfe8e8;border-radius:16px;padding:12px 14px}
 .submech .subtabs{display:flex;flex-wrap:wrap;gap:8px}
 .submech .subtabs button{flex:1 1 180px;min-height:52px;border:2px solid var(--water);background:#fff;color:var(--ink);border-radius:999px;font:inherit;font-weight:900;cursor:pointer;padding:8px 12px}
@@ -370,7 +370,41 @@ const SVG_ICON={
  flame:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8c.8 3.1-1.8 4.5-3 6.1C7.7 10.5 7 12.1 7 13.9a5 5 0 0 0 10 0c0-1.7-.6-3.3-1.6-4.7-.5 1-1.2 1.7-2.3 2.2.4-2.9-.1-6-1.1-8.6z"/><path d="M12 21a2.6 2.6 0 0 1-2.6-2.6c0-1.2.7-2 1.4-2.8.5-.6 1-1.2 1.2-2 .6.9 2.6 2.3 2.6 4.8A2.6 2.6 0 0 1 12 21z"/></svg>',
  microbe:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.6"/><path d="M12 4.4V2.6M12 21.4v-1.8M4.4 12H2.6M21.4 12h-1.8M6.6 6.6 5.3 5.3M18.7 18.7l-1.3-1.3M17.4 6.6l1.3-1.3M5.3 18.7l1.3-1.3"/><circle cx="10.4" cy="10.8" r=".8"/><circle cx="13.8" cy="13.4" r=".6"/></svg>',
  compass:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6z"/><circle cx="12" cy="12" r=".8"/></svg>',
- scale:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="1.1"/><path d="M12 5.1V17M5 7h14"/><path d="M5 7 2.8 12M5 7l2.2 5M2.3 12a2.7 2.7 0 0 0 5.4 0z"/><path d="M19 7l-2.2 5M19 7l2.2 5M16.3 12a2.7 2.7 0 0 0 5.4 0z"/><path d="M12 17v3M8.5 20h7"/></svg>'};
+ scale:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="1.1"/><path d="M12 5.1V17M5 7h14"/><path d="M5 7 2.8 12M5 7l2.2 5M2.3 12a2.7 2.7 0 0 0 5.4 0z"/><path d="M19 7l-2.2 5M19 7l2.2 5M16.3 12a2.7 2.7 0 0 0 5.4 0z"/><path d="M12 17v3M8.5 20h7"/></svg>',
+ home:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>',
+ target:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+ search:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>',
+ check:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>',
+ x:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>',
+ replay:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9a8 8 0 1 1-.6 5"/><path d="M4 4v5h5"/></svg>',
+ eye:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ bulb:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1.1 2.1h-4.8c-.1-.9-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/></svg>',
+ list:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',
+ flag:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
+ clock:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+ bolt:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>',
+ print:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></svg>',
+ dice:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>',
+ trophy:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3.4 3M17 5h3a3 3 0 0 1-3.4 3"/><path d="M12 14v4M8.5 21h7M12 18l-2 3h4z"/></svg>',
+ alert:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 20H2z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".9" fill="currentColor"/></svg>',
+ drop:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.4 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.6 6-11z"/></svg>',
+ thermo:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/></svg>',
+ magnet:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 3h4v5H6zM14 3h4v5h-4z"/></svg>',
+ rock:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 7 7l6-3 6 5-2 9z"/><path d="M7 7l6 4 6-2M13 11v7"/></svg>',
+ gauge:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.5-5"/><path d="M3 19h18"/></svg>',
+ wrench:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4.5 4.5 0 0 1 6-4.2L17 5.8l1.2 3 3.3-.7a4.5 4.5 0 0 1-5.9 4.4L7 21a2.1 2.1 0 0 1-3-3l8.5-8.6a4.5 4.5 0 0 1 2-2.9z"/></svg>',
+ money:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.7-1-4.7-1.2-4.7 1.2 0 2.9 5.4 1.4 5.4 4 0 2.5-4.2 2.3-5 .8"/></svg>',
+ spiral:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 12a2 2 0 0 1 2 2 4 4 0 0 1-4 4 6.5 6.5 0 0 1-6.5-6.5A9 9 0 0 1 12.5 3"/></svg>',
+ well:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v13M8 21h8M12 16l-4 5M12 16l4 5M7 7h10"/></svg>',
+ loop:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg>',
+ shield:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.5V11c0 5-3 8.4-7 10-4-1.6-7-5-7-10V5.5z"/></svg>',
+ waves:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 2.5-1.8 3-1.4M3 13c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 2.5-1.8 3-1.4M3 18c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 2.5-1.8 3-1.4"/></svg>',
+ hand:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5V4a1.6 1.6 0 0 1 3.2 0v6V5a1.6 1.6 0 0 1 3.2 0v7.5c0 4.5-3 8-7.3 8S5 17.5 4 13.8L2.8 9.6A1.6 1.6 0 0 1 5.9 8.7L9 12z"/></svg>',
+ question:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".9" fill="currentColor"/></svg>',
+ ruler:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="1"/><path d="M7 9v3M11 9v3M15 9v3M19 9v3"/></svg>',
+ salt:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v4l-3 4v10h10V11l-3-4V3"/><circle cx="10.5" cy="16" r=".8" fill="currentColor"/><circle cx="14" cy="18" r=".8" fill="currentColor"/></svg>',
+ factory:'<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10l5 3.5V10l5 3.5V5h3v16z"/><path d="M8 17h.01M12 17h.01M16 17h.01"/></svg>'
+};
 /* Arabic number grammar for method counts: طريقة واحدة / طريقتان / ٣–١٠ طرق / ١١+ طريقة */
 function methodCountAr(n){return n===1?'طريقة واحدة':n===2?'طريقتان':(n>=3&&n<=10)?n+' طرق':n+' طريقة'}
 /* Canvas text must wait for the local Arabic fonts, otherwise it is measured
@@ -719,7 +753,7 @@ function drawPoreInset(x,fam,fr,t,sx,sy,o){
  x.restore();
  // label
  x.font='bold '+Math.round(17*sx)+'px '+CANVAS_FONT;
- const lab='🔬 داخل المسام';
+ const lab='داخل المسام';
  const tw=x.measureText(lab).width+26*sx;
  const lx=Math.min(cx,960*sx-tw/2-6*sx);
  x.fillStyle='rgba(10,70,85,.94)';x.beginPath();
@@ -731,52 +765,52 @@ function drawPoreInset(x,fam,fr,t,sx,sy,o){
    (polymer after degradation, immiscible gas). cmp = compare-card notes. */
 const METHOD_CAPS={
  polymer:{ok:['① محلول بوليمر مثخّن ينزل بئر الحقن','② ريولوجيا المحلول: لزوجة ظاهرة ترتفع (ترقق بالقص قرب البئر ومرونة لزجة بالمسام) فتنخفض حركية الماء','③ جبهة منتظمة تكنس وضفة نفط تتقدم','④ النفط يصل الإنتاج والاختراق متأخر ✓'],
-  fail:['① محلول بوليمر ينزل بئر الحقن','② السلاسل تتكسر وتمتزّ على الصخر أو تنسدّ عند وجه الحقن — اللزوجة/الحقنية تضيع','③ ماء خفيف يتأصبع ويتجاوز النفط','✗ اختراق مبكر والاستخلاص بالكاد يرتفع'],
+  fail:['① محلول بوليمر ينزل بئر الحقن','② السلاسل تتكسر وتمتزّ على الصخر أو تنسدّ عند وجه الحقن — اللزوجة/الحقنية تضيع','③ ماء خفيف يتأصبع ويتجاوز النفط','اختراق مبكر والاستخلاص بالكاد يرتفع'],
   cmp:['جبهة منتظمة وضفة نفط: اختراق متأخر','سلاسل متدهورة/انسداد وجهي ثم تأصبع واختراق مبكر']},
  surfactant:{ok:['① مقلّل توتر ينزل بئر الحقن','② توتر سطحي IFT فائق الانخفاض يرفع العدد الشعري Nc فيحرّر القطرات','③ Nc عالٍ: قطرات تتشوّه وتمرّ بالحلقوق وضفة مستحلب دقيق تتقدم','④ النفط المحتجَز شعرياً يصل الإنتاج ✓'],
-  fail:['① مقلّل توتر ينزل بئر الحقن','② الامتزاز على الصخر يجرّد الجبهة من المقلّل','③ التوتر يبقى عالياً والقطرات كروية محتجزة بالمسام','✗ لا ضفة نفط، والاستخلاص بالكاد يرتفع'],
+  fail:['① مقلّل توتر ينزل بئر الحقن','② الامتزاز على الصخر يجرّد الجبهة من المقلّل','③ التوتر يبقى عالياً والقطرات كروية محتجزة بالمسام','لا ضفة نفط، والاستخلاص بالكاد يرتفع'],
   cmp:['قطرات تتحرر وتمرّ بالحلقوق: ضفة مستحلب دقيق','امتزاز يسرق المقلّل: قطرات محتجزة كما هي']},
  alkaline:{ok:['① محلول قلوي ينزل بئر الحقن','② يتفاعل مع أحماض النفط فيولّد صابوناً طبيعياً','③ مستحلب وتغيّر تبلّل يحرّران النفط','④ ضفة نفط تصل بئر الإنتاج ✓'],
-  fail:['① محلول قلوي ينزل بئر الحقن','② نفط قليل الحمض (TAN منخفض): لا صابون يُولَّد','③ ترسبات وقشور تستهلك القلوي وتسدّ المسام','✗ انسداد بلا تحرير، ومكسب ضئيل'],
+  fail:['① محلول قلوي ينزل بئر الحقن','② نفط قليل الحمض (TAN منخفض): لا صابون يُولَّد','③ ترسبات وقشور تستهلك القلوي وتسدّ المسام','انسداد بلا تحرير، ومكسب ضئيل'],
   cmp:['صابون مولّد بالموضع ومستحلب يكنس','لا حمض فلا صابون، وقشور تسدّ المسام']},
  'mixed-chemical':{ok:['① خليط ASP ينزل بئر الحقن','② قلوي ومقلّل يحرّران القطرات وبوليمر يثخّن الماء','③ تآزر: توتر فائق الانخفاض مع تحكّم بالحركية','④ جبهة واحدة وضفة نفط تصل الإنتاج ✓'],
-  fail:['① خليط ASP ينزل بئر الحقن','② المكوّنات تسير بسرعات مختلفة: انفصال كروماتوغرافي','③ يضيع التآزر، وترسبات محتملة تسدّ المسام','✗ جبهات منفصلة لا تحرّر ولا تكنس معاً'],
+  fail:['① خليط ASP ينزل بئر الحقن','② المكوّنات تسير بسرعات مختلفة: انفصال كروماتوغرافي','③ يضيع التآزر، وترسبات محتملة تسدّ المسام','جبهات منفصلة لا تحرّر ولا تكنس معاً'],
   cmp:['تحرير وكنس بآن واحد بفضل التآزر','انفصال كروماتوغرافي: كل مكوّن وحده بلا تآزر']},
  'emulsion-micellar':{ok:['① دفعة مستحلب/غروي تنزل بئر الحقن','② الطور الدقيق يذيب النفط ويحمله','③ شريط نفط أمام الدفعة وماء مثخّن خلفها يضبط الحركية','④ النفط المذاب يصل بئر الإنتاج ✓'],
-  fail:['① دفعة مستحلب/غروي تنزل بئر الحقن','② قطرات تنحشر بالحلقوق: تأثير جامين (Jamin)','③ انسداد وضغط يرتفع، والدفعة تتكسّر وتتجاوز','✗ تجاوز حول الانسداد والنفط متروك'],
+  fail:['① دفعة مستحلب/غروي تنزل بئر الحقن','② قطرات تنحشر بالحلقوق: تأثير جامين (Jamin)','③ انسداد وضغط يرتفع، والدفعة تتكسّر وتتجاوز','تجاوز حول الانسداد والنفط متروك'],
   cmp:['دفعة تذيب وتحمل وشريط نفط أمامها','انحشار جامين: انسداد وتجاوز حوله']},
  co2:{ok:['① CO₂ بضغط فوق ضغط الامتزاج الأدنى MMP','② يذوب بالنفط فينفخه ويخفض لزوجته','③ منطقة انتقال امتزاجية: لا سطح فاصل حاد','④ نفط منتفخ خفيف يُكنس للإنتاج ✓'],
-  fail:['① CO₂ بضغط دون MMP','② سطح فاصل حاد: لا امتزاج','③ غاز خفيف يعلو فوق النفط ويتأصبع مبكراً','✗ اختراق غازي مبكر ونفط أسفل متروك'],
+  fail:['① CO₂ بضغط دون MMP','② سطح فاصل حاد: لا امتزاج','③ غاز خفيف يعلو فوق النفط ويتأصبع مبكراً','اختراق غازي مبكر ونفط أسفل متروك'],
   cmp:['انتفاخ وامتزاج: السطح الفاصل يختفي','دون MMP: سطح حاد وتجاوز علوي واختراق مبكر']},
  nitrogen:{ok:['① نيتروجين يدعم ضغط المكمن','② قبعة غازية تتوسع وتدفع من الأعلى','③ دفع جاذبي من القبعة: لا إغناء ولا ذوبان كالغاز الهيدروكربوني','④ النفط يُدفع نحو بئر الإنتاج ✓'],
-  fail:['① نيتروجين ينزل بئر الحقن','② ضغط الامتزاج بعيد المنال عملياً','③ غاز خفيف يعلو فوق النفط ويخترق مبكراً','✗ قبعة غازية ونفط أسفل بلا كنس'],
+  fail:['① نيتروجين ينزل بئر الحقن','② ضغط الامتزاج بعيد المنال عملياً','③ غاز خفيف يعلو فوق النفط ويخترق مبكراً','قبعة غازية ونفط أسفل بلا كنس'],
   cmp:['قبعة غازية تدفع النفط من الأعلى','تجاوز علوي: الغاز يخترق والنفط أسفل متروك']},
  'hydrocarbon-gas':{ok:['① غاز هيدروكربوني غني ينزل بئر الحقن','② إغناء متبادل: مركبات وسيطة تنتقل بين الغاز الغني والنفط (الفقير لا يُغني)','③ منطقة امتزاج متدرجة تخفض اللزوجة','④ جبهة امتزاجية تكنس النفط للإنتاج ✓'],
-  fail:['① غاز هيدروكربوني فقير ينزل بئر الحقن','② لا إغناء كافٍ فلا امتزاج','③ تجاوز علوي وتأصبع واختراق مبكر','✗ الغاز يمرّ فوق النفط ويتركه'],
+  fail:['① غاز هيدروكربوني فقير ينزل بئر الحقن','② لا إغناء كافٍ فلا امتزاج','③ تجاوز علوي وتأصبع واختراق مبكر','الغاز يمرّ فوق النفط ويتركه'],
   cmp:['إغناء وامتزاج متدرج يكنس النفط','غاز فقير بلا إغناء: تجاوز واختراق مبكر']},
  'steam-flood':{ok:['① بخار ينزل بئر الحقن','② ثلاث مناطق: بخار، ماء ساخن، جبهة تكاثف','③ الحرارة تخفض اللزوجة بمراتب وتقطّر المركبات الخفيفة','④ نفط ساخن خفيف يُدفع للإنتاج ✓'],
-  fail:['① بخار ينزل بئر الحقن','② البخار يعلو (تجاوز) والحرارة تضيع لصخر الغطاء والقاعدة','③ تكاثف مبكر وقنوات سريعة تتجاوز النفط','✗ طبقة سفلى باردة ونفط ثقيل متروك'],
+  fail:['① بخار ينزل بئر الحقن','② البخار يعلو (تجاوز) والحرارة تضيع لصخر الغطاء والقاعدة','③ تكاثف مبكر وقنوات سريعة تتجاوز النفط','طبقة سفلى باردة ونفط ثقيل متروك'],
   cmp:['ثلاث مناطق حرارية تكنس بانتظام','تجاوز علوي وضياع حرارة: الأسفل يبقى بارداً']},
  'cyclic-steam':{ok:['① حقن بخار — نفس البئر حقناً وإنتاجاً','② إغلاق ونقع: الحرارة تنتشر حول البئر','③ لزوجة النفط حول البئر تنهار','④ فتح نفس البئر: نفط ساخن يعود إليها ✓'],
-  fail:['① حقن بخار — نفس البئر حقناً وإنتاجاً','② نقع بلا انتشار كافٍ: حرارة تضيع ونطاق مسخّن صغير','③ ماء مكثّف يُنتج أكثر من نفط متحرك','✗ عائد ضعيف وإجهاد حراري للبئر'],
+  fail:['① حقن بخار — نفس البئر حقناً وإنتاجاً','② نقع بلا انتشار كافٍ: حرارة تضيع ونطاق مسخّن صغير','③ ماء مكثّف يُنتج أكثر من نفط متحرك','عائد ضعيف وإجهاد حراري للبئر'],
   cmp:['حقن–نقع–إنتاج من نفس البئر: نفط ساخن يعود','نطاق مسخّن صغير وماء مكثّف أكثر من النفط']},
  'advanced-steam':{ok:['① بخار متقدم ينزل بئر الحقن','② غرفة بخار تنمو صعوداً وجانبياً','③ نفط ساخن يتصرف بالجاذبية نحو بئر الإنتاج','④ تصريف جاذبي مستمر من الغرفة ✓'],
-  fail:['① بخار متقدم ينزل بئر الحقن','② غرفة البخار لا تتكوّن والحرارة تضيع لصخر الغطاء','③ مخروط ماء وفقد التبريد الفرعي (subcool)','✗ بخار/ماء يصل بلا نفط كافٍ'],
+  fail:['① بخار متقدم ينزل بئر الحقن','② غرفة البخار لا تتكوّن والحرارة تضيع لصخر الغطاء','③ مخروط ماء وفقد التبريد الفرعي (subcool)','بخار/ماء يصل بلا نفط كافٍ'],
   cmp:['غرفة بخار تنمو وتصريف بالجاذبية','لا غرفة: ضياع حرارة ومخروط ماء']},
  'in-situ-combustion':{ok:['① هواء ينزل ليغذّي الاحتراق','② منطقة محروقة وجبهة نار ضيقة ومنطقة كوك','③ غازات ساخنة وبخار أمام الجبهة يكنسان النفط','④ ضفة نفط تصل بئر الإنتاج ✓'],
-  fail:['① هواء ينزل ليغذّي الاحتراق','② الجبهة تبرد وتنطفئ: أكسدة منخفضة الحرارة','③ أكسجين غير محترق يخترق نحو بئر الإنتاج','✗ انطفاء وخطر أكسجين، بلا كنس'],
+  fail:['① هواء ينزل ليغذّي الاحتراق','② الجبهة تبرد وتنطفئ: أكسدة منخفضة الحرارة','③ أكسجين غير محترق يخترق نحو بئر الإنتاج','انطفاء وخطر أكسجين، بلا كنس'],
   cmp:['جبهة نار مستقرة وغازات ساخنة تكنس أمامها','انطفاء الجبهة واختراق أكسجين غير محترق']},
  'modern-heating':{ok:['① طاقة تسخين تُبثّ نحو الطبقة','② تتحول حرارة قرب البئر/الشق','③ نطاق مسخّن ينمو ببطء ∝ √الزمن (انتشار حراري)','④ اللزوجة تنخفض والنفط يتحرك ✓'],
-  fail:['① طاقة تسخين تُبثّ نحو الطبقة','② عمق اختراق ضئيل والحرارة تتبدد','③ قشرة قرب البئر فقط تسخن، والنمو ∝ √الزمن','✗ معظم الطبقة يبقى بارداً وثقيلاً'],
+  fail:['① طاقة تسخين تُبثّ نحو الطبقة','② عمق اختراق ضئيل والحرارة تتبدد','③ قشرة قرب البئر فقط تسخن، والنمو ∝ √الزمن','معظم الطبقة يبقى بارداً وثقيلاً'],
   cmp:['نطاق مسخّن كافٍ يخفّض اللزوجة حول البئر','اختراق ضئيل: قشرة ساخنة وطبقة باردة']},
  microbial:{ok:['① بكتيريا وغذاء ينزلان بئر الحقن','② طور حضانة ثم نمو متسارع يتباطأ (لوجستي)','③ مقلّلات حيوية وغاز وسدّ انتقائي لمسار سارق','④ الجريان ينحرف نحو نفط متبقٍّ فيُكنس ✓'],
-  fail:['① بكتيريا وغذاء ينزلان بئر الحقن','② حرارة/ملوحة تقتلها أو الغذاء لا يصل','③ انسداد غير انتقائي قرب الحقن، وH₂S محتمل','✗ لا نواتج فعالة، ومكسب ضئيل'],
+  fail:['① بكتيريا وغذاء ينزلان بئر الحقن','② حرارة/ملوحة تقتلها أو الغذاء لا يصل','③ انسداد غير انتقائي قرب الحقن، وH₂S محتمل','لا نواتج فعالة، ومكسب ضئيل'],
   cmp:['حضانة ثم نمو لوجستي وسدّ انتقائي يحوّل الجريان','موت البكتيريا أو انسداد غير انتقائي قرب الحقن']},
  horizontal:{ok:['① قسم أفقي طويل داخل الطبقة','② سحب منتظم على طول المقطع من الكعب للإصبع','③ تلامس واسع ومخروط ماء/غاز متأخر','④ نفط يُجمع على طول المقطع ✓'],
-  fail:['① قسم أفقي طويل داخل الطبقة','② الكعب يهيمن على السحب والإصبع شبه ميت','③ مخروط ماء/غاز يتكوّن عند الكعب','✗ اختراق مبكر عند الكعب فقط'],
+  fail:['① قسم أفقي طويل داخل الطبقة','② الكعب يهيمن على السحب والإصبع شبه ميت','③ مخروط ماء/غاز يتكوّن عند الكعب','اختراق مبكر عند الكعب فقط'],
   cmp:['سحب منتظم كعباً وإصبعاً ومخروط متأخر','هيمنة الكعب ومخروط مبكر والإصبع ميت']},
  'vibration-infill':{ok:['① اهتزاز يُبثّ وبئر محشورة تُحفر','② موجات تحرّر قطرات قرب المصدر','③ البئر المحشورة تلامس نفطاً متجاوزاً','④ تصريف أكمل ونفط إضافي ✓'],
-  fail:['① اهتزاز يُبثّ نحو الطبقة','② سعة الموجة تتخامد سريعاً مع المسافة','③ لا أثر يُذكر خارج نطاق قصير حول المصدر','✗ نفط بعيد بلا تحرير'],
+  fail:['① اهتزاز يُبثّ نحو الطبقة','② سعة الموجة تتخامد سريعاً مع المسافة','③ لا أثر يُذكر خارج نطاق قصير حول المصدر','نفط بعيد بلا تحرير'],
   cmp:['تحرير قرب المصدر وبئر محشورة تصل للمتجاوز','تخامد الاهتزاز: لا أثر بعيداً عن المصدر']}
 };
 const TIMESCALE={polymer:'دفعة أشهر، واستجابة إنتاج خلال أشهر، ومشروع يمتد سنوات',surfactant:'دفعة أسابيع–أشهر، وأثرها يظهر خلال أشهر إلى سنوات',alkaline:'حقن مستمر لأشهر–سنوات، واستجابة تدريجية بطيئة','mixed-chemical':'دفعة أشهر، واستجابة خلال سنة إلى سنوات','emulsion-micellar':'دفعة أسابيع–أشهر، وأثر خلال أشهر',co2:'اختراق غازي قد يظهر خلال أشهر، والمشروع سنوات',nitrogen:'دعم ضغط خلال أشهر، ومشروع سنوات','hydrocarbon-gas':'استجابة خلال أشهر، ومشروع سنوات','steam-flood':'جبهة حرارية بطيئة: أشهر إلى سنوات','cyclic-steam':'دورة واحدة أسابيع إلى أشهر (حقن–نقع–إنتاج)','advanced-steam':'بدء غرفة البخار أشهر، وإنتاج لسنوات','in-situ-combustion':'جبهة احتراق بطيئة جداً: أشهر إلى سنوات','modern-heating':'تسخين موضعي أسابيع–أشهر، بلا جبهة إزاحة',microbial:'إغلاق ونمو أشهر (المقرر: 6 أشهر على الأقل)، وأثر بعد سنة فأكثر',horizontal:'أثر فوري بعد الحفر والإكمال، وإنتاج لسنوات','vibration-infill':'لا مقياس زمني حقلي مثبت: تجارب قصيرة فقط'};
@@ -797,7 +831,7 @@ const FAM_ICON={'كيميائية':SVG_ICON.flask,'غازية':SVG_ICON.balloon,
 function go(view){cur=view;visited.add(typeof view==='object'?'method':view);if(typeof view==='object')lastMethod=view;render()}
 function nav(){const n=$('#nav');n.innerHTML='';
  const step=cur==='home'?'home':cur==='map'?'map':cur==='pick'?'pick':cur==='compare'?'compare':cur==='train'?'train':'method';
- const items=[['home','🏠','البداية',()=>go('home')],
+ const items=[['home',SVG_ICON.home,'البداية',()=>go('home')],
   ['map','1','شخّص',()=>go('map')],
   ['pick','2','اختر',()=>go('pick')],
   ['method','3','جرّب',()=>go(lastMethod)],
@@ -814,10 +848,10 @@ function renderHome(){
  <p>16 طريقة لاستخراج نفط أكثر من المكمن. امشِ بالخطوات الخمس بالترتيب، أو اقفز لأي خطوة من الشريط فوق.</p></div>
  <div class="journey">
   <button type="button" class="jcard" data-go="map"><span class="jn">1</span><span><b>${SVG_ICON.compass} شخّص المكمن</b><span>أسئلة بسيطة بنعم/لا توصلك لعائلة الطريقة المناسبة لمشكلة مكمنك.</span></span><span class="go">‹</span></button>
-  <button type="button" class="jcard" data-go="pick"><span class="jn">2</span><span><b>اختر الطريقة</b><span>كل الطرق الـ16 مرتبة بعائلاتها، مع بحث سريع بالاسم.</span></span><span class="go">‹</span></button>
+  <button type="button" class="jcard" data-go="pick"><span class="jn">2</span><span><b>${SVG_ICON.search} اختر الطريقة</b><span>كل الطرق الـ16 مرتبة بعائلاتها، مع بحث سريع بالاسم.</span></span><span class="go">‹</span></button>
   <button type="button" class="jcard" data-go="method"><span class="jn">3</span><span><b>${SVG_ICON.flask} جرّب بنفسك</b><span>محاكاة تفاعلية داخل الطبقة: غيّر مواصفات المكمن، نفّذ التجربة، ولاحظ كيف يتحرك العامل ويرتفع معامل الاستخلاص… أو يفشل.</span></span><span class="go">‹</span></button>
   <button type="button" class="jcard" data-go="compare"><span class="jn">4</span><span><b>${SVG_ICON.scale} قارن طريقتين</b><span>نفس المكمن وطريقتان جنباً إلى جنب: أيهما أنسب ولماذا؟</span></span><span class="go">‹</span></button>
-  <button type="button" class="jcard" data-go="train"><span class="jn">5</span><span><b>🎯 تدرّب واختبر نفسك</b><span>مكمن جديد كل مرة: اختر الطريقة، ناقش الشروط، ونفّذ لترى النتيجة.</span></span><span class="go">‹</span></button>
+  <button type="button" class="jcard" data-go="train"><span class="jn">5</span><span><b>${SVG_ICON.target} تدرّب واختبر نفسك</b><span>مكمن جديد كل مرة: اختر الطريقة، ناقش الشروط، ونفّذ لترى النتيجة.</span></span><span class="go">‹</span></button>
  </div>
  <p class="hint" style="text-align:center">آخر طريقة فتحتها: <b>${lastMethod.name}</b> — اضغط «3 جرّب» فوق لتكمل من عندها.</p>`;
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go==='method'?lastMethod:b.dataset.go));
@@ -828,7 +862,7 @@ function renderPick(){
  $('#app').innerHTML=`
  <h1>اختر الطريقة</h1>
  <p class="lead">16 طريقة بخمس عائلات. اضغط أي طريقة لتدخل مرحلة محاكاتها وتجربتها بنفسك.</p>
- <label for="pickSearch"><b>🔎 ابحث بالاسم</b></label>
+ <label for="pickSearch"><b>${SVG_ICON.search} ابحث بالاسم</b></label>
  <input id="pickSearch" class="searchbox" type="search" placeholder="مثال: بوليمر، بخار، غاز…" autocomplete="off">
  <div id="pickList"></div>`;
  const list=$('#pickList');
@@ -847,23 +881,23 @@ function renderPick(){
  $('#pickSearch').oninput=e=>draw(e.target.value);
  window.scrollTo(0,0);
 }
-const ICONS=['🏃',SVG_ICON.flask,'🧹','🎯'];
+const ICONS=[SVG_ICON.waves,SVG_ICON.flask,SVG_ICON.check,'${SVG_ICON.target}'];
 const LIMITS={
- polymer:[['🧂','الملوحة','تكمش السلاسل فتنهار لزوجة المحلول.'],['🌡️','الحرارة','فوق الحد تتكسر السلاسل ويفقد المحلول قوته.'],['✂️','القص','المضخات والخانقات تمزق السلاسل الطويلة.'],['🧲','الامتزاز','الصخر يمتص البوليمر فيضيع جزء من المادة.'],['⚡','الشقوق','طريق سريع يسرق المحلول ويتجاوز النفط.']],
- surfactant:[['🧲','الامتزاز','الصخر يسرق المادة الغالية قبل وصولها.'],['🌡️','الحرارة','تدهور الفعالية والانحلالية.'],['🧂','الملوحة','تغير سلوك المقلل واستحلابه.'],['⚡','الشقوق','مسار هروب يتجاوز النفط المحتجَز.']],
- alkaline:[['🪨','الغضار والجص','يستهلكان القلوي ويسببان انتفاخاً وضياعاً.'],[SVG_ICON.flask,'حمضية النفط','بلا أحماض عضوية لا صابون طبيعي.'],['⚡','الشقوق','تهرب المحلول من منطقة الهدف.'],['💧','الماء العسر','ترسبات تضعف التفاعل والجريان.']],
- co2:[[SVG_ICON.balloon,'ضغط الامتزاج','دونه لا امتزاج كامل ولا مكسبه.'],['🏭','مصدر الغاز','قرب المصدر وكلفته يقرران الجدوى.'],['🛠️','التآكل','تجهيزات مقاومة شرط تشغيل.'],['⚡','الاختراق المبكر','غاز خفيف يسبق ويترك النفط.']],
- 'steam-flood':[['🕳️','العمق','كل متر إضافي يسرق حرارة بالطريق.'],[SVG_ICON.flame,'ضياع الحرارة','طاقة توليد لا تصل كلها للمكمن.'],['🪨','الغضار','يحد انتشار الجبهة الحرارية.'],['💧','ماء التغذية','توليد البخار يحتاج ماء ومعالجة.']],
- 'cyclic-steam':[['🔁','دورات تضعف','كل دورة لاحقة أقل عائداً غالباً.'],['🕳️','العمق','ضياع حرارة قبل الوصول.'],['🎯','نطاق ضيق','يسخن حول البئر لا المكمن كله.'],[SVG_ICON.flame,'سلامة حرارية','إجهاد بئر وتجهيزات بالحرارة.']],
- 'in-situ-combustion':[[SVG_ICON.flame,'التحكم بالجبهة','نار داخل المكمن لا تحتمل العشوائية.'],['⛽','وقود كافٍ','تشبع قليل يعني جبهة تنطفئ.'],['🛡️','صخر الغطاء','عمق صغير جداً خطر سلامة.'],['🌫️','غازات الاحتراق','معالجة ومراقبة مستمرة.']],
- microbial:[['🌡️','الحرارة','فوق الحد تموت البكتيريا أو تضعف.'],['🧂','الملوحة','بيئة قاسية توقف النمو.'],['⏳','وقت الإغلاق','نمو وتفاعل يحتاجان صبراً.'],[SVG_ICON.microbe,'غذاء وانتشار','بلا وصول للمسام لا عمل.']],
- horizontal:[['💰','الكلفة','حفر وإكمال أغلى من العمودية.'],['🎯','الموضع','أمتار خطأ تقصر عمر البئر.'],['🌀','كعب وإصبع','سحب مركز عند الكعب ومخروط مبكر.'],['🛠️','التدخل','قياس وإصلاح أصعب.']]};
-function limitsFor(m){return LIMITS[m.id]||[['🎯','شرط الآلية غائب','لا مكسب مهما سلم التنفيذ.'],['📏','خارج حدود المقرر','الكنس يضعف أو يختفي.'],['💸','ضياع المادة/الطاقة','كلفة بلا نفط مقابل.'],['⚡','عدم تجانس وشقوق','مسارات سريعة تسرق الجبهة.']]}
+ polymer:[[SVG_ICON.salt,'الملوحة','تكمش السلاسل فتنهار لزوجة المحلول.'],[SVG_ICON.thermo,'الحرارة','فوق الحد تتكسر السلاسل ويفقد المحلول قوته.'],[SVG_ICON.x,'القص','المضخات والخانقات تمزق السلاسل الطويلة.'],[SVG_ICON.magnet,'الامتزاز','الصخر يمتص البوليمر فيضيع جزء من المادة.'],[SVG_ICON.bolt,'الشقوق','طريق سريع يسرق المحلول ويتجاوز النفط.']],
+ surfactant:[[SVG_ICON.magnet,'الامتزاز','الصخر يسرق المادة الغالية قبل وصولها.'],[SVG_ICON.thermo,'الحرارة','تدهور الفعالية والانحلالية.'],[SVG_ICON.salt,'الملوحة','تغير سلوك المقلل واستحلابه.'],[SVG_ICON.bolt,'الشقوق','مسار هروب يتجاوز النفط المحتجَز.']],
+ alkaline:[[SVG_ICON.rock,'الغضار والجص','يستهلكان القلوي ويسببان انتفاخاً وضياعاً.'],[SVG_ICON.flask,'حمضية النفط','بلا أحماض عضوية لا صابون طبيعي.'],[SVG_ICON.bolt,'الشقوق','تهرب المحلول من منطقة الهدف.'],[SVG_ICON.drop,'الماء العسر','ترسبات تضعف التفاعل والجريان.']],
+ co2:[[SVG_ICON.balloon,'ضغط الامتزاج','دونه لا امتزاج كامل ولا مكسبه.'],[SVG_ICON.factory,'مصدر الغاز','قرب المصدر وكلفته يقرران الجدوى.'],[SVG_ICON.wrench,'التآكل','تجهيزات مقاومة شرط تشغيل.'],[SVG_ICON.bolt,'الاختراق المبكر','غاز خفيف يسبق ويترك النفط.']],
+ 'steam-flood':[[SVG_ICON.well,'العمق','كل متر إضافي يسرق حرارة بالطريق.'],[SVG_ICON.flame,'ضياع الحرارة','طاقة توليد لا تصل كلها للمكمن.'],[SVG_ICON.rock,'الغضار','يحد انتشار الجبهة الحرارية.'],[SVG_ICON.drop,'ماء التغذية','توليد البخار يحتاج ماء ومعالجة.']],
+ 'cyclic-steam':[[SVG_ICON.loop,'دورات تضعف','كل دورة لاحقة أقل عائداً غالباً.'],[SVG_ICON.well,'العمق','ضياع حرارة قبل الوصول.'],['${SVG_ICON.target}','نطاق ضيق','يسخن حول البئر لا المكمن كله.'],[SVG_ICON.flame,'سلامة حرارية','إجهاد بئر وتجهيزات بالحرارة.']],
+ 'in-situ-combustion':[[SVG_ICON.flame,'التحكم بالجبهة','نار داخل المكمن لا تحتمل العشوائية.'],[SVG_ICON.flame,'وقود كافٍ','تشبع قليل يعني جبهة تنطفئ.'],[SVG_ICON.shield,'صخر الغطاء','عمق صغير جداً خطر سلامة.'],[SVG_ICON.waves,'غازات الاحتراق','معالجة ومراقبة مستمرة.']],
+ microbial:[[SVG_ICON.thermo,'الحرارة','فوق الحد تموت البكتيريا أو تضعف.'],[SVG_ICON.salt,'الملوحة','بيئة قاسية توقف النمو.'],[SVG_ICON.clock,'وقت الإغلاق','نمو وتفاعل يحتاجان صبراً.'],[SVG_ICON.microbe,'غذاء وانتشار','بلا وصول للمسام لا عمل.']],
+ horizontal:[[SVG_ICON.money,'الكلفة','حفر وإكمال أغلى من العمودية.'],['${SVG_ICON.target}','الموضع','أمتار خطأ تقصر عمر البئر.'],[SVG_ICON.spiral,'كعب وإصبع','سحب مركز عند الكعب ومخروط مبكر.'],[SVG_ICON.wrench,'التدخل','قياس وإصلاح أصعب.']]};
+function limitsFor(m){return LIMITS[m.id]||[['${SVG_ICON.target}','شرط الآلية غائب','لا مكسب مهما سلم التنفيذ.'],[SVG_ICON.ruler,'خارج حدود المقرر','الكنس يضعف أو يختفي.'],[SVG_ICON.money,'ضياع المادة/الطاقة','كلفة بلا نفط مقابل.'],[SVG_ICON.bolt,'عدم تجانس وشقوق','مسارات سريعة تسرق الجبهة.']]}
 function leadFor(m){
  if(m.id==='polymer')return 'الماء الخفيف يسبق النفط ويتركه. <b>نثخّن الماء، فيكنس النفط أمامه.</b> جرّب بنفسك:';
  return m.displacement+'. <b>'+m.summary[0]+'.</b> جرّب بنفسك:';}
 function whyCards(m){
- if(m.id==='polymer')return [['🏃','الماء يسبق','خفيف وسريع، يتسلل بأصابع ويترك النفط خلفه.'],['🍯','البوليمر يثخّن','سلاسل طويلة تجعل الماء أثقل حركة، فيتقدّم كجبهة واحدة.'],['🧹','الجبهة تكنس','دفع منتظم يوجّه الماء أيضاً إلى النطاقات المهملة.']];
+ if(m.id==='polymer')return [[SVG_ICON.waves,'الماء يسبق','خفيف وسريع، يتسلل بأصابع ويترك النفط خلفه.'],[SVG_ICON.drop,'البوليمر يثخّن','سلاسل طويلة تجعل الماء أثقل حركة، فيتقدّم كجبهة واحدة.'],[SVG_ICON.check,'الجبهة تكنس','دفع منتظم يوجّه الماء أيضاً إلى النطاقات المهملة.']];
  return m.stages.slice(0,3).map((s,i)=>[ICONS[i],s,m.stageNotes[i]]);}
 function condList(m){
  const list=Object.entries(m.conditions||{}).map(([k,v])=>[COND[k],v.course_limit,v.why_simplified]);
@@ -876,13 +910,13 @@ function render(){nav();clearInterval(heroTimer);cancelAnimationFrame(heroRaf);
  if(cur==='compare')return renderCompare();
  if(cur==='map')return renderMap();
  const m=cur,conds=condList(m),isPoly=m.id==='polymer';
- const wellLab=m.id==='cyclic-steam'?['حقن/إنتاج نفس البئر ⬇⬆','نفس البئر']:m.id==='horizontal'?['الكعب ⬇','الإصبع ⬆']:['حقن ⬇','إنتاج ⬆'];
+ const wellLab=m.id==='cyclic-steam'?['نفس البئر: حقن ثم إنتاج','']:m.id==='horizontal'?['الكعب — متصل بالسطح','الإصبع مغلق داخل الطبقة']:m.id==='vibration-infill'?['مصدر الاهتزاز','إنتاج']:m.id==='modern-heating'?['مصدر التسخين','إنتاج']:['حقن','إنتاج'];
  const mi=DATA.methods.indexOf(m),prevM=DATA.methods[(mi+15)%16],nextM=DATA.methods[(mi+1)%16];
  $('#app').innerHTML=`
  <p class="hint" style="margin:0">${FAM_ICON[m.family]||''} عائلة ${m.family} · طريقة ${mi+1} من 16</p>
  <h1>${m.name}</h1>
  <p class="lead">${leadFor(m)}</p>
- <div class="meta-chips"><span class="chip">⏳ المقياس الزمني الحقيقي: ${TIMESCALE[m.id]||'—'}</span>${CLASS_BADGE[m.id]?`<span class="chip" style="font-weight:800">${CLASS_BADGE[m.id]}</span>`:""}</div>
+ <div class="meta-chips"><span class="chip">${SVG_ICON.clock} المقياس الزمني الحقيقي: ${TIMESCALE[m.id]||'—'}</span>${CLASS_BADGE[m.id]?`<span class="chip" style="font-weight:800">${CLASS_BADGE[m.id]}</span>`:""}</div>
  <div class="methodbar">
   <button type="button" id="prevMethod">→ السابقة</button>
   <button type="button" id="changeMethod">كل الطرق</button>
@@ -891,24 +925,23 @@ function render(){nav();clearInterval(heroTimer);cancelAnimationFrame(heroRaf);
  <div class="toc" aria-label="أقسام هذه الصفحة">
   <button type="button" data-jump="secVideo">${SVG_ICON.flask} مرحلة المحاكاة</button>
   <button type="button" data-jump="secTry">${SVG_ICON.flask} جرّب بنفسك</button>
-  <button type="button" data-jump="polyCompare">👀 نجاح × فشل</button>
-  <button type="button" data-jump="secWhy">💡 لماذا تنجح؟</button>
-  <button type="button" data-jump="secCond">📋 شروط المقرر</button>
-  <button type="button" data-jump="secCases">🏁 حالات جاهزة</button>
+  <button type="button" data-jump="polyCompare">${SVG_ICON.eye} نجاح × فشل</button>
+  <button type="button" data-jump="secWhy">${SVG_ICON.bulb} لماذا تنجح؟</button>
+  <button type="button" data-jump="secCond">${SVG_ICON.list} شروط المقرر</button>
+  <button type="button" data-jump="secCases">${SVG_ICON.flag} حالات جاهزة</button>
  </div>
  <section class="stage" id="secVideo">
    <div class="stagehead"><h2>مرحلة المحاكاة</h2><p>أنت من يتحكم بالتجربة: ابدأ، أوقف مؤقتاً، تقدّم أو ارجع، ثم غيّر مواصفات المكمن وأعد التنفيذ.</p></div>
-   <div class="animstage"><span class="welllab inj">${wellLab[0]}</span><span class="welllab pro">${wellLab[1]}</span>
+   <div class="animstage"><span class="welllab inj">${wellLab[0]}</span>${wellLab[1]?'<span class="welllab pro">'+wellLab[1]+'</span>':''}
    <video id="polyAnim" muted playsinline preload="metadata" aria-label="مرحلة محاكاة تفاعلية: ${m.name}"></video>
-   <div class="animlegend"><span><i style="background:${AGENT[m.id][1]}"></i>${AGENT[m.id][0]}</span><span><i style="background:#ff7a00"></i>نفط</span></div>
-   <div class="vidload" id="vidLoad"><div class="spinner" aria-hidden="true"></div><span>جارٍ تجهيز التجربة…</span></div>
+      <div class="vidload" id="vidLoad"><div class="spinner" aria-hidden="true"></div><span>جارٍ تجهيز التجربة…</span></div>
    <button type="button" class="bigplay" id="bigPlay" hidden aria-label="بدء التجربة">ابدأ التجربة</button>
-   <div class="animcap" id="polyCap">ابدأ التجربة وراقب حركة العامل والجبهة داخل الطبقة</div></div>
+   ${m.id==='cyclic-steam'?'<div class="phasebadge" id="phaseBadge">المرحلة: قبل الدورة</div>':''}<div class="animcap" id="polyCap">${GUIDANCE[m.id]}</div></div>
    ${stageLegend(m)}
    ${subMechHTML(m)}
    <div class="vidctl">
     <button type="button" id="vidPlay" class="main" aria-label="بدء التجربة أو إيقافها مؤقتاً">ابدأ التجربة</button>
-    <button type="button" id="vidReplay" aria-label="إعادة التجربة من البداية">↺ أعد التجربة</button>
+    <button type="button" id="vidReplay" aria-label="إعادة التجربة من البداية">${SVG_ICON.replay} أعد التجربة</button>
     ${speedCtl('exp','سرعة التجربة')}
     <input id="vidScrub" type="range" min="0" max="1000" value="0" aria-label="تقديم مرحلة المحاكاة أو إرجاعها">
     <b id="vidPct">0%</b>
@@ -921,7 +954,7 @@ function render(){nav();clearInterval(heroTimer);cancelAnimationFrame(heroRaf);
    <div id="simVerdict" class="simverdict" role="status" aria-live="polite"></div>
    <h2 id="secTry" style="margin-top:26px">${SVG_ICON.flask} جرّب بنفسك</h2>
    <p class="sub">اختر مكمناً جاهزاً، أو عدّل المواصفات تحت ثم نفّذ التجربة. إذا الطريقة لا تناسب المكمن يبقى النفط مكانه ومعامل الاستخلاص بالكاد يرتفع.</p>
-   <div class="simbtns"><button type="button" id="simGood" aria-label="تنفيذ التجربة بمكمن مناسب">✅ مناسب</button><button type="button" id="simBad" aria-label="تنفيذ التجربة بمكمن غير مناسب">❌ غير مناسب</button><button type="button" id="simRun" class="main">نفّذ التجربة</button></div>
+   <div class="simbtns"><button type="button" id="simGood" aria-label="تنفيذ التجربة بمكمن مناسب">${SVG_ICON.check} مناسب</button><button type="button" id="simBad" aria-label="تنفيذ التجربة بمكمن غير مناسب">${SVG_ICON.x} غير مناسب</button><button type="button" id="simRun" class="main">نفّذ التجربة</button></div>
    <div class="simprog" id="simProg"><i></i></div>
    <div class="simgrid" id="simInputs"></div>
    <div class="runrow"><button type="button" id="simRun2">نفّذ التجربة بهذه المواصفات</button></div>
@@ -930,10 +963,10 @@ function render(){nav();clearInterval(heroTimer);cancelAnimationFrame(heroRaf);
    <div id="simChecks"></div>
    <ul id="simReasons"></ul>
    <p class="note">نموذج تعليمي مبسط بمعادلات حقيقية (نسبة الحركية، العدد الشعري، ضغط الامتزاج، لزوجة-حرارة) وحدود شروط من مقرر المادة — ليس محاكي مكمن صناعياً ولا تنبؤاً حقلياً.</p>
-   <div class="cmpwrap" id="polyCompare"><h3>👀 قارن بعينك: نجاح × فشل</h3><p>نفس الوقت، نفس الحقن — لاحظ آلية النجاح مقابل سبب الفشل</p><div class="cmpgrid">
-    <div class="cmpcard ok"><span class="welllab inj">${wellLab[0]}</span><span class="welllab pro">${wellLab[1]}</span><span class="cmptag">✅ نجاح</span><video id="cmpOk" muted playsinline preload="metadata" aria-label="محاكاة نجاح الطريقة"></video><div class="cmpnote" id="cmpNoteOk">${METHOD_CAPS[m.id].cmp[0]}</div></div>
-    <div class="cmpcard fail"><span class="welllab inj">${wellLab[0]}</span><span class="welllab pro">${wellLab[1]}</span><span class="cmptag">❌ فشل</span><video id="cmpFail" muted playsinline preload="metadata" aria-label="محاكاة فشل الطريقة"></video><div class="cmpnote" id="cmpNoteFail">${METHOD_CAPS[m.id].cmp[1]}</div></div>
-   </div><div class="cmpctl"><button type="button" id="cmpPlay">قارن الحالتين معاً</button><button type="button" id="cmpReplay" aria-label="إعادة المقارنة من البداية">↺ أعد المقارنة</button>${speedCtl('cmp','سرعة المقارنة')}<input id="cmpScrub" type="range" min="0" max="1000" value="0" aria-label="تقديم المقارنة أو إرجاعها"><b id="cmpPct">0%</b></div></div>
+   <div class="cmpwrap" id="polyCompare"><h3>${SVG_ICON.eye} قارن بعينك: نجاح × فشل</h3><p>نفس الوقت ونفس الشروط — لاحظ آلية النجاح مقابل سبب الفشل</p><div class="cmpgrid">
+    <div class="cmpcard ok"><span class="welllab inj">${wellLab[0]}</span>${wellLab[1]?'<span class="welllab pro">'+wellLab[1]+'</span>':''}<span class="cmptag">${SVG_ICON.check} نجاح</span><video id="cmpOk" muted playsinline preload="metadata" aria-label="محاكاة نجاح الطريقة"></video><div class="cmpnote" id="cmpNoteOk">${METHOD_CAPS[m.id].cmp[0]}</div></div>
+    <div class="cmpcard fail"><span class="welllab inj">${wellLab[0]}</span>${wellLab[1]?'<span class="welllab pro">'+wellLab[1]+'</span>':''}<span class="cmptag">${SVG_ICON.x} فشل</span><video id="cmpFail" muted playsinline preload="metadata" aria-label="محاكاة فشل الطريقة"></video><div class="cmpnote" id="cmpNoteFail">${METHOD_CAPS[m.id].cmp[1]}</div></div>
+   </div><div class="cmpctl"><button type="button" id="cmpPlay">قارن الحالتين معاً</button><button type="button" id="cmpReplay" aria-label="إعادة المقارنة من البداية">${SVG_ICON.replay} أعد المقارنة</button>${speedCtl('cmp','سرعة المقارنة')}<input id="cmpScrub" type="range" min="0" max="1000" value="0" aria-label="تقديم المقارنة أو إرجاعها"><b id="cmpPct">0%</b></div></div>
    <div class="stagevis" id="simStage" style="display:none"><img src="${RENDERS[m.id]}" alt="نموذج طبقة المكمن: ${m.name}"><canvas id="simFront" width="960" height="598"></canvas></div>
  </section>
  <h2 id="secWhy">لماذا تنجح؟</h2><p class="sub">ثلاث أفكار تختصر آلية الطريقة كلها.</p>
@@ -944,15 +977,15 @@ function render(){nav();clearInterval(heroTimer);cancelAnimationFrame(heroRaf);
  ${(m.notes&&m.notes.length&&conds.length)?`<div class="sci"><b>ملاحظة علمية:</b> ${m.notes.join(' ')}</div>`:''}
  <h2>أين تنكسر الطريقة؟</h2><p class="sub">حدود ومخاطر يجب معرفتها قبل اختيارها.</p>
  <div class="limits">${limitsFor(m).map(([i,t,p])=>`<div class="lim"><div class="ico">${i}</div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>
- <h2 id="secCases">🏁 حالات جاهزة: مناسب × غير مناسب</h2><p class="sub">مكمنان وطريقة واحدة. ناقش الشروط أولاً خطوة خطوة، ثم نفّذ التجربة وفسّر الحكم.</p>
+ <h2 id="secCases">${SVG_ICON.flag} حالات جاهزة: مناسب × غير مناسب</h2><p class="sub">مكمنان وطريقة واحدة. ناقش الشروط أولاً خطوة خطوة، ثم نفّذ التجربة وفسّر الحكم.</p>
  <div class="cases" id="cases"></div>
  <div class="rule"><b>الفكرة باختصار: ${m.summary[0]}.</b><span>${m.summary[1]||''}</span>
  <div class="nextsteps">
   <button type="button" data-next="compare">${SVG_ICON.scale} الخطوة التالية: قارن طريقتين</button>
-  <button type="button" data-next="train">🎯 تدرّب بنفسك</button>
+  <button type="button" data-next="train">${SVG_ICON.target} تدرّب بنفسك</button>
   <button type="button" data-next="pick">طريقة أخرى</button>
  </div>
- <br><button class="printbtn" onclick="window.print()">🖨 اطبع ملخص الطريقة</button></div>`;
+ <br><button class="printbtn" onclick="window.print()">${SVG_ICON.print} اطبع ملخص الطريقة</button></div>`;
  if(conds.length){const box=$('#conds'),why=$('#whybox');
   conds.forEach(([name,val,reason],i)=>{const b=document.createElement('button');
    b.className='cond'+(i===Math.min(1,conds.length-1)?' on':'');
@@ -988,10 +1021,10 @@ function caseSpecs(m,ok){
  return base;
 }
 function specHTML(s){return `<div class="specs">
- <span class="spec" data-k="api">كثافة <bdi>${s.API} °API</bdi></span><span class="spec" data-k="visc">لزوجة <bdi>${s.visc} cp</bdi></span>
- <span class="spec" data-k="so">تشبع <bdi>${s.so}%</bdi></span><span class="spec" data-k="temp">حرارة <bdi>${s.temp} °م</bdi></span>
- <span class="spec" data-k="depth">عمق <bdi>${s.depth} م</bdi></span><span class="spec" data-k="rock">صخر ${s.lith}</span>
- <span class="spec" data-k="perm">نفوذية <bdi>${s.perm} md</bdi></span></div>`}
+ <span class="spec" data-k="api">كثافة <span dir="ltr">${s.API} °API</span></span><span class="spec" data-k="visc">لزوجة <span dir="ltr">${s.visc} cp</span></span>
+ <span class="spec" data-k="so">تشبع <span dir="ltr">${s.so}%</span></span><span class="spec" data-k="temp">حرارة <span dir="ltr">${s.temp} °C</span></span>
+ <span class="spec" data-k="depth">عمق <span dir="ltr">${s.depth} m</span></span><span class="spec" data-k="rock">صخر ${s.lith}</span>
+ <span class="spec" data-k="perm">نفوذية <span dir="ltr">${s.perm} md</span></span></div>`}
 function makeCase(host,m,ok){
  const s=caseSpecs(m,ok),isPoly=m.id==='polymer';
  const div=document.createElement('article');div.className='case';
@@ -1003,10 +1036,10 @@ function makeCase(host,m,ok){
  <div class="barwrap"><div class="bar"><i></i></div><b class="pct">—</b></div>
  <div class="compare"></div><div class="rf"></div>
  <div class="panel">
-  <div><b>👆 افعل</b><span class="p-do"></span></div>
-  <div><b>👁 ترى</b><span class="p-see"></span></div>
-  <div><b>❓ لماذا</b><span class="p-why"></span></div>
-  <div class="decide"><b>➡ القرار التالي</b><span class="p-next"></span></div>
+  <div><b>${SVG_ICON.hand} افعل</b><span class="p-do"></span></div>
+  <div><b>${SVG_ICON.eye} ترى</b><span class="p-see"></span></div>
+  <div><b>${SVG_ICON.question} لماذا</b><span class="p-why"></span></div>
+  <div class="decide"><b>${SVG_ICON.flag} القرار التالي</b><span class="p-next"></span></div>
  </div>
  <button>ابدأ: شخّص المشكلة ←</button><div class="verdict"></div>`;
  host.appendChild(div);
@@ -1045,27 +1078,27 @@ function makeCase(host,m,ok){
   const dur=8000;
   function frame(u){const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
    const front=ok?(.02+e*.96):(.02+e*.58),barV=bar0+(bar1-bar0)*e;
-   const lab=u<.35?'الجبهة تنطلق من بئر الحقن':u<.78?(ok?'كنس واسع: ضفة نفط تتقدم':'جبهة بلا ضفة نفط: لا مكسب'):(ok?'النفط وصل بئر الإنتاج ✓':'نفط متروك رغم الحقن ✗');
+   const lab=u<.35?'الجبهة تنطلق من بئر الحقن':u<.78?(ok?'كنس واسع: ضفة نفط تتقدم':'جبهة بلا ضفة نفط: لا مكسب'):(ok?'النفط وصل بئر الإنتاج ✓':'نفط متروك رغم الحقن ');
    paint(front,ok,lab,ok?fing0+(fing1-fing0)*e:0.85,true,.9+((ok?.32:.9)-.9)*e,
     u>.45?((ok?'':'⚠ ')+'نفط متبقٍّ بعد الحقن: '+(100-bar1)+'%'):null,u*8);
    bar.style.width=barV+'%';pct.textContent=barV.toFixed(ok?0:1)+'%';
    if(u<1)return;
-   raf=null;stage=100;btn.disabled=false;btn.textContent='إعادة التجربة ↺';
+   raf=null;stage=100;btn.disabled=false;btn.textContent='أعد التجربة';
    prog.forEach(d=>d.className='done');
    panel('قارن قبل وبعد.','النقط الداكنة هي النفط المتبقي في الصخر.',
     ok?'عالجت المشكلة الصحيحة بالشروط الصحيحة.':'سلامة التنفيذ لا تعوّض غياب الملاءمة.',
     ok?'اعتمد الطريقة هنا.':'اختر طريقة أخرى وعلّل من الشروط.');
    pct.textContent=bar0+'% ← '+bar1+'%';
-   cmp.textContent='المتبقي: '+(100-bar0)+'% قبل ← '+(100-bar1)+'% بعد '+(ok?'✓ نقص واضح':'✗ تقريباً لم يتغيّر');
+   cmp.textContent='المتبقي: '+(100-bar0)+'% قبل ← '+(100-bar1)+'% بعد '+(ok?'✓ نقص واضح':'تقريباً لم يتغيّر');
    cmp.className='compare '+(ok?'ok':'bad');
-   v.textContent=ok?'✓ طريقة مناسبة: عالجت المشكلة الصحيحة.':'✗ غير مناسبة هنا: اختر طريقة أخرى.';
+   v.textContent=ok?'✓ طريقة مناسبة: عالجت المشكلة الصحيحة.':'غير مناسبة هنا: اختر طريقة أخرى.';
    v.className='verdict '+(ok?'ok':'bad');
    rf.className='rf show '+(ok?'ok':'bad');
    rf.innerHTML='<div class="t">معامل الاستخلاص بعد التجربة (توضيحي)</div>'
     +'<div class="big">'+bar0+'% ← '+bar1+'%</div>'
     +'<div class="delta">الزيادة: +'+(bar1-bar0)+' نقطة مئوية</div>'
     +'<div class="link">النفط المتبقي = ١٠٠ − الاستخلاص: '+(100-bar0)+'% ← '+(100-bar1)+'%</div>'
-    +'<div class="judge">'+(ok?'✓ مكسب حقيقي: الاستخلاص ارتفع والمتبقي نقص.':'✗ لا مكسب يُذكر: الاستخلاص لم يتحرك تقريباً.')+'</div>';}
+    +'<div class="judge">'+(ok?'✓ مكسب حقيقي: الاستخلاص ارتفع والمتبقي نقص.':'لا مكسب يُذكر: الاستخلاص لم يتحرك تقريباً.')+'</div>';}
   raf=animateTimed(dur,frame);}
  btn.onclick=()=>{
   if(stage===100){reset();return}
@@ -1085,7 +1118,7 @@ function makeCase(host,m,ok){
    if(k&&chips[k])chips[k].className='spec '+(miss?'bad':'ok');
    const last=ci===conds.length-1;
    panel('افحص هذا الشرط وحده: '+name+'.',
-    (k?specVal[k]+' مقابل حد المقرر '+val+(miss?' ✗':' ✓'):val),
+    (k?specVal[k]+' مقابل حد المقرر '+val+(miss?' ':' ✓'):val),
     reason,last?'احكم على الملاءمة، ثم نفّذ.':'الشرط التالي: '+conds[ci+1][0]+'.');
    btn.textContent=last?'احكم على الملاءمة ←':'الشرط التالي: '+conds[ci+1][0]+' ←';return;}
   if(!conds.length&&stage===1){progress(1);
@@ -1110,7 +1143,7 @@ const ARCH=[
  {name:'مكمن معتدل للجرثومية',API:24,visc:25,so:45,temp:55,depth:1400,lith:'كربوناتي',perm:200},
  {name:'نفط خفيف ضحل',API:38,visc:4,so:40,temp:50,depth:800,lith:'رملي',perm:120}];
 function check(m,s){ // returns [score0..1, reasons[]] using course limits where present
- const R=[];let ok=0,n=0;const t=(cond,label)=>{n++;if(cond)ok++;R.push((cond?'✓ ':'✗ ')+label)};
+ const R=[];let ok=0,n=0;const t=(cond,label)=>{n++;if(cond)ok++;R.push((cond?'✓ ':'')+label)};
  switch(m.id){
  case 'polymer':t(s.API>25,'كثافة أكبر من 25');t(s.visc>=100&&s.visc<=150,'لزوجة 100–150');t(s.so>10,'تشبع أكبر من 10%');t(s.temp<93,'حرارة أقل من 93');t(s.lith==='رملي','صخر رملي');t(s.perm>=30&&s.perm<=100,'نفوذية 30–100');break;
  case 'surfactant':t(s.API>20,'كثافة أكبر من 20');t(s.visc<50,'لزوجة أقل من 50');t(s.so>25,'تشبع أكبر من 25%');t(s.temp<150,'حرارة أقل من 150');t(s.perm>10,'نفوذية أكبر من 10');break;
@@ -1125,7 +1158,7 @@ function check(m,s){ // returns [score0..1, reasons[]] using course limits where
    else if(m.family.startsWith('غازية')){t(light,'نفط خفيف');t(s.depth>1000,'ضغط/عمق كافٍ')}
    else if(m.id==='horizontal'){t(s.perm>=20,'نفوذية تسمح بالجمع');t(s.so>25,'هدف كافٍ')}
    else{t(s.so>25,'هدف متبقٍ كافٍ');t(s.perm>10,'نفوذية تسمح بالوصول')}
-   R.push('ℹ لا حدود جدولية بالمقرر: حكم آلية تعليمي');
+   R.push('لا حدود جدولية بالمقرر: حكم آلية تعليمي');
  }
  return [n?ok/n:0,R];
 }
@@ -1135,7 +1168,7 @@ function renderTrain(){
  const s={...a,API:a.API+Math.round(Math.random()*4-2),visc:Math.max(2,Math.round(a.visc*(0.8+Math.random()*.4))),
   so:Math.min(75,Math.max(15,a.so+Math.round(Math.random()*10-5))),temp:a.temp+Math.round(Math.random()*10-5),
   depth:a.depth+Math.round(Math.random()*300-150),perm:Math.max(2,Math.round(a.perm*(0.7+Math.random()*.6)))};
- $('#app').innerHTML=`<div class="strip"><b>🎯 الخطوة 5 — تدرّب: اختر الطريقة الصحيحة</b><br>مكمن بمواصفات واقعية ضمن حدود المقرر. اقرأ مواصفاته، اختر طريقة، ناقش شروطها، ثم نفّذ التجربة وحلّل الكنس والمتبقي والاستخلاص.</div>
+ $('#app').innerHTML=`<div class="strip"><b>${SVG_ICON.target} الخطوة 5 — تدرّب: اختر الطريقة الصحيحة</b><br>مكمن بمواصفات واقعية ضمن حدود المقرر. اقرأ مواصفاته، اختر طريقة، ناقش شروطها، ثم نفّذ التجربة وحلّل الكنس والمتبقي والاستخلاص.</div>
  <section class="sec"><h2><span class="num">1</span>${a.name}</h2>${specHTML(s)}
  <p><label for="pick"><b>أي طريقة تختار لهذا المكمن؟</b></label></p>
  <select id="pick"><option value="">— اختر الطريقة من القائمة —</option>${methodOptions('')}</select>
@@ -1144,7 +1177,7 @@ function renderTrain(){
  <div id="treasons"></div><div class="stagevis" id="tstage" style="display:none"><img id="trender" alt="رسم Blender للطريقة المختارة"><canvas id="tcv" width="960" height="598"></canvas></div>
  <p class="hint">زر التنفيذ يشتغل بعد مناقشة الشروط.</p>
  <button class="btn" id="exec" disabled>3 · تنفيذ كامل: من بئر الحقن إلى بئر الإنتاج</button>
- <div id="tout"></div><button class="btn warn" id="new">🎲 مكمن جديد آخر</button>
+ <div id="tout"></div><button class="btn warn" id="new">${SVG_ICON.dice} مكمن جديد آخر</button>
  <p style="text-align:center;font-weight:800">نتيجتك: ${trainScore} من ${trainN} اختيارات ناجحة</p></section>`;
  const cv=$('#tcv');
  let chosen=null,score=0;
@@ -1162,11 +1195,11 @@ function renderTrain(){
    overlaySweep(cv,{front:ok?f:f*.62,gain:ok,fing:ok?.05:.85,agent:chosen.agent,method:chosen.id,t:f*8,caption:stageCaption(chosen.id,f,ok),
     label:f<.5?'الجبهة تتقدم داخل الطبقة':ok?'ضفة النفط تقترب من الإنتاج':'جبهة بلا ضفة نفط: لا مكسب'});
    if(u<1)return;{
-     overlaySweep(cv,{front:ok?.98:.62,gain:ok,fing:ok?.05:.85,agent:chosen.agent,method:chosen.id,t:8,caption:stageCaption(chosen.id,1,ok),label:ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن ✗'});
+     overlaySweep(cv,{front:ok?.98:.62,gain:ok,fing:ok?.05:.85,agent:chosen.agent,method:chosen.id,t:8,caption:stageCaption(chosen.id,1,ok),label:ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن '});
      const gain=ok?Math.round(8+score*8):Math.round(score*2),before=34;
      trainN++;if(ok)trainScore++;
      $('#tout').innerHTML=`<div class="rec ${ok?'ok':'bad'}">معامل الاستخلاص ${before}% ← ${before+gain}% (+${gain})<br>
-     النفط المتبقي ${100-before}% ← ${100-before-gain}% — ${ok?'اختيار ناجح ✓':'اختيار غير مناسب ✗ اختر طريقة أخرى وعلّل من الشروط أعلاه'}</div>
+     النفط المتبقي ${100-before}% ← ${100-before-gain}% — ${ok?'اختيار ناجح ✓':'اختيار غير مناسب اختر طريقة أخرى وعلّل من الشروط أعلاه'}</div>
      <p style="text-align:center;font-weight:800">نتيجتك: ${trainScore} من ${trainN}</p>`;$('#exec').disabled=false;}};
   animateTimed(7000,tick);};
  $('#new').onclick=renderTrain;window.scrollTo(0,0);
@@ -1219,11 +1252,11 @@ function renderCompare(){
      label:f<.5?'الجبهة تتقدم داخل الطبقة':ok?'ضفة النفط تقترب من الإنتاج':'جبهة بلا ضفة نفط: لا مكسب'}));
    if(u<1)return;{
     [[cv1,m1,ok1,sc1,'#cout1'],[cv2,m2,ok2,sc2,'#cout2']].forEach(([cv,m,ok,sc,out])=>{
-     overlaySweep(cv,{front:ok?.98:.62,gain:ok,fing:ok?.05:.85,agent:m.agent,method:m.id,t:8,caption:stageCaption(m.id,1,ok),label:ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن ✗'});
+     overlaySweep(cv,{front:ok?.98:.62,gain:ok,fing:ok?.05:.85,agent:m.agent,method:m.id,t:8,caption:stageCaption(m.id,1,ok),label:ok?'النفط وصل بئر الإنتاج ✓':'نفط متبقٍّ رغم الحقن '});
      const gain=ok?Math.round(8+sc*8):Math.round(sc*2),before=34;
      $(out).innerHTML=`<div class="rec ${ok?'ok':'bad'}">معامل الاستخلاص ${before}% ← ${before+gain}% (+${gain})<br>النفط المتبقي ${100-before}% ← ${100-before-gain}%</div>`;});
     const win=sc1===sc2?null:(sc1>sc2?m1:m2),lose=win===m1?m2:m1;
-    $('#cverdict').innerHTML=`<div class="rec ${win?'ok':'bad'}">${win?`🏆 الأنسب لهذا المكمن: ${win.name}`:'تعادل بالملاءمة: الحسم بالاقتصاد والتشغيل'}<br>
+    $('#cverdict').innerHTML=`<div class="rec ${win?'ok':'bad'}">${win?`${SVG_ICON.trophy} الأنسب لهذا المكمن: ${win.name}`:'تعادل بالملاءمة: الحسم بالاقتصاد والتشغيل'}<br>
     <small>${win?`لأن شروطها وشرط آليتها تحققا أكثر من ${lose.name} على نفس المواصفات، فكان الكنس أوسع والمتبقي أقل.`:'الطريقتان متقاربتان بالشروط، فيحسم القرار عامل الكلفة والمصدر والمخاطر.'}</small></div>`;
     $('#cexec').disabled=false;$('#cexec').textContent='إعادة التنفيذ المتزامن';}};
   animateTimed(7000,tick);};
@@ -1249,14 +1282,14 @@ function renderMap(){
   <p class="hint" style="text-align:center">السؤال ${i+1} من ${MAPQ.length}</p>
   <section class="sec qbox"><div class="trail">${trail.map(t=>`<span>${t}</span>`).join('')||'<span>ابدأ من الاقتصاد</span>'}</div>
   <div class="steps">${MAPQ.map((_,j)=>`<span class="${j<i?'done':j===i?'on':''}">${j+1}</span>`).join('')}</div>
-  <div class="q">${item.q}</div><p style="font-size:19px">❓ لماذا نسأل؟ ${item.why}</p>
-  <div class="yn"><button class="btn" id="myes">نعم ✓</button><button class="btn warn" id="mno">لا ✗</button></div>
+  <div class="q">${item.q}</div><p style="font-size:19px">${SVG_ICON.question} لماذا نسأل؟ ${item.why}</p>
+  <div class="yn"><button class="btn" id="myes">نعم ✓</button><button class="btn warn" id="mno">لا ${SVG_ICON.x}</button></div>
   <div id="mout"></div><button class="btn alt" id="mrestart">إعادة الخريطة</button></section>`;
   const answer=yes=>{
    trail.push((yes?'نعم: ':'لا: ')+item.q.replace('هل ','').replace('؟',''));
    const end=yes?item.yes:item.no;
    if(end){const [fam,why,mid]=end;
-    $('#mout').innerHTML=`<div class="rec ${mid?'ok':'bad'}">🏁 ${fam}<br><small>${why}</small></div>
+    $('#mout').innerHTML=`<div class="rec ${mid?'ok':'bad'}">${SVG_ICON.flag} ${fam}<br><small>${why}</small></div>
     ${mid?`<button class="btn" id="mgo">افتح قسم الطريقة وطبّق بنفسك</button>`:''}`;
     document.querySelectorAll('#myes,#mno').forEach(b=>b.disabled=true);
     if(mid)$('#mgo').onclick=()=>{cur=DATA.methods.find(m=>m.id===mid);render()};
@@ -1266,6 +1299,22 @@ function renderMap(){
  draw();window.scrollTo(0,0);
 }
 
+const GUIDANCE={polymer:'ابدأ التجربة وراقب المحلول ينزل بئر الحقن ويدفع ضفة النفط بجبهة منتظمة',
+ surfactant:'ابدأ التجربة وراقب القطرات المحتجزة تتحرر وتتجمع ضفةً تتقدم',
+ alkaline:'ابدأ التجربة وراقب الصابون يتولّد بالموضع ويحرّر النفط',
+ 'mixed-chemical':'ابدأ التجربة وراقب مكوّنات الخليط تسير معاً أو تنفصل',
+ 'emulsion-micellar':'ابدأ التجربة وراقب الدفعة تذيب النفط وتحمله أمامها',
+ co2:'ابدأ التجربة وراقب السطح الفاصل يختفي بالامتزاج أو يبقى حاداً دونه',
+ nitrogen:'ابدأ التجربة وراقب قبعة الغاز تتوسع وتدفع النفط من الأعلى',
+ 'hydrocarbon-gas':'ابدأ التجربة وراقب الإغناء المتبادل يبني منطقة الامتزاج',
+ 'steam-flood':'ابدأ التجربة وراقب المناطق الحرارية الثلاث تتقدم داخل الطبقة',
+ 'cyclic-steam':'ابدأ التجربة وراقب الدورة: حقن ثم نقع ثم إنتاج من نفس البئر',
+ 'advanced-steam':'ابدأ التجربة وراقب غرفة البخار تنمو والنفط يتصرف بالجاذبية',
+ 'in-situ-combustion':'ابدأ التجربة وراقب جبهة النار تتقدم والغازات الساخنة تكنس أمامها',
+ 'modern-heating':'ابدأ التجربة وراقب النطاق المسخّن ينمو ببطء حول مصدر الطاقة',
+ microbial:'ابدأ التجربة وراقب المستعمرات تنمو بعد حضانة وتحوّل الجريان',
+ horizontal:'ابدأ التجربة وراقب السحب على طول المقطع من الكعب للإصبع المغلق',
+ 'vibration-infill':'ابدأ التجربة وراقب موجات الاهتزاز تنتشر من المصدر وتحرّر القطرات'};
 const AGENT={polymer:['محلول بوليمر','#00d5d5'],surfactant:['مقلل توتر','#c39bff'],alkaline:['محلول قلوي','#ffcf5e'],'mixed-chemical':['خليط ASP','#ff8ac2'],'emulsion-micellar':['مستحلب','#ffe9b0'],co2:['غاز CO₂','#7dffd4'],nitrogen:['نيتروجين','#9fd0ff'],'hydrocarbon-gas':['غاز هيدروكربوني','#ffd97a'],'steam-flood':['بخار','#ffb37a'],'cyclic-steam':['بخار دوري','#ffb37a'],'advanced-steam':['بخار متقدم (SAGD)','#ff9a7a'],'in-situ-combustion':['جبهة احتراق','#ff7a3c'],'modern-heating':['طاقة تسخين','#d59bff'],microbial:['بكتيريا','#8dff8a'],horizontal:['جريان أفقي','#7ad7ff'],'vibration-infill':['اهتزاز','#e8f29a']};
 /* ---- part C: speed / legend / sub-mechanism helpers ---- */
 function speedCtl(id,label){return '<span class="speedctl" role="group" aria-label="'+label+'"><span class="spdlab">السرعة</span>'
@@ -1273,16 +1322,17 @@ function speedCtl(id,label){return '<span class="speedctl" role="group" aria-lab
 function wireSpeed(id,vids){document.querySelectorAll('[data-speed-for="'+id+'"]').forEach(b=>{b.onclick=()=>{
  const s=parseFloat(b.dataset.speed);vids.forEach(v=>{if(v){v.playbackRate=s;v.defaultPlaybackRate=s}});
  document.querySelectorAll('[data-speed-for="'+id+'"]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});}})}
-const LEGEND_EXTRA={polymer:[['ماء دافع','#2f7fd0']],surfactant:[['ماء دافع','#2f7fd0']],alkaline:[['ماء دافع','#2f7fd0']],
- 'mixed-chemical':[['ماء دافع','#2f7fd0']],'emulsion-micellar':[['ماء مثخّن خلف الدفعة','#2f7fd0']],
- co2:[['ماء','#2f7fd0']],nitrogen:[['ماء','#2f7fd0']],'hydrocarbon-gas':[['ماء','#2f7fd0']],
- 'steam-flood':[['ماء ساخن/مكثّف','#2f7fd0']],'cyclic-steam':[['ماء مكثّف','#2f7fd0']],'advanced-steam':[['ماء ساخن','#2f7fd0']],
+const LEGEND_EXTRA={
+ 'steam-flood':[['ماء ساخن/مكثّف','#2f7fd0']],'cyclic-steam':[['ماء مكثّف (عند الفشل)','#2f7fd0']],'advanced-steam':[['ماء ساخن','#2f7fd0']],
  'in-situ-combustion':[['منطقة محروقة/كوك','#3a3a3a'],['غازات ساخنة وبخار','#ffb37a']],
- 'modern-heating':[['طبقة باردة بعيدة عن المصدر','#35506e']],
- microbial:[['ماء/غذاء','#2f7fd0']],horizontal:[['ماء/غاز (مخروط محتمل)','#2f7fd0']],
- 'vibration-infill':[['بئر محشورة (تصريف إضافي)','#e5e7eb'],['ماء','#2f7fd0']]};
-function stageLegend(m){const items=[[AGENT[m.id][0],AGENT[m.id][1]],['نفط','#ff7a00']].concat(LEGEND_EXTRA[m.id]||[['ماء','#2f7fd0']]);
- return '<div class="stagelegend" aria-label="دليل ألوان مرحلة المحاكاة"><span class="lgtitle">دليل الألوان:</span>'
+ 'modern-heating':[['نطاق مسخّن','#b478e8']],
+ horizontal:[['ماء المخروط (عند الفشل)','#2f7fd0'],['إصبع مغلق','#e4572e']],
+ 'vibration-infill':[]};
+const INFILL_LEGEND=[['بئر محشورة جديدة','#f5c542'],['نفط','#ff7a00'],['ماء المخروط (عند الفشل)','#2f7fd0']];
+function legendItems(m,sub){if(m.id==='vibration-infill'&&sub==='infill')return INFILL_LEGEND;
+ return [[AGENT[m.id][0],AGENT[m.id][1]],['نفط','#ff7a00']].concat(LEGEND_EXTRA[m.id]||[])}
+function stageLegend(m,sub){const items=legendItems(m,sub);
+ return '<div class="stagelegend" id="stageLegendBox" aria-label="دليل ألوان مرحلة المحاكاة"><span class="lgtitle">دليل الألوان:</span>'
  +items.map(([n,c])=>'<span><i style="background:'+c+'"></i>'+n+'</span>').join('')+'</div>'}
 function subMechHTML(m){
  if(m.id==='vibration-infill')return `<div class="submech" aria-label="آليتان مختلفتان: الهز والآبار المحشورة">
@@ -1294,18 +1344,22 @@ function subMechHTML(m){
  if(m.id==='modern-heating')return `<div class="submech" aria-label="التسخين الحديث: مفهوم وأنواع">
   <p class="concept">${SVG_ICON.compass} تسخين مفاهيمي موضعي: طاقة تتحول حرارة قرب البئر/الشق فتخفض اللزوجة هناك — ليست جبهة إزاحة تجوب المكمن كالبخار، وعمق الاختراق محدود وينمو ببطء مع انتشار الحرارة.</p>
   <div class="subtabs" role="tablist" aria-label="اختر نوع التسخين الحديث">
-   <button type="button" role="tab" class="on" aria-selected="true" data-subtab="electric">⚡ كهربائي</button>
-   <button type="button" role="tab" aria-selected="false" data-subtab="microwave">📡 ميكروويف</button>
-   <button type="button" role="tab" aria-selected="false" data-subtab="laser">🔦 ليزر</button></div>
+   <button type="button" role="tab" class="on" aria-selected="true" data-subtab="electric">${SVG_ICON.bolt} كهربائي</button>
+   <button type="button" role="tab" aria-selected="false" data-subtab="microwave">${SVG_ICON.waves} ميكروويف</button>
+   <button type="button" role="tab" aria-selected="false" data-subtab="laser">${SVG_ICON.target} ليزر</button>
+   <button type="button" role="tab" aria-selected="false" data-subtab="electron">${SVG_ICON.bolt} قذف إلكتروني</button></div>
   <p data-subpanel="electric"><b>كهربائي:</b> مقاومة أو حثّ كهربائي يسخّن قرب البئر؛ أبسط الأنواع تصوراً، لكن النطاق المسخّن صغير وكلفة الطاقة هي السؤال الأول.</p>
   <p data-subpanel="microwave" hidden><b>ميكروويف:</b> موجات كهرومغناطيسية تسخّن الماء والمركبات القطبية؛ اختراقها محدود ويضعف مع العمق والملوحة، فتبقى موضعية.</p>
   <p data-subpanel="laser" hidden><b>ليزر:</b> طاقة مركّزة على نقطة/شق؛ اختراق ضئيل جداً في الصخر، وهو الأقرب للمفهوم التجريبي منه للتطبيق الحقلي الواسع.</p>
-  <p>اختيار النوع يغيّر الشرح فقط؛ مرحلة المحاكاة فوق مفاهيمية موحّدة للأنواع الثلاثة ولا تدّعي نمذجة كل نوع على حدة.</p></div>`;
+  <p data-subpanel="electron" hidden><b>قذف إلكتروني:</b> حزمة إلكترونات مسرّعة تودع طاقتها قرب البئر؛ اختراقها في الصخر ضئيل جداً وتجهيزها معقّد، فهي مفهوم تجريبي أكثر منها تطبيقاً حقلياً.</p>
+  <p>اختيار النوع يغيّر الشرح فقط؛ مرحلة المحاكاة فوق مفاهيمية موحّدة للأنواع الأربعة ولا تدّعي نمذجة كل نوع على حدة.</p></div>`;
  return ''}
 function initSubMech(){document.querySelectorAll('.submech').forEach(box=>{
  box.querySelectorAll('[data-subtab]').forEach(b=>{b.onclick=()=>{
   box.querySelectorAll('[data-subtab]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false')});
-  box.querySelectorAll('[data-subpanel]').forEach(p=>{p.hidden=p.dataset.subpanel!==b.dataset.subtab});}});})}
+  box.querySelectorAll('[data-subpanel]').forEach(pn=>{pn.hidden=pn.dataset.subpanel!==b.dataset.subtab});
+  if(b.dataset.subtab==='vib'||b.dataset.subtab==='infill'){subMode=b.dataset.subtab==='infill'?'infill':'';applySubMode();}
+ };});});}
 window.EORVID=window.EORVID||{};
 const vidPromises={};
 function loadVideos(id){if(window.EORVID[id])return Promise.resolve(window.EORVID[id]);
@@ -2074,7 +2128,11 @@ function simDefaults(m,ok){
   salinity:ok?3000:(m.id==='polymer'||m.id==='microbial'?60000:20000)};
 }
 
-function capsFor(m,fail){const mc=METHOD_CAPS[m.id];
+const INFILL_CAPS={ok:['① بئر محشورة جديدة تُحفر بين الآبار القائمة','② تلامس نفطاً متجاوَزاً لم تصله شبكة التصريف','③ النفط يتصرف نحو البئر الجديدة من الجانبين','④ تصريف أكمل ونفط إضافي ✓'],
+ fail:['① بئر محشورة تُحفر في منطقة مستنزفة أصلاً','② لا نفط متجاوَز يستحق بئراً جديدة','③ مخروط ماء يصعد البئر الجديدة','ماء بدل النفط، ومكسب ضئيل'],
+ cmp:['بئر جديدة تلامس النفط المتجاوَز وتصرفه','بئر في منطقة مستنزفة: مخروط ماء بلا نفط']};
+let subMode='';
+function capsFor(m,fail){const mc=(m.id==='vibration-infill'&&subMode==='infill')?INFILL_CAPS:METHOD_CAPS[m.id];
  const caps=mc?(fail?mc.fail:mc.ok):['① '+AGENT[m.id][0]+' ينزل بئر الحقن','② يدخل الطبقة','③ الجبهة تتقدم','④ النفط يصل بئر الإنتاج ✓'];
  return [[0,caps[0]],[2.5,caps[1]],[5.5,caps[2]],[10,caps[3]]];}
 let curMethod=null;
@@ -2117,27 +2175,48 @@ function polySync(){
  /* Breakthrough sync: PV=2p, so breakthroughPV is crossed at pBT=breakthroughPV/2;
     flash the breakthrough caption briefly (~9% of the video) as p crosses pBT. */
  const bt=polyState.r&&polyState.r.breakthroughPV;
- if(bt){const pBT=bt/2;if(p>=pBT&&p<pBT+0.09)t='⚠ اختراق العامل عند '+bt.toFixed(2)+' PV — قطع الماء/الغاز يرتفع';}
+ if(bt&&!['cyclic-steam','horizontal','modern-heating','vibration-infill'].includes(curMethod.id)){const pBT=bt/2;if(p>=pBT&&p<pBT+0.09)t='⚠ اختراق العامل عند '+bt.toFixed(2)+' PV — قطع الماء/الغاز يرتفع';}
  c.textContent=t;
+ const pb=$('#phaseBadge');if(pb&&curMethod&&curMethod.id==='cyclic-steam')pb.textContent='المرحلة: '+(p<0.02?'قبل الدورة':p<0.42?'حقن البخار':p<0.58?'إغلاق ونقع':'إنتاج من نفس البئر');
  if(polyState.r)polyDash(polyState.r,p);
  return p;
 }
-function initPolyAnim(m){const v=$('#polyAnim');if(!v)return;curMethod=m;clearInterval(polyState.timer);polyState.timer=null;
+function vidPair(vids){return (subMode==='infill'&&vids.infillOk)?{ok:vids.infillOk,fail:vids.infillFail}:{ok:vids.ok,fail:vids.fail}}
+function applySubMode(){const m=curMethod;if(!m||m.id!=='vibration-infill')return;
+ loadVideos(m.id).then(vids=>{if(curMethod!==m)return;const pair=vidPair(vids);
+  const v=$('#polyAnim');if(v){const t=v.currentTime||0,wasPaused=v.paused;
+   v.src=polyState.fail?pair.fail:pair.ok;v.dataset.variant=polyState.fail?'fail':'ok';
+   v.addEventListener('loadedmetadata',function h(){v.removeEventListener('loadedmetadata',h);try{v.currentTime=Math.min(t,v.duration||t)}catch(e){} if(!wasPaused)v.play().catch(()=>{});polySync();});}
+  const ok=$('#cmpOk'),fl=$('#cmpFail');if(ok)ok.src=pair.ok;if(fl)fl.src=pair.fail;
+  const no=$('#cmpNoteOk'),nf=$('#cmpNoteFail');
+  const caps=subMode==='infill'?INFILL_CAPS:METHOD_CAPS[m.id];
+  if(no)no.textContent=caps.cmp[0];if(nf)nf.textContent=caps.cmp[1];
+  const lg=$('#stageLegendBox');if(lg)lg.outerHTML=stageLegend(m,subMode);
+  const al=$('#animLegendBox');if(al){const it=legendItems(m,subMode);
+   al.innerHTML=it.slice(0,2).map(([n,c])=>'<span><i style="background:'+c+'"></i>'+n+'</span>').join('');}
+  document.querySelectorAll('.welllab.inj').forEach(e=>e.textContent=subMode==='infill'?'آبار قائمة':'مصدر الاهتزاز');
+  document.querySelectorAll('.welllab.pro').forEach(e=>e.textContent=subMode==='infill'?'بئر محشورة جديدة':'إنتاج');
+  const cap=$('#polyCap');if(cap&&(!v||v.currentTime<0.1))cap.textContent=subMode==='infill'
+   ?'ابدأ التجربة وراقب البئر المحشورة الجديدة تصرف النفط المتجاوَز':GUIDANCE[m.id];
+  polySync();
+ }).catch(()=>{});}
+function initPolyAnim(m){subMode='';const v=$('#polyAnim');if(!v)return;curMethod=m;clearInterval(polyState.timer);polyState.timer=null;
  polyState.fail=false;
  polyState.r=EORSim.simulate(m.id,simDefaults(m,true),60);
  polyDash(polyState.r,0);
  const load=$('#vidLoad'),big=$('#bigPlay'),playBtn=$('#vidPlay'),scrub=$('#vidScrub'),pct=$('#vidPct');
  function ready(){if(load)load.hidden=true;if(big&&v.paused&&v.currentTime<0.1)big.hidden=false}
  loadVideos(m.id).then(vids=>{if(curMethod!==m)return;
-  if(!v.dataset.variant){v.src=vids.ok;v.dataset.variant='ok';}
-  const ok=$('#cmpOk'),fl=$('#cmpFail');if(ok&&!ok.src)ok.src=vids.ok;if(fl&&!fl.src)fl.src=vids.fail;
+  const pair=vidPair(vids);
+  if(!v.dataset.variant){v.src=pair.ok;v.dataset.variant='ok';}
+  const ok=$('#cmpOk'),fl=$('#cmpFail');if(ok&&!ok.src)ok.src=pair.ok;if(fl&&!fl.src)fl.src=pair.fail;
   ready();
  }).catch(()=>{if(load)load.innerHTML='<span>⚠ تعذّر تجهيز التجربة. تحقق من الاتصال ثم أعد فتح الطريقة.</span>'});
  v.addEventListener('canplay',ready);
  function paintCtl(){const p=v.duration?Math.min(1,v.currentTime/v.duration):0;
   if(scrub&&document.activeElement!==scrub)scrub.value=Math.round(p*1000);
   if(pct)pct.textContent=Math.round(p*100)+'%';
-  if(playBtn)playBtn.textContent=v.ended?'↺ أعد التجربة':v.paused?(v.currentTime>0.1?'متابعة':'ابدأ التجربة'):'إيقاف مؤقت';
+  if(playBtn)playBtn.textContent=v.ended?'${SVG_ICON.replay} أعد التجربة':v.paused?(v.currentTime>0.1?'متابعة':'ابدأ التجربة'):'إيقاف مؤقت';
   if(big)big.hidden=!(v.paused&&v.currentTime<0.1&&!v.ended);}
  function toggle(){if(v.ended||(v.duration&&v.currentTime>=v.duration-0.05))v.currentTime=0;
   if(v.paused){const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause();paintCtl();}
@@ -2150,7 +2229,7 @@ function initPolyAnim(m){const v=$('#polyAnim');if(!v)return;curMethod=m;clearIn
  v.addEventListener('play',()=>{paintCtl();if(!polyState.timer)polyState.timer=setInterval(()=>{polySync();paintCtl()},150)});
  v.addEventListener('pause',paintCtl);
  v.addEventListener('ended',()=>{polySync();paintCtl();const c=$('#polyCap');if(!c)return;
-  const mc=METHOD_CAPS[m.id];c.textContent=polyState.fail?(mc?mc.fail[3]:'✗ انتهت التجربة')+' — جرّب مكمناً مناسباً وقارن':(mc?mc.ok[3]:'✓ اكتملت المحاكاة')+' — جرّب الآن «مكمن غير مناسب» ولاحظ الفرق';});
+  const mc=METHOD_CAPS[m.id];c.textContent=polyState.fail?(mc?mc.fail[3]:'انتهت التجربة')+' — جرّب مكمناً مناسباً وقارن':(mc?mc.ok[3]:'✓ اكتملت المحاكاة')+' — جرّب الآن «مكمن غير مناسب» ولاحظ الفرق';});
  wireSpeed('exp',[v]);
  paintCtl();
 }
@@ -2170,13 +2249,13 @@ function initPolyCompare(m){
  btn.onclick=()=>{
   if(timer){ok.pause();fl.pause();stop();return}
   if(ok.currentTime>=dur()-0.1)seek(0);
-  btn.textContent='⏳ جارٍ تجهيز المقارنة…';
-  loadVideos(m.id).then(vids=>{if(!ok.src)ok.src=vids.ok;if(!fl.src)fl.src=vids.fail;ok.play().catch(()=>{});fl.play().catch(()=>{});btn.textContent='⏸ إيقاف مؤقت';})
+  btn.textContent='${SVG_ICON.clock} جارٍ تجهيز المقارنة…';
+  loadVideos(m.id).then(vids=>{const pair=vidPair(vids);if(!ok.src)ok.src=pair.ok;if(!fl.src)fl.src=pair.fail;ok.play().catch(()=>{});fl.play().catch(()=>{});btn.textContent='إيقاف مؤقت';})
    .catch(()=>{stop();btn.textContent='⚠ تعذّر تجهيز المقارنة — اضغط للمحاولة مجدداً'});
   timer=setInterval(()=>{const p=ok.currentTime/dur();
    if(Math.abs(fl.currentTime-ok.currentTime)>0.25)fl.currentTime=ok.currentTime;
    paint(Math.min(1,p));
-   if(p>=0.995||ok.ended){ok.pause();fl.pause();seek(1);stop();btn.textContent='↺ أعد المقارنة من البداية'}},100);
+   if(p>=0.995||ok.ended){ok.pause();fl.pause();seek(1);stop();btn.textContent='${SVG_ICON.replay} أعد المقارنة من البداية'}},100);
  };
  scr.oninput=()=>{ok.pause();fl.pause();stop();seek(scr.value/1000)};
  wireSpeed('cmp',[ok,fl]);
@@ -2210,12 +2289,12 @@ function initSim(m){ initPolyAnim(m);initPolyCompare(m);initSubMech();
   specs.lithology=$('#si_lithology').value;}
  function showResult(r){
   $('#simVerdict').className='simverdict '+r.verdict;
-  $('#simVerdict').innerHTML=(r.verdict==='good'?'✅ الحكم: الطريقة مناسبة لهذا المكمن':r.verdict==='medium'?'⚠️ الحكم: مكسب محدود — راجع الشروط تحت':'❌ الحكم: الطريقة تفشل بهذه المواصفات')
+  $('#simVerdict').innerHTML=(r.verdict==='good'?SVG_ICON.check+' الحكم: الطريقة مناسبة لهذا المكمن':r.verdict==='medium'?'⚠ الحكم: مكسب محدود — راجع الشروط تحت':SVG_ICON.x+' الحكم: الطريقة تفشل بهذه المواصفات')
    +`<span class="rfline">${r.rf0.toFixed(1)}% → ${r.rfFinal.toFixed(1)}% (+${r.gain.toFixed(1)})</span>`
    +'<span style="font-size:15px">معامل الاستخلاص قبل التجربة وبعدها، والمكسب بالنقاط المئوية.</span>'
-   +'<div class="nextsteps"><button type="button" data-vnext="cmp">👀 قارن نجاح × فشل</button>'
+   +'<div class="nextsteps"><button type="button" data-vnext="cmp">${SVG_ICON.eye} قارن نجاح × فشل</button>'
    +'<button type="button" data-vnext="compare">'+SVG_ICON.scale+' قارن طريقتين</button>'
-   +'<button type="button" data-vnext="train">🎯 تدرّب بنفسك</button></div>';
+   +'<button type="button" data-vnext="train">${SVG_ICON.target} تدرّب بنفسك</button></div>';
   document.querySelectorAll('[data-vnext]').forEach(b=>b.onclick=()=>{
    if(b.dataset.vnext==='cmp'){const el=$('#polyCompare');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
    else go(b.dataset.vnext);});
@@ -2223,7 +2302,7 @@ function initSim(m){ initPolyAnim(m);initPolyCompare(m);initSubMech();
    ['المكسب', '+'+r.gain.toFixed(1)+' نقطة'],['الكنس',Math.round(r.sweep*100)+'%'],
    ['الاختراق',r.breakthroughPV?r.breakthroughPV.toFixed(2)+' PV':'—'],['قوة الآلية',Math.round(r.mechanismScore*100)+'%'],
    ['التأصبع',Math.round(r.fingering*100)+'%']].map(([a,b])=>`<div class="metric"><b>${b}</b><span>${a}</span></div>`).join('');
-  $('#simChecks').innerHTML=r.conditionChecks.map(c=>`<span class="check ${c.ok?'ok':'bad'}">${c.ok?'✓':'✗'} ${c.label}</span>`).join('');
+  $('#simChecks').innerHTML=r.conditionChecks.map(c=>`<span class="check ${c.ok?'ok':'bad'}">${c.ok?'✓':''} ${c.label}</span>`).join('');
   $('#simReasons').innerHTML=r.reasons.map(x=>`<li>${x}</li>`).join('');
  }
  function run(manual){
@@ -2234,39 +2313,39 @@ function initSim(m){ initPolyAnim(m);initPolyCompare(m);initSubMech();
   if(!manual){drawCurve(r,0);overlaySweep($('#simFront'),{front:0,method:m.id,caption:stageCaption(m.id,0,true),label:'نفّذ التجربة ولاحظ الآلية داخل الطبقة'});$('#simVerdict').className='simverdict';$('#simVerdict').innerHTML='اختر مكمناً مناسباً أو غير مناسب، أو عدّل المواصفات، ثم نفّذ التجربة.';return;}
   if(true){
    const v=$('#polyAnim');polyState.fail=!(r.gain>3);polyState.r=r;curMethod=m;
-   loadVideos(m.id).then(vids=>{const src=polyState.fail?vids.fail:vids.ok;
+   loadVideos(m.id).then(vids=>{const pair=vidPair(vids);const src=polyState.fail?pair.fail:pair.ok;
     if(v.dataset.variant!==(polyState.fail?'fail':'ok')){v.src=src;v.dataset.variant=polyState.fail?'fail':'ok';}
     v.currentTime=0;const pr=v.play();if(pr)pr.catch(()=>{});});
    const sec=$('#secVideo');if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
    btn.disabled=true;if(btn2)btn2.disabled=true;$('#simGood').disabled=true;$('#simBad').disabled=true;
    prog.style.display='block';bar.style.width='0%';
    $('#simVerdict').className='simverdict';
-   $('#simVerdict').innerHTML=polyState.fail?'⏳ التجربة جارية… راقب الطبقة وعدّادات الاستخلاص أسفل مرحلة المحاكاة':'⏳ التجربة جارية… راقب الجبهة وعدّادات الاستخلاص أسفل مرحلة المحاكاة';
+   $('#simVerdict').innerHTML=polyState.fail?'${SVG_ICON.clock} التجربة جارية… راقب الطبقة وعدّادات الاستخلاص أسفل مرحلة المحاكاة':'${SVG_ICON.clock} التجربة جارية… راقب الجبهة وعدّادات الاستخلاص أسفل مرحلة المحاكاة';
    $('#simMetrics').innerHTML='';$('#simChecks').innerHTML='';$('#simReasons').innerHTML='';
    drawCurve(r,0);polyDash(r,0);
    clearInterval(polyState.timer);
    polyState.timer=setInterval(()=>{const p=polySync()||0;
-    bar.style.width=Math.round(p*100)+'%';btn.textContent='⏳ التجربة جارية… '+Math.round(p*100)+'%';if(btn2)btn2.textContent=btn.textContent;drawCurve(r,p);
+    bar.style.width=Math.round(p*100)+'%';btn.textContent='${SVG_ICON.clock} التجربة جارية… '+Math.round(p*100)+'%';if(btn2)btn2.textContent=btn.textContent;drawCurve(r,p);
     if(v.ended||p>=1){clearInterval(polyState.timer);polyState.timer=null;polyDash(r,1);showResult(r);drawCurve(r,1);
      btn.disabled=false;if(btn2)btn2.disabled=false;$('#simGood').disabled=false;$('#simBad').disabled=false;
-     btn.textContent='↺ أعد التجربة';if(btn2)btn2.textContent='↺ أعد التجربة';setTimeout(()=>{prog.style.display='none'},600);}},150);
+     btn.textContent='${SVG_ICON.replay} أعد التجربة';if(btn2)btn2.textContent='${SVG_ICON.replay} أعد التجربة';setTimeout(()=>{prog.style.display='none'},600);}},150);
    return;
   }
   $('#simStage').scrollIntoView({behavior:'smooth',block:'center'});
   btn.disabled=true;$('#simGood').disabled=true;$('#simBad').disabled=true;
   prog.style.display='block';bar.style.width='0%';
   $('#simVerdict').className='simverdict';
-  $('#simVerdict').innerHTML='⏳ التجربة جارية… راقب الجبهة من PV 0';
+  $('#simVerdict').innerHTML='${SVG_ICON.clock} التجربة جارية… راقب الجبهة من PV 0';
   $('#simMetrics').innerHTML='';$('#simChecks').innerHTML='';$('#simReasons').innerHTML='';
   drawCurve(r,0);
   animateFront(r,8000,p=>{
     bar.style.width=Math.round(p*100)+'%';
-    btn.textContent='⏳ التجربة جارية… '+Math.round(p*100)+'%';
+    btn.textContent='${SVG_ICON.clock} التجربة جارية… '+Math.round(p*100)+'%';
     drawCurve(r,p);
   },()=>{
     showResult(r);drawCurve(r,1);
     btn.disabled=false;$('#simGood').disabled=false;$('#simBad').disabled=false;
-    btn.textContent='↺ أعد التجربة';
+    btn.textContent='${SVG_ICON.replay} أعد التجربة';
     setTimeout(()=>{prog.style.display='none'},600);
   });
  }
